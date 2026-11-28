@@ -3,9 +3,9 @@
   "language": "pt-PT",
   "units": [
     {
-      "id": "c1",
+      "id": "a1",
       "title": "Aula 1",
-      "subtitle": "Phrases, vowels, classroom",
+      "subtitle": "Frases úteis · Alfabeto · Objetos da sala de aula",
       "lessons": [
         {
           "id": "c1-frases",
@@ -859,13 +859,21 @@
               ]
             }
           ]
+        },
+        {
+          "id": "a1-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
         }
       ]
     },
     {
-      "id": "c2",
+      "id": "a2",
       "title": "Aula 2",
-      "subtitle": "Who is it? Sounds, countries",
+      "subtitle": "Quem…? · Alfabeto · Leitura de diálogo",
       "lessons": [
         {
           "id": "c2-quem",
@@ -1794,6 +1802,82 @@
           ]
         },
         {
+          "id": "c3-x",
+          "title": "O X e mais",
+          "icon": "❌",
+          "tip": "X has several sounds: /ks/ in boxe, 'sh' in baixa, /z/ in exame. bem = well, bom = good.",
+          "items": [
+            {
+              "id": "c3x1",
+              "kind": "vocab",
+              "pt": "o boxe",
+              "en": "boxing",
+              "alt_en": [
+                "the boxing"
+              ],
+              "emoji": "🥊"
+            },
+            {
+              "id": "c3x2",
+              "kind": "vocab",
+              "pt": "baixa",
+              "en": "low",
+              "alt_en": [
+                "short",
+                "downtown"
+              ],
+              "emoji": "⬇️"
+            },
+            {
+              "id": "c3x3",
+              "kind": "vocab",
+              "pt": "o exame",
+              "en": "the exam",
+              "alt_en": [
+                "exam"
+              ],
+              "emoji": "📝"
+            },
+            {
+              "id": "c3x4",
+              "kind": "vocab",
+              "pt": "o nascimento",
+              "en": "the birth",
+              "alt_en": [
+                "birth"
+              ],
+              "emoji": "👶"
+            },
+            {
+              "id": "c3x5",
+              "kind": "vocab",
+              "pt": "bem",
+              "en": "well",
+              "alt_en": [
+                "fine"
+              ],
+              "emoji": "👍"
+            },
+            {
+              "id": "c3x6",
+              "kind": "vocab",
+              "pt": "bom",
+              "en": "good",
+              "emoji": "⭐"
+            },
+            {
+              "id": "c3x7",
+              "kind": "vocab",
+              "pt": "o lar",
+              "en": "the home",
+              "alt_en": [
+                "home"
+              ],
+              "emoji": "🏠"
+            }
+          ]
+        },
+        {
           "id": "c2-ler",
           "title": "Ler e escrever",
           "icon": "📖",
@@ -1867,13 +1951,21 @@
               ]
             }
           ]
+        },
+        {
+          "id": "a2-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
         }
       ]
     },
     {
-      "id": "c3",
+      "id": "a3",
       "title": "Aula 3",
-      "subtitle": "Verb SER, introductions, plurals",
+      "subtitle": "Verbo SER · Apresentações",
       "lessons": [
         {
           "id": "c3-ser",
@@ -2170,82 +2262,6 @@
                 "Hello, Sara! All good?",
                 "Hi Sara! How are things?"
               ]
-            }
-          ]
-        },
-        {
-          "id": "c3-x",
-          "title": "O X e mais",
-          "icon": "❌",
-          "tip": "X has several sounds: /ks/ in boxe, 'sh' in baixa, /z/ in exame. bem = well, bom = good.",
-          "items": [
-            {
-              "id": "c3x1",
-              "kind": "vocab",
-              "pt": "o boxe",
-              "en": "boxing",
-              "alt_en": [
-                "the boxing"
-              ],
-              "emoji": "🥊"
-            },
-            {
-              "id": "c3x2",
-              "kind": "vocab",
-              "pt": "baixa",
-              "en": "low",
-              "alt_en": [
-                "short",
-                "downtown"
-              ],
-              "emoji": "⬇️"
-            },
-            {
-              "id": "c3x3",
-              "kind": "vocab",
-              "pt": "o exame",
-              "en": "the exam",
-              "alt_en": [
-                "exam"
-              ],
-              "emoji": "📝"
-            },
-            {
-              "id": "c3x4",
-              "kind": "vocab",
-              "pt": "o nascimento",
-              "en": "the birth",
-              "alt_en": [
-                "birth"
-              ],
-              "emoji": "👶"
-            },
-            {
-              "id": "c3x5",
-              "kind": "vocab",
-              "pt": "bem",
-              "en": "well",
-              "alt_en": [
-                "fine"
-              ],
-              "emoji": "👍"
-            },
-            {
-              "id": "c3x6",
-              "kind": "vocab",
-              "pt": "bom",
-              "en": "good",
-              "emoji": "⭐"
-            },
-            {
-              "id": "c3x7",
-              "kind": "vocab",
-              "pt": "o lar",
-              "en": "the home",
-              "alt_en": [
-                "home"
-              ],
-              "emoji": "🏠"
             }
           ]
         },
@@ -2621,13 +2637,21 @@
               ]
             }
           ]
+        },
+        {
+          "id": "a3-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
         }
       ]
     },
     {
-      "id": "c4",
+      "id": "a4",
       "title": "Aula 4",
-      "subtitle": "Greetings, numbers, -AR verbs",
+      "subtitle": "Números · Verbos regulares",
       "lessons": [
         {
           "id": "c4-expr",
@@ -2888,74 +2912,10 @@
         },
         {
           "id": "c4-ar",
-          "title": "Verbos em -AR",
+          "title": "Eu, tu, nós (-AR)",
           "icon": "🔁",
-          "tip": "Regular -AR verbs: drop -ar and add eu -o, tu -as, nós -amos. estudar → estudo, estudas, estudamos.",
+          "tip": "Regular -AR verbs: drop -ar and add eu -o, tu -as, nós -amos. estudar → estudo, estudas, estudamos; chamar → chamo, chamas, chamamos.",
           "items": [
-            {
-              "id": "c4v1",
-              "kind": "vocab",
-              "pt": "estudar",
-              "en": "to study",
-              "alt_en": [
-                "study"
-              ],
-              "emoji": "📚"
-            },
-            {
-              "id": "c4v2",
-              "kind": "vocab",
-              "pt": "pagar",
-              "en": "to pay",
-              "alt_en": [
-                "pay"
-              ],
-              "emoji": "💳"
-            },
-            {
-              "id": "c4v3",
-              "kind": "vocab",
-              "pt": "tomar",
-              "en": "to take",
-              "alt_en": [
-                "take",
-                "to have"
-              ],
-              "emoji": "☕"
-            },
-            {
-              "id": "c4v4",
-              "kind": "vocab",
-              "pt": "morar",
-              "en": "to live",
-              "alt_en": [
-                "live",
-                "to reside"
-              ],
-              "emoji": "🏠"
-            },
-            {
-              "id": "c4v5",
-              "kind": "vocab",
-              "pt": "ficar",
-              "en": "to stay",
-              "alt_en": [
-                "stay",
-                "to be located"
-              ],
-              "emoji": "📍"
-            },
-            {
-              "id": "c4v6",
-              "kind": "vocab",
-              "pt": "falar",
-              "en": "to speak",
-              "alt_en": [
-                "speak",
-                "to talk"
-              ],
-              "emoji": "🗣️"
-            },
             {
               "id": "c4v9",
               "kind": "fill",
@@ -3017,18 +2977,6 @@
               "en": "Will you have a coffee?"
             },
             {
-              "id": "c4v14",
-              "kind": "fill",
-              "prompt": "Nós ___ português. (falar)",
-              "answer": "falamos",
-              "choices": [
-                "falo",
-                "falas",
-                "falamos"
-              ],
-              "en": "We speak Portuguese."
-            },
-            {
               "id": "c4v15",
               "kind": "fill",
               "prompt": "Tu ___? (fumar)",
@@ -3048,12 +2996,6 @@
               "alt_en": [
                 "I'm studying Portuguese"
               ]
-            },
-            {
-              "id": "c4v17",
-              "kind": "phrase",
-              "pt": "Nós falamos português",
-              "en": "We speak Portuguese"
             },
             {
               "id": "c4v18",
@@ -3102,127 +3044,6 @@
                 "chamamos"
               ],
               "en": "We call Sara."
-            }
-          ]
-        },
-        {
-          "id": "c4-novas",
-          "title": "Palavras novas",
-          "icon": "✨",
-          "tip": "porque = because. Trabalho can mean work or job. escrever (-ER) and partir (-IR) are the other two verb groups.",
-          "items": [
-            {
-              "id": "c4w1",
-              "kind": "vocab",
-              "pt": "agora",
-              "en": "now",
-              "emoji": "⏱️"
-            },
-            {
-              "id": "c4w2",
-              "kind": "vocab",
-              "pt": "difícil",
-              "en": "difficult",
-              "alt_en": [
-                "hard"
-              ],
-              "emoji": "🧗"
-            },
-            {
-              "id": "c4w3",
-              "kind": "vocab",
-              "pt": "ainda",
-              "en": "still",
-              "alt_en": [
-                "yet"
-              ],
-              "emoji": "⏳"
-            },
-            {
-              "id": "c4w4",
-              "kind": "vocab",
-              "pt": "também",
-              "en": "also",
-              "alt_en": [
-                "too",
-                "as well"
-              ],
-              "emoji": "➕"
-            },
-            {
-              "id": "c4w5",
-              "kind": "vocab",
-              "pt": "a empresa",
-              "en": "the company",
-              "alt_en": [
-                "company",
-                "the business",
-                "the firm"
-              ],
-              "emoji": "🏢"
-            },
-            {
-              "id": "c4w6",
-              "kind": "vocab",
-              "pt": "o trabalho",
-              "en": "the work",
-              "alt_en": [
-                "work",
-                "the job",
-                "job"
-              ],
-              "emoji": "💼"
-            },
-            {
-              "id": "c4w7",
-              "kind": "vocab",
-              "pt": "porque",
-              "en": "because",
-              "emoji": "💡"
-            },
-            {
-              "id": "c4w8",
-              "kind": "vocab",
-              "pt": "a estadia",
-              "en": "the stay",
-              "alt_en": [
-                "stay"
-              ],
-              "emoji": "🛏️"
-            },
-            {
-              "id": "c4v7",
-              "kind": "vocab",
-              "pt": "escrever",
-              "en": "to write",
-              "alt_en": [
-                "write"
-              ],
-              "emoji": "✍️"
-            },
-            {
-              "id": "c4v8",
-              "kind": "vocab",
-              "pt": "partir",
-              "en": "to leave",
-              "alt_en": [
-                "leave",
-                "to break",
-                "to depart"
-              ],
-              "emoji": "🚆"
-            },
-            {
-              "id": "c4w11",
-              "kind": "vocab",
-              "pt": "fica",
-              "en": "it is located",
-              "alt_en": [
-                "is located",
-                "it stays",
-                "stays"
-              ],
-              "emoji": "📍"
             }
           ]
         },
@@ -3311,13 +3132,580 @@
               ]
             }
           ]
+        },
+        {
+          "id": "a4-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
         }
       ]
     },
     {
-      "id": "c5",
+      "id": "a5",
       "title": "Aula 5",
-      "subtitle": "Prepositions de and em",
+      "subtitle": "Verbos regulares: -AR, -ER, -IR",
+      "lessons": [
+        {
+          "id": "a5-verbos",
+          "title": "Verbos -AR, -ER, -IR",
+          "icon": "📗",
+          "tip": "Regular verbs have three groups: -AR (pagar, tomar, estudar, morar), -ER (escrever), -IR (partir).",
+          "items": [
+            {
+              "id": "c4v1",
+              "kind": "vocab",
+              "pt": "estudar",
+              "en": "to study",
+              "alt_en": [
+                "study"
+              ],
+              "emoji": "📚"
+            },
+            {
+              "id": "c4v2",
+              "kind": "vocab",
+              "pt": "pagar",
+              "en": "to pay",
+              "alt_en": [
+                "pay"
+              ],
+              "emoji": "💳"
+            },
+            {
+              "id": "c4v3",
+              "kind": "vocab",
+              "pt": "tomar",
+              "en": "to take",
+              "alt_en": [
+                "take",
+                "to have"
+              ],
+              "emoji": "☕"
+            },
+            {
+              "id": "c4v4",
+              "kind": "vocab",
+              "pt": "morar",
+              "en": "to live",
+              "alt_en": [
+                "live",
+                "to reside"
+              ],
+              "emoji": "🏠"
+            },
+            {
+              "id": "c4v7",
+              "kind": "vocab",
+              "pt": "escrever",
+              "en": "to write",
+              "alt_en": [
+                "write"
+              ],
+              "emoji": "✍️"
+            },
+            {
+              "id": "c4v8",
+              "kind": "vocab",
+              "pt": "partir",
+              "en": "to leave",
+              "alt_en": [
+                "leave",
+                "to break",
+                "to depart"
+              ],
+              "emoji": "🚆"
+            },
+            {
+              "id": "c4w1",
+              "kind": "vocab",
+              "pt": "agora",
+              "en": "now",
+              "emoji": "⏱️"
+            },
+            {
+              "id": "c4w2",
+              "kind": "vocab",
+              "pt": "difícil",
+              "en": "difficult",
+              "alt_en": [
+                "hard"
+              ],
+              "emoji": "🧗"
+            },
+            {
+              "id": "c4w3",
+              "kind": "vocab",
+              "pt": "ainda",
+              "en": "still",
+              "alt_en": [
+                "yet"
+              ],
+              "emoji": "⏳"
+            },
+            {
+              "id": "a5f1",
+              "kind": "fill",
+              "prompt": "pagar: verbo em ___",
+              "answer": "-AR",
+              "choices": [
+                "-AR",
+                "-ER",
+                "-IR"
+              ],
+              "en": "pagar is an -AR verb"
+            },
+            {
+              "id": "a5f2",
+              "kind": "fill",
+              "prompt": "escrever: verbo em ___",
+              "answer": "-ER",
+              "choices": [
+                "-AR",
+                "-ER",
+                "-IR"
+              ],
+              "en": "escrever is an -ER verb"
+            },
+            {
+              "id": "a5f3",
+              "kind": "fill",
+              "prompt": "partir: verbo em ___",
+              "answer": "-IR",
+              "choices": [
+                "-AR",
+                "-ER",
+                "-IR"
+              ],
+              "en": "partir is an -IR verb"
+            },
+            {
+              "id": "a5f4",
+              "kind": "fill",
+              "prompt": "Eu ___ em Lisboa. (morar)",
+              "answer": "moro",
+              "choices": [
+                "moro",
+                "moras",
+                "moramos"
+              ],
+              "en": "I live in Lisbon."
+            },
+            {
+              "id": "a5f5",
+              "kind": "fill",
+              "prompt": "Tu ___ o café? (pagar)",
+              "answer": "pagas",
+              "choices": [
+                "pago",
+                "pagas",
+                "pagamos"
+              ],
+              "en": "Are you paying for the coffee?"
+            },
+            {
+              "id": "a5p1",
+              "kind": "phrase",
+              "pt": "É difícil",
+              "en": "It's difficult",
+              "alt_en": [
+                "It is difficult"
+              ]
+            },
+            {
+              "id": "a5p2",
+              "kind": "phrase",
+              "pt": "Agora não",
+              "en": "Not now"
+            }
+          ]
+        },
+        {
+          "id": "a5-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read, write and say sentences with the verbs from this class.",
+          "items": [
+            {
+              "id": "a5l-r1",
+              "kind": "read",
+              "passage": "— Moras em Lisboa?\n— Sim, eu moro em Lisboa.\n— Tomas um café agora?\n— Agora não. Eu estudo português. É difícil!",
+              "question": "Where does the person live?",
+              "answer": "em Lisboa",
+              "choices": [
+                "em Lisboa",
+                "no Porto",
+                "em Paris"
+              ]
+            },
+            {
+              "id": "a5l-r2",
+              "kind": "read",
+              "passage": "— Moras em Lisboa?\n— Sim, eu moro em Lisboa.\n— Tomas um café agora?\n— Agora não. Eu estudo português. É difícil!",
+              "question": "Why not a coffee now?",
+              "answer": "Eu estudo português",
+              "choices": [
+                "Eu estudo português",
+                "Eu pago o café",
+                "Eu moro em Lisboa"
+              ]
+            },
+            {
+              "id": "a5l-w1",
+              "kind": "write",
+              "en": "I live in Lisbon.",
+              "pt": "Eu moro em Lisboa.",
+              "alt_pt": [
+                "Moro em Lisboa."
+              ]
+            },
+            {
+              "id": "a5l-w2",
+              "kind": "write",
+              "en": "Not now. It's difficult.",
+              "pt": "Agora não. É difícil."
+            },
+            {
+              "id": "a5l-t1",
+              "kind": "task",
+              "prompt": "Write 3 sentences with verbs from this class (morar, estudar, tomar, pagar).",
+              "example": "Eu moro em Lisboa. Eu estudo português. Eu tomo um café.",
+              "hints": [
+                "moro",
+                "estudo",
+                "tomo",
+                "pago",
+                "agora",
+                "ainda"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a5-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "title": "Aula 6",
+      "subtitle": "Trabalho e palavras do dia a dia",
+      "lessons": [
+        {
+          "id": "c4-novas",
+          "title": "Trabalho e dia a dia",
+          "icon": "💼",
+          "tip": "também = also, porque = because, o trabalho = work/job, a empresa = company, fica = it is located.",
+          "items": [
+            {
+              "id": "c4w4",
+              "kind": "vocab",
+              "pt": "também",
+              "en": "also",
+              "alt_en": [
+                "too",
+                "as well"
+              ],
+              "emoji": "➕"
+            },
+            {
+              "id": "c4w5",
+              "kind": "vocab",
+              "pt": "a empresa",
+              "en": "the company",
+              "alt_en": [
+                "company",
+                "the business",
+                "the firm"
+              ],
+              "emoji": "🏢"
+            },
+            {
+              "id": "c4w6",
+              "kind": "vocab",
+              "pt": "o trabalho",
+              "en": "the work",
+              "alt_en": [
+                "work",
+                "the job",
+                "job"
+              ],
+              "emoji": "💼"
+            },
+            {
+              "id": "c4w7",
+              "kind": "vocab",
+              "pt": "porque",
+              "en": "because",
+              "emoji": "💡"
+            },
+            {
+              "id": "c4w8",
+              "kind": "vocab",
+              "pt": "a estadia",
+              "en": "the stay",
+              "alt_en": [
+                "stay"
+              ],
+              "emoji": "🛏️"
+            },
+            {
+              "id": "c4w11",
+              "kind": "vocab",
+              "pt": "fica",
+              "en": "it is located",
+              "alt_en": [
+                "is located",
+                "it stays",
+                "stays"
+              ],
+              "emoji": "📍"
+            },
+            {
+              "id": "a6p1",
+              "kind": "phrase",
+              "pt": "Eu também",
+              "en": "Me too",
+              "alt_en": [
+                "Me too!",
+                "I also"
+              ]
+            },
+            {
+              "id": "a6f1",
+              "kind": "fill",
+              "prompt": "Lisboa ___ em Portugal.",
+              "answer": "fica",
+              "choices": [
+                "fica",
+                "é de",
+                "mora"
+              ],
+              "en": "Lisbon is in Portugal."
+            },
+            {
+              "id": "a6f2",
+              "kind": "fill",
+              "prompt": "Eu estudo português ___ moro em Lisboa.",
+              "answer": "porque",
+              "choices": [
+                "porque",
+                "também",
+                "agora"
+              ],
+              "en": "I study Portuguese because I live in Lisbon."
+            },
+            {
+              "id": "a6w1",
+              "kind": "write",
+              "en": "I study Portuguese because I live in Lisbon.",
+              "pt": "Eu estudo português porque moro em Lisboa.",
+              "alt_pt": [
+                "Estudo português porque moro em Lisboa."
+              ]
+            },
+            {
+              "id": "a6w2",
+              "kind": "write",
+              "en": "The company is in Lisbon.",
+              "pt": "A empresa fica em Lisboa."
+            }
+          ]
+        },
+        {
+          "id": "a6-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "title": "Aula 7",
+      "subtitle": "Verbos ficar e falar",
+      "lessons": [
+        {
+          "id": "a7-ficar-falar",
+          "title": "Ficar e falar",
+          "icon": "🗣️",
+          "tip": "ficar (to stay) and falar (to speak) are regular -AR verbs: fico, ficas, ficamos · falo, falas, falamos.",
+          "items": [
+            {
+              "id": "c4v5",
+              "kind": "vocab",
+              "pt": "ficar",
+              "en": "to stay",
+              "alt_en": [
+                "stay",
+                "to be located"
+              ],
+              "emoji": "📍"
+            },
+            {
+              "id": "c4v6",
+              "kind": "vocab",
+              "pt": "falar",
+              "en": "to speak",
+              "alt_en": [
+                "speak",
+                "to talk"
+              ],
+              "emoji": "🗣️"
+            },
+            {
+              "id": "c4v14",
+              "kind": "fill",
+              "prompt": "Nós ___ português. (falar)",
+              "answer": "falamos",
+              "choices": [
+                "falo",
+                "falas",
+                "falamos"
+              ],
+              "en": "We speak Portuguese."
+            },
+            {
+              "id": "c4v17",
+              "kind": "phrase",
+              "pt": "Nós falamos português",
+              "en": "We speak Portuguese"
+            },
+            {
+              "id": "a7f1",
+              "kind": "fill",
+              "prompt": "Eu ___ português. (falar)",
+              "answer": "falo",
+              "choices": [
+                "falo",
+                "falas",
+                "falamos"
+              ],
+              "en": "I speak Portuguese."
+            },
+            {
+              "id": "a7f2",
+              "kind": "fill",
+              "prompt": "Tu ___ inglês? (falar)",
+              "answer": "falas",
+              "choices": [
+                "falo",
+                "falas",
+                "falamos"
+              ],
+              "en": "Do you speak English?"
+            },
+            {
+              "id": "a7f3",
+              "kind": "fill",
+              "prompt": "Eu ___ em casa. (ficar)",
+              "answer": "fico",
+              "choices": [
+                "fico",
+                "ficas",
+                "ficamos"
+              ],
+              "en": "I stay at home."
+            },
+            {
+              "id": "a7f4",
+              "kind": "fill",
+              "prompt": "Tu ___ em Lisboa? (ficar)",
+              "answer": "ficas",
+              "choices": [
+                "fico",
+                "ficas",
+                "ficamos"
+              ],
+              "en": "Are you staying in Lisbon?"
+            },
+            {
+              "id": "a7f5",
+              "kind": "fill",
+              "prompt": "Nós ___ no Porto. (ficar)",
+              "answer": "ficamos",
+              "choices": [
+                "fico",
+                "ficas",
+                "ficamos"
+              ],
+              "en": "We stay in Porto."
+            },
+            {
+              "id": "a7p1",
+              "kind": "phrase",
+              "pt": "Eu falo português",
+              "en": "I speak Portuguese",
+              "alt_pt": [
+                "Falo português"
+              ]
+            },
+            {
+              "id": "a7p2",
+              "kind": "phrase",
+              "pt": "Tu falas inglês?",
+              "en": "Do you speak English?",
+              "alt_pt": [
+                "Falas inglês?"
+              ]
+            },
+            {
+              "id": "a7w1",
+              "kind": "write",
+              "en": "I stay at home.",
+              "pt": "Eu fico em casa.",
+              "alt_pt": [
+                "Fico em casa."
+              ]
+            },
+            {
+              "id": "a7w2",
+              "kind": "write",
+              "en": "We speak Portuguese and English.",
+              "pt": "Nós falamos português e inglês.",
+              "alt_pt": [
+                "Falamos português e inglês."
+              ]
+            },
+            {
+              "id": "a7t1",
+              "kind": "task",
+              "prompt": "Write 2–3 sentences: which languages you speak and where you stay.",
+              "example": "Eu falo inglês e português. Eu fico em Lisboa.",
+              "hints": [
+                "falo",
+                "falas",
+                "fico",
+                "ficamos",
+                "português",
+                "inglês"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a7-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "title": "Aula 8",
+      "subtitle": "Preposições \"de\" e \"em\" · Verbos regulares (cont.)",
       "lessons": [
         {
           "id": "c5-pal",
@@ -3790,6 +4178,14 @@
               ]
             }
           ]
+        },
+        {
+          "id": "a8-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
         }
       ]
     }

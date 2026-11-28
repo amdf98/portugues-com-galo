@@ -867,15 +867,19 @@
   }
 
   function isUnlocked(lesson) {
-    return lesson.index === 0 || Boolean(lessonProgress(lesson)?.done) ||
-      Boolean(lessonProgress(lessons[lesson.index - 1])?.done);
+    if (lesson.index === 0 || lessonProgress(lesson)?.done) return true;
+    // Reviews are optional: they never block the next lesson, so look back to the nearest normal lesson.
+    let i = lesson.index - 1;
+    while (i > 0 && lessons[i].review) i -= 1;
+    return Boolean(lessonProgress(lessons[i])?.done);
   }
 
   function learnedItems() {
     return courseItems.filter(item => {
       const lesson = lessonById.get(item.lessonId);
       // Free-writing tasks stay in their lesson (they need Claude's feedback), not in daily practice.
-      return item.kind !== "task" && isUnlocked(lesson) && lessonProgress(lesson)?.done && (get(state.items, item.id)?.seen || 0) > 0;
+      // Any word already practised counts (words can move between lessons when classes are regrouped).
+      return item.kind !== "task" && isUnlocked(lesson) && (get(state.items, item.id)?.seen || 0) > 0;
     });
   }
 
@@ -913,15 +917,21 @@
       let index = 0;
       const courseUnits = course.units.map(unit => ({
         id: unit.id, title: unit.title, subtitle: unit.subtitle,
-        lessons: unit.lessons.filter(lesson => lesson.items.length > 0).map(lesson => ({
-          ...lesson, unitTitle: unit.title, index: index++,
+        lessons: unit.lessons.filter(lesson => lesson.items.length > 0 || lesson.review).map(lesson => ({
+          ...lesson, review: lesson.review === true, unitTitle: unit.title, index: index++,
           items: lesson.items.map(item => ({ ...item, unitId: unit.id, lessonId: lesson.id }))
         }))
       }));
+      // A review lesson ("Revisão") practises the whole class: it borrows the class's items (same objects,
+      // so progress stays on the original lesson's items). Free-writing tasks stay in their own lesson.
+      for (const unit of courseUnits) {
+        const own = unit.lessons.filter(lesson => !lesson.review).flatMap(lesson => lesson.items);
+        for (const lesson of unit.lessons) if (lesson.review) lesson.items = own.filter(item => item.kind !== "task");
+      }
       units = courseUnits;
       lessons = units.flatMap(unit => unit.lessons);
       lessonById = new Map(lessons.map(lesson => [lesson.id, lesson]));
-      courseItems = lessons.flatMap(lesson => lesson.items);
+      courseItems = lessons.filter(lesson => !lesson.review).flatMap(lesson => lesson.items);
       go("home", false);
     } catch {
       go("error", false);
@@ -1174,7 +1184,8 @@
   }
 
   function currentLesson() {
-    return lessons.find(lesson => isUnlocked(lesson) && !lessonProgress(lesson)?.done) || null;
+    // "Continue" points at the next normal lesson; reviews are there whenever you want them.
+    return lessons.find(lesson => !lesson.review && isUnlocked(lesson) && !lessonProgress(lesson)?.done) || null;
   }
 
   // ---------- navigation ----------
@@ -1375,9 +1386,15 @@
     if (!list) return;
     const learned = learnedItems();
     const query = unaccent(normalize(wordQuery));
+    const shown = new Set(); // a word taught in two classes is listed once (after filtering)
     const rows = learned.filter(item => item.kind !== "read").filter(item => {
       if (weakOnly && strength(item) >= 3) return false;
       return !query || unaccent(normalize(`${ptOf(item)} ${item.en}`)).includes(query);
+    }).filter(item => {
+      const key = normalize(ptOf(item));
+      if (shown.has(key)) return false;
+      shown.add(key);
+      return true;
     });
     if (!rows.length) {
       list.innerHTML = `<section class="panel center"><p class="lead">${learned.length ? "No words match." : "Finish your first lesson and its words appear here."}</p></section>`;
@@ -1525,7 +1542,8 @@
     const sorted = shuffle(lesson.items).sort((a, b) => seen(a) - seen(b) || strength(a) - strength(b));
     const unseen = lesson.items.filter(item => !(get(state.items, item.id)?.seen)).length;
     // Every new word gets a question the first time, so a finished lesson leaves nothing unseen.
-    const size = Math.min(sorted.length, Math.max(hasMatch ? 10 : 11, unseen));
+    // A review takes the 15 weakest of the class; a normal lesson covers every unseen word.
+    const size = lesson.review ? Math.min(sorted.length, 15) : Math.min(sorted.length, Math.max(hasMatch ? 10 : 11, unseen));
     const queue = shuffle(sorted.slice(0, size)).map(makeQuestion);
     if (hasMatch) queue.splice(Math.min(4, queue.length), 0, matchQuestion(vocab));
     return queue;
