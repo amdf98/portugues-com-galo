@@ -420,6 +420,7 @@
   const SRS_DAYS = [0.5, 1, 2, 4, 8, 16];
   const GOALS = [10, 20, 30, 50];
   const SPEEDS = [0.7, 0.85, 1, 1.15];
+  const LEADS = [0.3, 0.7, 1.2]; // seconds of wake-up before the voice starts
   const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const DAY_LABEL = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
   const NUMBER = new Intl.NumberFormat("en-GB");
@@ -456,7 +457,7 @@
   function freshState() {
     return {
       v: 1, items: {}, lessons: {}, xpByDay: {}, hearts: 5, heartsAt: 0,
-      settings: { goal: 20, sound: true, speed: 1 }, bestStreak: 0, updatedAt: 0,
+      settings: { goal: 20, sound: true, speed: 1, lead: 0.7 }, bestStreak: 0, updatedAt: 0,
       goalDays: {}, resetAt: 0
     };
   }
@@ -486,7 +487,8 @@
     clean.settings = {
       goal: GOALS.includes(settings.goal) ? settings.goal : 20,
       sound: settings.sound !== false,
-      speed: SPEEDS.includes(settings.speed) ? settings.speed : 1
+      speed: SPEEDS.includes(settings.speed) ? settings.speed : 1,
+      lead: LEADS.includes(settings.lead) ? settings.lead : 0.7
     };
     clean.bestStreak = count(value.bestStreak);
     clean.updatedAt = count(value.updatedAt);
@@ -1026,9 +1028,35 @@
       node.buffer = buffer;
       node.connect(audio.destination);
       node.onended = () => { node.disconnect(); if (source === node) source = null; };
-      node.start();
+      // Phones and Bluetooth headphones switch their output on late: play an inaudible
+      // wake-up hiss first and start the word after the chosen delay.
+      wakeSpeaker();
+      node.start(audio.currentTime + state.settings.lead);
       source = node;
     }).catch(() => { if (token === speakToken) playElement(clip, text, slow, token); });
+  }
+
+  // A very quiet hiss (inaudible) during the lead-in: pure silence doesn't wake every speaker.
+  let waker = null;
+  let wakeBuffer = null;
+  function wakeSpeaker(extra = 0.1) {
+    if (!audio || audio.state !== "running") return;
+    try {
+      const seconds = state.settings.lead + extra;
+      if (!wakeBuffer || wakeBuffer.duration < seconds) {
+        wakeBuffer = audio.createBuffer(1, Math.ceil(1.8 * audio.sampleRate), audio.sampleRate);
+        const data = wakeBuffer.getChannelData(0);
+        for (let i = 0; i < data.length; i += 1) data[i] = (Math.random() * 2 - 1) * 0.0006;
+      }
+      const node = audio.createBufferSource();
+      node.buffer = wakeBuffer;
+      node.connect(audio.destination);
+      node.onended = () => { node.disconnect(); if (waker === node) waker = null; };
+      node.start(0, 0, seconds);
+      waker = node;
+    } catch {
+      waker = null;
+    }
   }
 
   // Fallback without Web Audio: the clip in an audio element (slow clip, else normal at 0.7×), then the device voice.
@@ -1044,7 +1072,13 @@
       const done = () => { URL.revokeObjectURL(url); if (playerUrl === url) playerUrl = null; };
       el.onended = done;
       el.onerror = done;
-      el.play()?.catch(() => { done(); if (player === el && token === speakToken) speakDevice(text, slow); });
+      // The element can start late on slow phones: keep the hiss going until it really plays.
+      wakeSpeaker(0.5);
+      el.onplaying = () => { try { waker?.stop(); } catch { /* already ended */ } };
+      setTimeout(() => {
+        if (player !== el || token !== speakToken) return;
+        el.play()?.catch(() => { done(); if (player === el && token === speakToken) speakDevice(text, slow); });
+      }, state.settings.lead * 1000);
     }).catch(() => { if (token === speakToken) speakDevice(text, slow); });
   }
 
@@ -1070,6 +1104,7 @@
     speakToken += 1;
     if (playerUrl) { URL.revokeObjectURL(playerUrl); playerUrl = null; }
     if (source) { try { source.stop(); } catch { /* already ended */ } source = null; }
+    if (waker) { try { waker.stop(); } catch { /* already ended */ } waker = null; }
     if (player) { try { player.pause(); } catch { /* already stopped */ } player = null; }
     if (!speechJob) return;
     try { synth.cancel(); } catch { /* The page can still show the answer. */ }
@@ -1396,6 +1431,7 @@
         <section class="panel"><h2>Settings</h2>
           <div class="settings-row"><label for="goal-select">Daily goal</label><select id="goal-select">${GOALS.map(g => `<option value="${g}"${g === s.goal ? " selected" : ""}>${g} XP</option>`).join("")}</select></div>
           <div class="settings-row"><label for="sound-select">Sound effects</label><select id="sound-select"><option value="on"${s.sound ? " selected" : ""}>On</option><option value="off"${s.sound ? "" : " selected"}>Off</option></select></div>
+          <div class="settings-row"><label for="lead-select">Voice start delay</label><select id="lead-select">${LEADS.map((v, i) => `<option value="${v}"${v === s.lead ? " selected" : ""}>${["Short", "Medium", "Long"][i]} (${v} s)</option>`).join("")}</select></div>
           <div class="settings-row"><label for="speed-select">Voice speed</label><select id="speed-select">${SPEEDS.map(v => `<option value="${v}"${v === s.speed ? " selected" : ""}>${v === 1 ? "Normal" : `${v}×`}</option>`).join("")}</select></div>
           <p class="muted" id="voice-note"${voice || clips.size ? " hidden" : ""}>No Portuguese voice on this device, so listening exercises are hidden. Chrome or Safari usually have one, or add "Portuguese (Portugal)" in your system's speech settings.</p>
           <button class="button danger wide" type="button" data-action="reset">Reset progress</button>
@@ -2121,6 +2157,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     }
     else if (t.id === "sound-select") state.settings.sound = t.value === "on";
     else if (t.id === "speed-select") state.settings.speed = Number(t.value);
+    else if (t.id === "lead-select") { state.settings.lead = Number(t.value); speak("Olá"); }
     else return;
     stamp();
     saveLocal();
