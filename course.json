@@ -3243,7 +3243,7 @@
     {
       "id": "a7",
       "title": "Aula 7",
-      "subtitle": "Verbos ficar e falar",
+      "subtitle": "Verbos ficar e falar · Dias da semana",
       "lessons": [
         {
           "id": "a7-ficar-falar",
@@ -3404,6 +3404,185 @@
           ]
         },
         {
+          "id": "a7-dias",
+          "title": "Dias da semana",
+          "icon": "📅",
+          "tip": "Days of the week in Portugal: segunda-feira (Monday) … sexta-feira (Friday), then sábado and domingo. They are written in lowercase. 'feira' days count from Sunday: segunda = 2nd day.",
+          "items": [
+            {
+              "id": "a7d1",
+              "kind": "vocab",
+              "pt": "segunda-feira",
+              "en": "Monday",
+              "alt_en": [
+                "monday"
+              ],
+              "emoji": "1️⃣"
+            },
+            {
+              "id": "a7d2",
+              "kind": "vocab",
+              "pt": "terça-feira",
+              "en": "Tuesday",
+              "alt_en": [
+                "tuesday"
+              ],
+              "emoji": "2️⃣"
+            },
+            {
+              "id": "a7d3",
+              "kind": "vocab",
+              "pt": "quarta-feira",
+              "en": "Wednesday",
+              "alt_en": [
+                "wednesday"
+              ],
+              "emoji": "3️⃣"
+            },
+            {
+              "id": "a7d4",
+              "kind": "vocab",
+              "pt": "quinta-feira",
+              "en": "Thursday",
+              "alt_en": [
+                "thursday"
+              ],
+              "emoji": "4️⃣"
+            },
+            {
+              "id": "a7d5",
+              "kind": "vocab",
+              "pt": "sexta-feira",
+              "en": "Friday",
+              "alt_en": [
+                "friday"
+              ],
+              "emoji": "5️⃣"
+            },
+            {
+              "id": "a7d6",
+              "kind": "vocab",
+              "pt": "sábado",
+              "en": "Saturday",
+              "alt_en": [
+                "saturday"
+              ],
+              "emoji": "6️⃣"
+            },
+            {
+              "id": "a7d7",
+              "kind": "vocab",
+              "pt": "domingo",
+              "en": "Sunday",
+              "alt_en": [
+                "sunday"
+              ],
+              "emoji": "7️⃣"
+            },
+            {
+              "id": "a7d8",
+              "kind": "vocab",
+              "pt": "o fim de semana",
+              "en": "the weekend",
+              "alt_en": [
+                "weekend"
+              ],
+              "emoji": "🌴"
+            },
+            {
+              "id": "a7d9",
+              "kind": "vocab",
+              "pt": "hoje",
+              "en": "today",
+              "emoji": "📍"
+            },
+            {
+              "id": "a7d10",
+              "kind": "phrase",
+              "pt": "Que dia é hoje?",
+              "en": "What day is it today?",
+              "alt_en": [
+                "What day is today?"
+              ]
+            },
+            {
+              "id": "a7d11",
+              "kind": "phrase",
+              "pt": "Hoje é segunda-feira",
+              "en": "Today is Monday",
+              "alt_en": [
+                "It's Monday today"
+              ]
+            },
+            {
+              "id": "a7d12",
+              "kind": "phrase",
+              "pt": "Hoje é sábado",
+              "en": "Today is Saturday"
+            },
+            {
+              "id": "a7d13",
+              "kind": "fill",
+              "prompt": "segunda-feira, terça-feira, ___, quinta-feira",
+              "answer": "quarta-feira",
+              "choices": [
+                "quarta-feira",
+                "sexta-feira",
+                "domingo"
+              ],
+              "en": "Monday, Tuesday, …, Thursday"
+            },
+            {
+              "id": "a7d14",
+              "kind": "fill",
+              "prompt": "sexta-feira, ___, domingo",
+              "answer": "sábado",
+              "choices": [
+                "sábado",
+                "segunda-feira",
+                "terça-feira"
+              ],
+              "en": "Friday, …, Sunday"
+            },
+            {
+              "id": "a7d15",
+              "kind": "fill",
+              "prompt": "Sábado e domingo são o ___.",
+              "answer": "fim de semana",
+              "choices": [
+                "fim de semana",
+                "dia",
+                "trabalho"
+              ],
+              "en": "Saturday and Sunday are the weekend."
+            },
+            {
+              "id": "a7d16",
+              "kind": "fill",
+              "prompt": "Hoje ___ quinta-feira.",
+              "answer": "é",
+              "choices": [
+                "é",
+                "sou",
+                "és"
+              ],
+              "en": "Today is Thursday."
+            },
+            {
+              "id": "a7d17",
+              "kind": "write",
+              "en": "Today is Friday.",
+              "pt": "Hoje é sexta-feira."
+            },
+            {
+              "id": "a7d18",
+              "kind": "write",
+              "en": "What day is it today?",
+              "pt": "Que dia é hoje?"
+            }
+          ]
+        },
+        {
           "id": "a7-rev",
           "title": "Revisão",
           "icon": "🏆",
@@ -3416,7 +3595,7 @@
     {
       "id": "a8",
       "title": "Aula 8",
-      "subtitle": "O, A, OS, AS · Preposições \"de\" e \"em\" · Verbos regulares (cont.)",
+      "subtitle": "O, A, OS, AS · Preposições \"de\" e \"em\" · Meses do ano",
       "lessons": [
         {
           "id": "c3-plural",
@@ -4100,6 +4279,235 @@
               "pt": "direito",
               "en": "right",
               "emoji": "➡️"
+            }
+          ]
+        },
+        {
+          "id": "a8-meses",
+          "title": "Meses do ano",
+          "icon": "🗓️",
+          "tip": "The months, in lowercase in Portugal: janeiro, fevereiro, março… 'in' a month uses em: em janeiro (in January).",
+          "items": [
+            {
+              "id": "a8m1",
+              "kind": "vocab",
+              "pt": "janeiro",
+              "en": "January",
+              "alt_en": [
+                "january"
+              ],
+              "emoji": "❄️"
+            },
+            {
+              "id": "a8m2",
+              "kind": "vocab",
+              "pt": "fevereiro",
+              "en": "February",
+              "alt_en": [
+                "february"
+              ],
+              "emoji": "💘"
+            },
+            {
+              "id": "a8m3",
+              "kind": "vocab",
+              "pt": "março",
+              "en": "March",
+              "alt_en": [
+                "march"
+              ],
+              "emoji": "🌱"
+            },
+            {
+              "id": "a8m4",
+              "kind": "vocab",
+              "pt": "abril",
+              "en": "April",
+              "alt_en": [
+                "april"
+              ],
+              "emoji": "🌧️"
+            },
+            {
+              "id": "a8m5",
+              "kind": "vocab",
+              "pt": "maio",
+              "en": "May",
+              "alt_en": [
+                "may"
+              ],
+              "emoji": "🌸"
+            },
+            {
+              "id": "a8m6",
+              "kind": "vocab",
+              "pt": "junho",
+              "en": "June",
+              "alt_en": [
+                "june"
+              ],
+              "emoji": "☀️"
+            },
+            {
+              "id": "a8m7",
+              "kind": "vocab",
+              "pt": "julho",
+              "en": "July",
+              "alt_en": [
+                "july"
+              ],
+              "emoji": "🏖️"
+            },
+            {
+              "id": "a8m8",
+              "kind": "vocab",
+              "pt": "agosto",
+              "en": "August",
+              "alt_en": [
+                "august"
+              ],
+              "emoji": "🌞"
+            },
+            {
+              "id": "a8m9",
+              "kind": "vocab",
+              "pt": "setembro",
+              "en": "September",
+              "alt_en": [
+                "september"
+              ],
+              "emoji": "🍂"
+            },
+            {
+              "id": "a8m10",
+              "kind": "vocab",
+              "pt": "outubro",
+              "en": "October",
+              "alt_en": [
+                "october"
+              ],
+              "emoji": "🎃"
+            },
+            {
+              "id": "a8m11",
+              "kind": "vocab",
+              "pt": "novembro",
+              "en": "November",
+              "alt_en": [
+                "november"
+              ],
+              "emoji": "🍁"
+            },
+            {
+              "id": "a8m12",
+              "kind": "vocab",
+              "pt": "dezembro",
+              "en": "December",
+              "alt_en": [
+                "december"
+              ],
+              "emoji": "🎄"
+            },
+            {
+              "id": "a8m13",
+              "kind": "vocab",
+              "pt": "o mês",
+              "en": "the month",
+              "alt_en": [
+                "month"
+              ],
+              "emoji": "📆"
+            },
+            {
+              "id": "a8m14",
+              "kind": "vocab",
+              "pt": "o ano",
+              "en": "the year",
+              "alt_en": [
+                "year"
+              ],
+              "emoji": "🗓️"
+            },
+            {
+              "id": "a8m15",
+              "kind": "phrase",
+              "pt": "em janeiro",
+              "en": "in January"
+            },
+            {
+              "id": "a8m16",
+              "kind": "phrase",
+              "pt": "Eu parto em março",
+              "en": "I leave in March",
+              "alt_en": [
+                "I'm leaving in March"
+              ]
+            },
+            {
+              "id": "a8m17",
+              "kind": "fill",
+              "prompt": "janeiro, fevereiro, ___, abril",
+              "answer": "março",
+              "choices": [
+                "março",
+                "maio",
+                "junho"
+              ],
+              "en": "January, February, …, April"
+            },
+            {
+              "id": "a8m18",
+              "kind": "fill",
+              "prompt": "junho, ___, agosto",
+              "answer": "julho",
+              "choices": [
+                "julho",
+                "junho",
+                "janeiro"
+              ],
+              "en": "June, …, August"
+            },
+            {
+              "id": "a8m19",
+              "kind": "fill",
+              "prompt": "outubro, novembro, ___",
+              "answer": "dezembro",
+              "choices": [
+                "dezembro",
+                "setembro",
+                "fevereiro"
+              ],
+              "en": "October, November, …"
+            },
+            {
+              "id": "a8m20",
+              "kind": "fill",
+              "prompt": "Eu parto ___ agosto.",
+              "answer": "em",
+              "choices": [
+                "em",
+                "no",
+                "de"
+              ],
+              "en": "I leave in August."
+            },
+            {
+              "id": "a8m21",
+              "kind": "write",
+              "en": "I study Portuguese in October.",
+              "pt": "Eu estudo português em outubro.",
+              "alt_pt": [
+                "Estudo português em outubro."
+              ]
+            },
+            {
+              "id": "a8m22",
+              "kind": "write",
+              "en": "We leave in December.",
+              "pt": "Nós partimos em dezembro.",
+              "alt_pt": [
+                "Partimos em dezembro."
+              ]
             }
           ]
         },
