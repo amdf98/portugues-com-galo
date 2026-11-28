@@ -2266,295 +2266,6 @@
           ]
         },
         {
-          "id": "c3-plural",
-          "title": "O, A e plural",
-          "icon": "👥",
-          "tip": "o = masculine, a = feminine. Plural: os / as and add -s. Words ending in -r or stressed -s add -es: professor → professores, japonês → japoneses.",
-          "items": [
-            {
-              "id": "c3p1",
-              "kind": "fill",
-              "prompt": "___ casa",
-              "answer": "a",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the house"
-            },
-            {
-              "id": "c3p2",
-              "kind": "fill",
-              "prompt": "___ professor",
-              "answer": "o",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the teacher (man)"
-            },
-            {
-              "id": "c3p3",
-              "kind": "fill",
-              "prompt": "___ universidade",
-              "answer": "a",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the university"
-            },
-            {
-              "id": "c3p4",
-              "kind": "fill",
-              "prompt": "___ livro",
-              "answer": "o",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the book"
-            },
-            {
-              "id": "c3p5",
-              "kind": "fill",
-              "prompt": "___ cidade",
-              "answer": "a",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the city"
-            },
-            {
-              "id": "c3p6",
-              "kind": "fill",
-              "prompt": "___ menina",
-              "answer": "a",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the girl"
-            },
-            {
-              "id": "c3p7",
-              "kind": "fill",
-              "prompt": "a casa → ___ casas",
-              "answer": "as",
-              "choices": [
-                "os",
-                "as"
-              ],
-              "en": "the houses"
-            },
-            {
-              "id": "c3p8",
-              "kind": "fill",
-              "prompt": "o professor → os ___",
-              "answer": "professores",
-              "choices": [
-                "professora",
-                "professores",
-                "professoras"
-              ],
-              "en": "the teachers"
-            },
-            {
-              "id": "c3p9",
-              "kind": "fill",
-              "prompt": "o japonês → os ___",
-              "answer": "japoneses",
-              "choices": [
-                "japonês",
-                "japoneses",
-                "japonesa"
-              ],
-              "en": "the Japanese (people)"
-            },
-            {
-              "id": "c3p10",
-              "kind": "fill",
-              "prompt": "a cidade → as ___",
-              "answer": "cidades",
-              "choices": [
-                "cidade",
-                "cidades",
-                "casas"
-              ],
-              "en": "the cities"
-            },
-            {
-              "id": "c3p11",
-              "kind": "fill",
-              "prompt": "o café → ___ cafés",
-              "answer": "os",
-              "choices": [
-                "os",
-                "as"
-              ],
-              "en": "the coffees"
-            },
-            {
-              "id": "c3p12",
-              "kind": "fill",
-              "prompt": "o amigo → os ___",
-              "answer": "amigos",
-              "choices": [
-                "amigos",
-                "amigas",
-                "amigo"
-              ],
-              "en": "the friends"
-            },
-            {
-              "id": "c3p13",
-              "kind": "vocab",
-              "pt": "a casa",
-              "en": "the house",
-              "alt_en": [
-                "house",
-                "the home"
-              ],
-              "emoji": "🏡"
-            },
-            {
-              "id": "c3p14",
-              "kind": "vocab",
-              "pt": "a universidade",
-              "en": "the university",
-              "alt_en": [
-                "university"
-              ],
-              "emoji": "🎓"
-            },
-            {
-              "id": "c3p15",
-              "kind": "vocab",
-              "pt": "a menina",
-              "en": "the girl",
-              "alt_en": [
-                "girl"
-              ],
-              "emoji": "👧"
-            },
-            {
-              "id": "c3p16",
-              "kind": "vocab",
-              "pt": "o professor",
-              "en": "the teacher",
-              "alt_en": [
-                "teacher",
-                "the professor"
-              ],
-              "emoji": "👨‍🏫"
-            },
-            {
-              "id": "c3p17",
-              "kind": "vocab",
-              "pt": "a professora",
-              "en": "the teacher (woman)",
-              "alt_en": [
-                "the teacher",
-                "teacher"
-              ],
-              "emoji": "👩‍🏫"
-            },
-            {
-              "id": "c3p18",
-              "kind": "vocab",
-              "pt": "o estudante",
-              "en": "the student",
-              "alt_en": [
-                "student"
-              ],
-              "emoji": "🧑‍🎓"
-            },
-            {
-              "id": "c3p19",
-              "kind": "vocab",
-              "pt": "a cidade",
-              "en": "the city",
-              "alt_en": [
-                "city",
-                "the town"
-              ],
-              "emoji": "🏙️"
-            },
-            {
-              "id": "c3p20",
-              "kind": "fill",
-              "prompt": "a universidade → as ___",
-              "answer": "universidades",
-              "choices": [
-                "universidade",
-                "universidades",
-                "cidades"
-              ],
-              "en": "the universities"
-            },
-            {
-              "id": "c3p21",
-              "kind": "fill",
-              "prompt": "o namorado → ___ namorados",
-              "answer": "os",
-              "choices": [
-                "os",
-                "as"
-              ],
-              "en": "the boyfriends"
-            },
-            {
-              "id": "c3p22",
-              "kind": "fill",
-              "prompt": "o estudante → os ___",
-              "answer": "estudantes",
-              "choices": [
-                "estudante",
-                "estudantes",
-                "professores"
-              ],
-              "en": "the students"
-            },
-            {
-              "id": "c3p23",
-              "kind": "fill",
-              "prompt": "a menina → as ___",
-              "answer": "meninas",
-              "choices": [
-                "menina",
-                "meninas",
-                "meninos"
-              ],
-              "en": "the girls"
-            },
-            {
-              "id": "c3p24",
-              "kind": "fill",
-              "prompt": "a professora → as ___",
-              "answer": "professoras",
-              "choices": [
-                "professora",
-                "professoras",
-                "professores"
-              ],
-              "en": "the teachers (women)"
-            },
-            {
-              "id": "c3p25",
-              "kind": "fill",
-              "prompt": "o livro → os ___",
-              "answer": "livros",
-              "choices": [
-                "livro",
-                "livros",
-                "amigos"
-              ],
-              "en": "the books"
-            }
-          ]
-        },
-        {
           "id": "c3-ler",
           "title": "Ler e escrever",
           "icon": "📖",
@@ -3705,79 +3416,294 @@
     {
       "id": "a8",
       "title": "Aula 8",
-      "subtitle": "Preposições \"de\" e \"em\" · Verbos regulares (cont.)",
+      "subtitle": "O, A, OS, AS · Preposições \"de\" e \"em\" · Verbos regulares (cont.)",
       "lessons": [
         {
-          "id": "c5-pal",
-          "title": "Direções",
-          "icon": "🧭",
-          "tip": "nove = nine, novo = new. piso and andar both mean the floor (storey) of a building.",
+          "id": "c3-plural",
+          "title": "O, A, OS, AS",
+          "icon": "👥",
+          "tip": "The articles: o (masc.), a (fem.), os / as (plural). Plural adds -s; o professor → os professores, o japonês → os japoneses. You need these for de and em: de + o = do, em + a = na.",
           "items": [
             {
-              "id": "c5w1",
-              "kind": "vocab",
-              "pt": "novo",
-              "en": "new",
-              "emoji": "🆕"
-            },
-            {
-              "id": "c5w2",
-              "kind": "vocab",
-              "pt": "nove",
-              "en": "nine",
-              "alt_en": [
-                "9"
+              "id": "c3p1",
+              "kind": "fill",
+              "prompt": "___ casa",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
               ],
-              "emoji": "9️⃣"
+              "en": "the house"
             },
             {
-              "id": "c5w3",
-              "kind": "vocab",
-              "pt": "em frente",
-              "en": "in front",
-              "alt_en": [
-                "front",
-                "straight ahead",
-                "opposite",
-                "ahead"
+              "id": "c3p2",
+              "kind": "fill",
+              "prompt": "___ professor",
+              "answer": "o",
+              "choices": [
+                "o",
+                "a"
               ],
-              "emoji": "⬆️"
+              "en": "the teacher (man)"
             },
             {
-              "id": "c5w4",
-              "kind": "vocab",
-              "pt": "o piso",
-              "en": "the floor",
-              "alt_en": [
-                "floor",
-                "the storey"
+              "id": "c3p3",
+              "kind": "fill",
+              "prompt": "___ universidade",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
               ],
-              "emoji": "🏢"
+              "en": "the university"
             },
             {
-              "id": "c5w5",
-              "kind": "vocab",
-              "pt": "o andar",
-              "en": "the floor",
-              "alt_en": [
-                "floor",
-                "the storey"
+              "id": "c3p4",
+              "kind": "fill",
+              "prompt": "___ livro",
+              "answer": "o",
+              "choices": [
+                "o",
+                "a"
               ],
-              "emoji": "🛗"
+              "en": "the book"
             },
             {
-              "id": "c5w6",
-              "kind": "vocab",
-              "pt": "esquerdo",
-              "en": "left",
-              "emoji": "⬅️"
+              "id": "c3p5",
+              "kind": "fill",
+              "prompt": "___ cidade",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the city"
             },
             {
-              "id": "c5w7",
+              "id": "c3p6",
+              "kind": "fill",
+              "prompt": "___ menina",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the girl"
+            },
+            {
+              "id": "c3p7",
+              "kind": "fill",
+              "prompt": "a casa → ___ casas",
+              "answer": "as",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the houses"
+            },
+            {
+              "id": "c3p8",
+              "kind": "fill",
+              "prompt": "o professor → os ___",
+              "answer": "professores",
+              "choices": [
+                "professora",
+                "professores",
+                "professoras"
+              ],
+              "en": "the teachers"
+            },
+            {
+              "id": "c3p9",
+              "kind": "fill",
+              "prompt": "o japonês → os ___",
+              "answer": "japoneses",
+              "choices": [
+                "japonês",
+                "japoneses",
+                "japonesa"
+              ],
+              "en": "the Japanese (people)"
+            },
+            {
+              "id": "c3p10",
+              "kind": "fill",
+              "prompt": "a cidade → as ___",
+              "answer": "cidades",
+              "choices": [
+                "cidade",
+                "cidades",
+                "casas"
+              ],
+              "en": "the cities"
+            },
+            {
+              "id": "c3p11",
+              "kind": "fill",
+              "prompt": "o café → ___ cafés",
+              "answer": "os",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the coffees"
+            },
+            {
+              "id": "c3p12",
+              "kind": "fill",
+              "prompt": "o amigo → os ___",
+              "answer": "amigos",
+              "choices": [
+                "amigos",
+                "amigas",
+                "amigo"
+              ],
+              "en": "the friends"
+            },
+            {
+              "id": "c3p13",
               "kind": "vocab",
-              "pt": "direito",
-              "en": "right",
-              "emoji": "➡️"
+              "pt": "a casa",
+              "en": "the house",
+              "alt_en": [
+                "house",
+                "the home"
+              ],
+              "emoji": "🏡"
+            },
+            {
+              "id": "c3p14",
+              "kind": "vocab",
+              "pt": "a universidade",
+              "en": "the university",
+              "alt_en": [
+                "university"
+              ],
+              "emoji": "🎓"
+            },
+            {
+              "id": "c3p15",
+              "kind": "vocab",
+              "pt": "a menina",
+              "en": "the girl",
+              "alt_en": [
+                "girl"
+              ],
+              "emoji": "👧"
+            },
+            {
+              "id": "c3p16",
+              "kind": "vocab",
+              "pt": "o professor",
+              "en": "the teacher",
+              "alt_en": [
+                "teacher",
+                "the professor"
+              ],
+              "emoji": "👨‍🏫"
+            },
+            {
+              "id": "c3p17",
+              "kind": "vocab",
+              "pt": "a professora",
+              "en": "the teacher (woman)",
+              "alt_en": [
+                "the teacher",
+                "teacher"
+              ],
+              "emoji": "👩‍🏫"
+            },
+            {
+              "id": "c3p18",
+              "kind": "vocab",
+              "pt": "o estudante",
+              "en": "the student",
+              "alt_en": [
+                "student"
+              ],
+              "emoji": "🧑‍🎓"
+            },
+            {
+              "id": "c3p19",
+              "kind": "vocab",
+              "pt": "a cidade",
+              "en": "the city",
+              "alt_en": [
+                "city",
+                "the town"
+              ],
+              "emoji": "🏙️"
+            },
+            {
+              "id": "c3p20",
+              "kind": "fill",
+              "prompt": "a universidade → as ___",
+              "answer": "universidades",
+              "choices": [
+                "universidade",
+                "universidades",
+                "cidades"
+              ],
+              "en": "the universities"
+            },
+            {
+              "id": "c3p21",
+              "kind": "fill",
+              "prompt": "o namorado → ___ namorados",
+              "answer": "os",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the boyfriends"
+            },
+            {
+              "id": "c3p22",
+              "kind": "fill",
+              "prompt": "o estudante → os ___",
+              "answer": "estudantes",
+              "choices": [
+                "estudante",
+                "estudantes",
+                "professores"
+              ],
+              "en": "the students"
+            },
+            {
+              "id": "c3p23",
+              "kind": "fill",
+              "prompt": "a menina → as ___",
+              "answer": "meninas",
+              "choices": [
+                "menina",
+                "meninas",
+                "meninos"
+              ],
+              "en": "the girls"
+            },
+            {
+              "id": "c3p24",
+              "kind": "fill",
+              "prompt": "a professora → as ___",
+              "answer": "professoras",
+              "choices": [
+                "professora",
+                "professoras",
+                "professores"
+              ],
+              "en": "the teachers (women)"
+            },
+            {
+              "id": "c3p25",
+              "kind": "fill",
+              "prompt": "o livro → os ___",
+              "answer": "livros",
+              "choices": [
+                "livro",
+                "livros",
+                "amigos"
+              ],
+              "en": "the books"
             }
           ]
         },
@@ -4100,6 +4026,80 @@
                 "location"
               ],
               "emoji": "🗺️"
+            }
+          ]
+        },
+        {
+          "id": "c5-pal",
+          "title": "Direções",
+          "icon": "🧭",
+          "tip": "nove = nine, novo = new. piso and andar both mean the floor (storey) of a building.",
+          "items": [
+            {
+              "id": "c5w1",
+              "kind": "vocab",
+              "pt": "novo",
+              "en": "new",
+              "emoji": "🆕"
+            },
+            {
+              "id": "c5w2",
+              "kind": "vocab",
+              "pt": "nove",
+              "en": "nine",
+              "alt_en": [
+                "9"
+              ],
+              "emoji": "9️⃣"
+            },
+            {
+              "id": "c5w3",
+              "kind": "vocab",
+              "pt": "em frente",
+              "en": "in front",
+              "alt_en": [
+                "front",
+                "straight ahead",
+                "opposite",
+                "ahead"
+              ],
+              "emoji": "⬆️"
+            },
+            {
+              "id": "c5w4",
+              "kind": "vocab",
+              "pt": "o piso",
+              "en": "the floor",
+              "alt_en": [
+                "floor",
+                "the storey"
+              ],
+              "emoji": "🏢"
+            },
+            {
+              "id": "c5w5",
+              "kind": "vocab",
+              "pt": "o andar",
+              "en": "the floor",
+              "alt_en": [
+                "floor",
+                "the storey"
+              ],
+              "emoji": "🛗"
+            },
+            {
+              "id": "c5w6",
+              "kind": "vocab",
+              "pt": "esquerdo",
+              "en": "left",
+              "emoji": "⬅️"
+            },
+            {
+              "id": "c5w7",
+              "kind": "vocab",
+              "pt": "direito",
+              "en": "right",
+              "emoji": "➡️"
             }
           ]
         },
