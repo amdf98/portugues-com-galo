@@ -1,0 +1,3797 @@
+{
+  "version": 1,
+  "language": "pt-PT",
+  "units": [
+    {
+      "id": "c1",
+      "title": "Aula 1",
+      "subtitle": "Phrases, vowels, classroom",
+      "lessons": [
+        {
+          "id": "c1-frases",
+          "title": "Frases úteis",
+          "icon": "💬",
+          "tip": "Useful classroom phrases. 'Com licença' is to pass or get attention; 'Desculpe' is to say sorry.",
+          "items": [
+            {
+              "id": "c1f1",
+              "kind": "phrase",
+              "pt": "Com licença",
+              "en": "Excuse me",
+              "alt_en": [
+                "Excuse me please"
+              ]
+            },
+            {
+              "id": "c1f2",
+              "kind": "phrase",
+              "pt": "Desculpe",
+              "en": "Sorry",
+              "alt_en": [
+                "Excuse me",
+                "I'm sorry"
+              ]
+            },
+            {
+              "id": "c1f3",
+              "kind": "phrase",
+              "pt": "Não entendi",
+              "en": "I didn't understand",
+              "alt_en": [
+                "I did not understand",
+                "I don't understand"
+              ]
+            },
+            {
+              "id": "c1f4",
+              "kind": "phrase",
+              "pt": "Entendi",
+              "en": "I understood",
+              "alt_en": [
+                "I understand",
+                "Got it"
+              ]
+            },
+            {
+              "id": "c1f5",
+              "kind": "phrase",
+              "pt": "O que é isto?",
+              "en": "What is this?"
+            },
+            {
+              "id": "c1f6",
+              "kind": "phrase",
+              "pt": "Mais devagar, por favor",
+              "en": "Slower, please",
+              "alt_en": [
+                "More slowly, please",
+                "Slower please"
+              ]
+            },
+            {
+              "id": "c1f7",
+              "kind": "phrase",
+              "pt": "Outra vez, por favor",
+              "en": "Again, please",
+              "alt_en": [
+                "One more time, please",
+                "Again please"
+              ]
+            },
+            {
+              "id": "c1f8",
+              "kind": "phrase",
+              "pt": "O meu nome é Amir",
+              "en": "My name is Amir",
+              "alt_pt": [
+                "Chamo-me Amir"
+              ]
+            },
+            {
+              "id": "c1f9",
+              "kind": "phrase",
+              "pt": "Chamo-me Amir",
+              "en": "I'm called Amir",
+              "alt_en": [
+                "My name is Amir",
+                "I am called Amir"
+              ],
+              "alt_pt": [
+                "O meu nome é Amir"
+              ]
+            },
+            {
+              "id": "c1f10",
+              "kind": "phrase",
+              "pt": "O que é?",
+              "en": "What is it?",
+              "alt_en": [
+                "What is that?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c1-vogais1",
+          "title": "Vogais A · E",
+          "icon": "🅰️",
+          "tip": "A can be open (pato), closed (banana) or nasal (maçã, ambulância). E can be open (pé), closed (três) or nasal (tempo).",
+          "items": [
+            {
+              "id": "c1v1",
+              "kind": "vocab",
+              "pt": "o pato",
+              "en": "the duck",
+              "alt_en": [
+                "duck"
+              ],
+              "emoji": "🦆"
+            },
+            {
+              "id": "c1v2",
+              "kind": "vocab",
+              "pt": "a banana",
+              "en": "the banana",
+              "alt_en": [
+                "banana"
+              ],
+              "emoji": "🍌"
+            },
+            {
+              "id": "c1v3",
+              "kind": "vocab",
+              "pt": "a maçã",
+              "en": "the apple",
+              "alt_en": [
+                "apple"
+              ],
+              "emoji": "🍎"
+            },
+            {
+              "id": "c1v4",
+              "kind": "vocab",
+              "pt": "o lápis",
+              "en": "the pencil",
+              "alt_en": [
+                "pencil"
+              ],
+              "emoji": "✏️"
+            },
+            {
+              "id": "c1v5",
+              "kind": "vocab",
+              "pt": "a câmara",
+              "en": "the camera",
+              "alt_en": [
+                "camera"
+              ],
+              "emoji": "📷"
+            },
+            {
+              "id": "c1v6",
+              "kind": "vocab",
+              "pt": "a ambulância",
+              "en": "the ambulance",
+              "alt_en": [
+                "ambulance"
+              ],
+              "emoji": "🚑"
+            },
+            {
+              "id": "c1v7",
+              "kind": "vocab",
+              "pt": "o pé",
+              "en": "the foot",
+              "alt_en": [
+                "foot"
+              ],
+              "emoji": "🦶"
+            },
+            {
+              "id": "c1v8",
+              "kind": "vocab",
+              "pt": "perto",
+              "en": "near",
+              "alt_en": [
+                "close"
+              ],
+              "emoji": "📍"
+            },
+            {
+              "id": "c1v9",
+              "kind": "vocab",
+              "pt": "a caneta",
+              "en": "the pen",
+              "alt_en": [
+                "pen"
+              ],
+              "emoji": "🖊️"
+            },
+            {
+              "id": "c1v10",
+              "kind": "vocab",
+              "pt": "o telefone",
+              "en": "the telephone",
+              "alt_en": [
+                "telephone",
+                "the phone",
+                "phone"
+              ],
+              "emoji": "☎️"
+            },
+            {
+              "id": "c1v11",
+              "kind": "vocab",
+              "pt": "três",
+              "en": "three",
+              "alt_en": [
+                "3"
+              ],
+              "emoji": "3️⃣"
+            },
+            {
+              "id": "c1v12",
+              "kind": "vocab",
+              "pt": "o tempo",
+              "en": "the time",
+              "alt_en": [
+                "time",
+                "the weather",
+                "weather"
+              ],
+              "emoji": "⏰"
+            }
+          ]
+        },
+        {
+          "id": "c1-vogais2",
+          "title": "Vogais I · O · U",
+          "icon": "🔤",
+          "tip": "O is open in bola, closed (ô) in falador, nasal in ponte. U is nasal in um and umbigo.",
+          "items": [
+            {
+              "id": "c1w1",
+              "kind": "vocab",
+              "pt": "o livro",
+              "en": "the book",
+              "alt_en": [
+                "book"
+              ],
+              "emoji": "📖"
+            },
+            {
+              "id": "c1w2",
+              "kind": "vocab",
+              "pt": "importante",
+              "en": "important",
+              "emoji": "❗"
+            },
+            {
+              "id": "c1w3",
+              "kind": "vocab",
+              "pt": "a bola",
+              "en": "the ball",
+              "alt_en": [
+                "ball"
+              ],
+              "emoji": "⚽"
+            },
+            {
+              "id": "c1w4",
+              "kind": "vocab",
+              "pt": "a bolacha",
+              "en": "the biscuit",
+              "alt_en": [
+                "biscuit",
+                "the cookie",
+                "cookie"
+              ],
+              "emoji": "🍪"
+            },
+            {
+              "id": "c1w5",
+              "kind": "vocab",
+              "pt": "falador",
+              "en": "talkative",
+              "emoji": "🗣️"
+            },
+            {
+              "id": "c1w6",
+              "kind": "vocab",
+              "pt": "a ponte",
+              "en": "the bridge",
+              "alt_en": [
+                "bridge"
+              ],
+              "emoji": "🌉"
+            },
+            {
+              "id": "c1w7",
+              "kind": "vocab",
+              "pt": "a uva",
+              "en": "the grape",
+              "alt_en": [
+                "grape"
+              ],
+              "emoji": "🍇"
+            },
+            {
+              "id": "c1w8",
+              "kind": "vocab",
+              "pt": "um",
+              "en": "one",
+              "alt_en": [
+                "a",
+                "1"
+              ],
+              "emoji": "1️⃣"
+            },
+            {
+              "id": "c1w9",
+              "kind": "vocab",
+              "pt": "a fábrica",
+              "en": "the factory",
+              "alt_en": [
+                "factory"
+              ],
+              "emoji": "🏭"
+            },
+            {
+              "id": "c1w10",
+              "kind": "vocab",
+              "pt": "a ajuda",
+              "en": "the help",
+              "alt_en": [
+                "help"
+              ],
+              "emoji": "🆘"
+            },
+            {
+              "id": "c1w11",
+              "kind": "vocab",
+              "pt": "o papel",
+              "en": "the paper",
+              "alt_en": [
+                "paper"
+              ],
+              "emoji": "📄"
+            },
+            {
+              "id": "c1w12",
+              "kind": "vocab",
+              "pt": "pedir",
+              "en": "to ask for",
+              "alt_en": [
+                "ask for",
+                "to request"
+              ],
+              "emoji": "🙋"
+            },
+            {
+              "id": "c1w13",
+              "kind": "vocab",
+              "pt": "doente",
+              "en": "sick",
+              "alt_en": [
+                "ill"
+              ],
+              "emoji": "🤒"
+            },
+            {
+              "id": "c1w14",
+              "kind": "vocab",
+              "pt": "fácil",
+              "en": "easy",
+              "emoji": "👌"
+            },
+            {
+              "id": "c1w15",
+              "kind": "vocab",
+              "pt": "o fim",
+              "en": "the end",
+              "alt_en": [
+                "end"
+              ],
+              "emoji": "🏁"
+            },
+            {
+              "id": "c1w16",
+              "kind": "vocab",
+              "pt": "o estômago",
+              "en": "the stomach",
+              "alt_en": [
+                "stomach"
+              ],
+              "emoji": "🫃"
+            },
+            {
+              "id": "c1w17",
+              "kind": "vocab",
+              "pt": "o umbigo",
+              "en": "the belly button",
+              "alt_en": [
+                "belly button",
+                "navel",
+                "the navel"
+              ],
+              "emoji": "🔘"
+            },
+            {
+              "id": "c1w18",
+              "kind": "vocab",
+              "pt": "o panda",
+              "en": "the panda",
+              "alt_en": [
+                "panda"
+              ],
+              "emoji": "🐼"
+            },
+            {
+              "id": "c1w19",
+              "kind": "vocab",
+              "pt": "a tromba",
+              "en": "the trunk (of an elephant)",
+              "alt_en": [
+                "trunk",
+                "the trunk"
+              ],
+              "emoji": "🐘"
+            },
+            {
+              "id": "c1w20",
+              "kind": "vocab",
+              "pt": "jota",
+              "en": "J (the letter)",
+              "alt_en": [
+                "j",
+                "the letter j"
+              ],
+              "emoji": "🔤"
+            }
+          ]
+        },
+        {
+          "id": "c1-sala",
+          "title": "Na sala de aula",
+          "icon": "🏫",
+          "tip": "O que é isto? = What is this? Answer: Isto é um… (masculine) / Isto é uma… (feminine).",
+          "items": [
+            {
+              "id": "c1s1",
+              "kind": "vocab",
+              "pt": "um quadro",
+              "en": "a board",
+              "alt_en": [
+                "board",
+                "a blackboard",
+                "a whiteboard"
+              ],
+              "emoji": "🧑‍🏫"
+            },
+            {
+              "id": "c1s2",
+              "kind": "vocab",
+              "pt": "uma janela",
+              "en": "a window",
+              "alt_en": [
+                "window"
+              ],
+              "emoji": "🪟"
+            },
+            {
+              "id": "c1s3",
+              "kind": "vocab",
+              "pt": "uma mesa",
+              "en": "a table",
+              "alt_en": [
+                "table",
+                "a desk"
+              ],
+              "emoji": "🪑"
+            },
+            {
+              "id": "c1s4",
+              "kind": "vocab",
+              "pt": "uma porta",
+              "en": "a door",
+              "alt_en": [
+                "door"
+              ],
+              "emoji": "🚪"
+            },
+            {
+              "id": "c1s5",
+              "kind": "vocab",
+              "pt": "um caderno",
+              "en": "a notebook",
+              "alt_en": [
+                "notebook"
+              ],
+              "emoji": "📓"
+            },
+            {
+              "id": "c1s6",
+              "kind": "vocab",
+              "pt": "um computador",
+              "en": "a computer",
+              "alt_en": [
+                "computer"
+              ],
+              "emoji": "💻"
+            },
+            {
+              "id": "c1s7",
+              "kind": "phrase",
+              "pt": "Isto é uma janela",
+              "en": "This is a window"
+            },
+            {
+              "id": "c1s8",
+              "kind": "phrase",
+              "pt": "Isto é um computador",
+              "en": "This is a computer"
+            },
+            {
+              "id": "c1s9",
+              "kind": "fill",
+              "prompt": "Isto é ___ mesa.",
+              "answer": "uma",
+              "choices": [
+                "um",
+                "uma"
+              ],
+              "en": "This is a table."
+            },
+            {
+              "id": "c1s10",
+              "kind": "fill",
+              "prompt": "Isto é ___ caderno.",
+              "answer": "um",
+              "choices": [
+                "um",
+                "uma"
+              ],
+              "en": "This is a notebook."
+            },
+            {
+              "id": "c1s11",
+              "kind": "fill",
+              "prompt": "O que é ___?",
+              "answer": "isto",
+              "choices": [
+                "isto",
+                "este",
+                "esta"
+              ],
+              "en": "What is this?"
+            },
+            {
+              "id": "c1s12",
+              "kind": "vocab",
+              "pt": "a sala de aula",
+              "en": "the classroom",
+              "alt_en": [
+                "classroom"
+              ],
+              "emoji": "🏫"
+            }
+          ]
+        },
+        {
+          "id": "c1-extra",
+          "title": "Palavras extra",
+          "icon": "☕",
+          "tip": "Café com cheirinho is a coffee with a dash of brandy. Fixe means cool. TPC = Trabalho Para Casa (homework).",
+          "items": [
+            {
+              "id": "c1e1",
+              "kind": "vocab",
+              "pt": "beber",
+              "en": "to drink",
+              "alt_en": [
+                "drink"
+              ],
+              "emoji": "🥤"
+            },
+            {
+              "id": "c1e2",
+              "kind": "vocab",
+              "pt": "a cerveja",
+              "en": "the beer",
+              "alt_en": [
+                "beer"
+              ],
+              "emoji": "🍺"
+            },
+            {
+              "id": "c1e3",
+              "kind": "phrase",
+              "pt": "Beber cerveja",
+              "en": "To drink beer",
+              "alt_en": [
+                "Drink beer"
+              ]
+            },
+            {
+              "id": "c1e4",
+              "kind": "phrase",
+              "pt": "Tomar café",
+              "en": "To have coffee",
+              "alt_en": [
+                "Have coffee",
+                "To have a coffee"
+              ]
+            },
+            {
+              "id": "c1e5",
+              "kind": "vocab",
+              "pt": "fumar",
+              "en": "to smoke",
+              "alt_en": [
+                "smoke"
+              ],
+              "emoji": "🚬"
+            },
+            {
+              "id": "c1e6",
+              "kind": "vocab",
+              "pt": "fixe",
+              "en": "cool",
+              "alt_en": [
+                "great"
+              ],
+              "emoji": "😎"
+            },
+            {
+              "id": "c1e7",
+              "kind": "vocab",
+              "pt": "o comando",
+              "en": "the remote control",
+              "alt_en": [
+                "remote control",
+                "the remote",
+                "remote"
+              ],
+              "emoji": "📺"
+            },
+            {
+              "id": "c1e8",
+              "kind": "vocab",
+              "pt": "o ananás",
+              "en": "the pineapple",
+              "alt_en": [
+                "pineapple"
+              ],
+              "emoji": "🍍"
+            },
+            {
+              "id": "c1e9",
+              "kind": "vocab",
+              "pt": "o lixo",
+              "en": "the rubbish",
+              "alt_en": [
+                "rubbish",
+                "the trash",
+                "trash",
+                "the garbage",
+                "garbage"
+              ],
+              "emoji": "🗑️"
+            },
+            {
+              "id": "c1e10",
+              "kind": "vocab",
+              "pt": "o chão",
+              "en": "the floor",
+              "alt_en": [
+                "floor",
+                "the ground",
+                "ground"
+              ],
+              "emoji": "🟫"
+            },
+            {
+              "id": "c1e11",
+              "kind": "vocab",
+              "pt": "a vida",
+              "en": "the life",
+              "alt_en": [
+                "life"
+              ],
+              "emoji": "🌱"
+            },
+            {
+              "id": "c1e12",
+              "kind": "vocab",
+              "pt": "o amigo",
+              "en": "the friend",
+              "alt_en": [
+                "friend"
+              ],
+              "emoji": "🤝"
+            },
+            {
+              "id": "c1e13",
+              "kind": "vocab",
+              "pt": "a planta",
+              "en": "the plant",
+              "alt_en": [
+                "plant"
+              ],
+              "emoji": "🪴"
+            },
+            {
+              "id": "c1e14",
+              "kind": "phrase",
+              "pt": "Café com cheirinho",
+              "en": "Coffee with a dash of brandy",
+              "alt_en": [
+                "Coffee with brandy"
+              ]
+            },
+            {
+              "id": "c1e15",
+              "kind": "vocab",
+              "pt": "o TPC",
+              "en": "the homework",
+              "alt_en": [
+                "homework"
+              ],
+              "emoji": "📝"
+            },
+            {
+              "id": "c1e16",
+              "kind": "vocab",
+              "pt": "o cigarro",
+              "en": "the cigarette",
+              "alt_en": [
+                "cigarette"
+              ],
+              "emoji": "🚬"
+            },
+            {
+              "id": "c1e17",
+              "kind": "phrase",
+              "pt": "Fumar um cigarro",
+              "en": "To smoke a cigarette",
+              "alt_en": [
+                "Smoke a cigarette"
+              ]
+            },
+            {
+              "id": "c1e18",
+              "kind": "phrase",
+              "pt": "Tomar banho",
+              "en": "To take a shower",
+              "alt_en": [
+                "Take a shower",
+                "To have a shower"
+              ]
+            },
+            {
+              "id": "c1e19",
+              "kind": "vocab",
+              "pt": "o cheirinho",
+              "en": "the little smell",
+              "alt_en": [
+                "little smell",
+                "smell",
+                "the smell"
+              ],
+              "emoji": "👃"
+            }
+          ]
+        },
+        {
+          "id": "c1-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read a short text and answer, write sentences yourself, then a short free text. Tap 🔊 to hear the text.",
+          "items": [
+            {
+              "id": "c1l-r1",
+              "kind": "read",
+              "passage": "— O que é isto?\n— Isto é um quadro.\n— E isto?\n— É uma janela. Isto é uma mesa e isto é um computador.\n— Desculpe, não entendi. Mais devagar, por favor!",
+              "question": "What is the first object?",
+              "answer": "um quadro",
+              "choices": [
+                "um quadro",
+                "uma porta",
+                "um caderno"
+              ]
+            },
+            {
+              "id": "c1l-r2",
+              "kind": "read",
+              "passage": "— O que é isto?\n— Isto é um quadro.\n— E isto?\n— É uma janela. Isto é uma mesa e isto é um computador.\n— Desculpe, não entendi. Mais devagar, por favor!",
+              "question": "Which object is NOT in the text?",
+              "answer": "uma porta",
+              "choices": [
+                "uma porta",
+                "uma janela",
+                "um computador"
+              ]
+            },
+            {
+              "id": "c1l-r3",
+              "kind": "read",
+              "passage": "— O que é isto?\n— Isto é um quadro.\n— E isto?\n— É uma janela. Isto é uma mesa e isto é um computador.\n— Desculpe, não entendi. Mais devagar, por favor!",
+              "question": "What does the student ask at the end?",
+              "answer": "Mais devagar, por favor",
+              "choices": [
+                "Mais devagar, por favor",
+                "Outra vez, por favor",
+                "Com licença"
+              ]
+            },
+            {
+              "id": "c1l-w1",
+              "kind": "write",
+              "en": "This is a notebook.",
+              "pt": "Isto é um caderno."
+            },
+            {
+              "id": "c1l-w2",
+              "kind": "write",
+              "en": "Sorry, I didn't understand.",
+              "pt": "Desculpe, não entendi."
+            },
+            {
+              "id": "c1l-w3",
+              "kind": "write",
+              "en": "Again, please. Slower, please.",
+              "pt": "Outra vez, por favor. Mais devagar, por favor."
+            },
+            {
+              "id": "c1l-t1",
+              "kind": "task",
+              "prompt": "Write 3 short sentences about things in your classroom, like: Isto é uma mesa.",
+              "example": "Isto é uma mesa. Isto é um computador. Isto é uma janela.",
+              "hints": [
+                "Isto é…",
+                "um / uma",
+                "quadro",
+                "janela",
+                "mesa",
+                "porta",
+                "caderno",
+                "computador"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Aula 2",
+      "subtitle": "Who is it? Sounds, countries",
+      "lessons": [
+        {
+          "id": "c2-quem",
+          "title": "Quem é?",
+          "icon": "🙋",
+          "tip": "isto = this (objects). este (masc.) / esta (fem.) = this (objects and people). Quem é este? = Who is this?",
+          "items": [
+            {
+              "id": "c2q1",
+              "kind": "phrase",
+              "pt": "Quem é este?",
+              "en": "Who is this?"
+            },
+            {
+              "id": "c2q2",
+              "kind": "phrase",
+              "pt": "Este é o Amir",
+              "en": "This is Amir"
+            },
+            {
+              "id": "c2q3",
+              "kind": "phrase",
+              "pt": "Esta é a Zofia",
+              "en": "This is Zofia"
+            },
+            {
+              "id": "c2q4",
+              "kind": "phrase",
+              "pt": "Quem é?",
+              "en": "Who is it?",
+              "alt_en": [
+                "Who is that?"
+              ]
+            },
+            {
+              "id": "c2q5",
+              "kind": "phrase",
+              "pt": "Sou eu",
+              "en": "It's me",
+              "alt_en": [
+                "It is me"
+              ]
+            },
+            {
+              "id": "c2q6",
+              "kind": "phrase",
+              "pt": "É o Miguel",
+              "en": "It's Miguel",
+              "alt_en": [
+                "It is Miguel"
+              ]
+            },
+            {
+              "id": "c2q7",
+              "kind": "fill",
+              "prompt": "___ é o Amir.",
+              "answer": "Este",
+              "choices": [
+                "Este",
+                "Esta",
+                "Isto"
+              ],
+              "en": "This is Amir."
+            },
+            {
+              "id": "c2q8",
+              "kind": "fill",
+              "prompt": "___ é a Zofia.",
+              "answer": "Esta",
+              "choices": [
+                "Este",
+                "Esta",
+                "Isto"
+              ],
+              "en": "This is Zofia."
+            },
+            {
+              "id": "c2q9",
+              "kind": "fill",
+              "prompt": "Quem é ___? (a woman)",
+              "answer": "esta",
+              "choices": [
+                "este",
+                "esta",
+                "isto"
+              ],
+              "en": "Who is this?"
+            },
+            {
+              "id": "c2q10",
+              "kind": "vocab",
+              "pt": "a rua",
+              "en": "the street",
+              "alt_en": [
+                "street"
+              ],
+              "emoji": "🛣️"
+            },
+            {
+              "id": "c2q11",
+              "kind": "phrase",
+              "pt": "É a Zofia",
+              "en": "It's Zofia",
+              "alt_en": [
+                "It is Zofia"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c2-lhnhch",
+          "title": "LH · NH · CH",
+          "icon": "🪺",
+          "tip": "h alone is silent: (h)aver. lh (palha), nh (ninho) and ch (chão) are special sounds: listen and repeat. Vowel pairs: ai, ei, ou, ui. Nasal: ãe, õe, ão (não).",
+          "items": [
+            {
+              "id": "c2s1",
+              "kind": "vocab",
+              "pt": "a palha",
+              "en": "the straw",
+              "alt_en": [
+                "straw"
+              ],
+              "emoji": "🌾"
+            },
+            {
+              "id": "c2s2",
+              "kind": "vocab",
+              "pt": "a folha",
+              "en": "the leaf",
+              "alt_en": [
+                "leaf",
+                "the sheet",
+                "sheet"
+              ],
+              "emoji": "🍃"
+            },
+            {
+              "id": "c2s3",
+              "kind": "vocab",
+              "pt": "a agulha",
+              "en": "the needle",
+              "alt_en": [
+                "needle"
+              ],
+              "emoji": "🪡"
+            },
+            {
+              "id": "c2s4",
+              "kind": "vocab",
+              "pt": "o ninho",
+              "en": "the nest",
+              "alt_en": [
+                "nest"
+              ],
+              "emoji": "🪺"
+            },
+            {
+              "id": "c2s5",
+              "kind": "vocab",
+              "pt": "chamar",
+              "en": "to call",
+              "alt_en": [
+                "call"
+              ],
+              "emoji": "📣"
+            },
+            {
+              "id": "c2s6",
+              "kind": "vocab",
+              "pt": "a chuva",
+              "en": "the rain",
+              "alt_en": [
+                "rain"
+              ],
+              "emoji": "🌧️"
+            },
+            {
+              "id": "c2s7",
+              "kind": "vocab",
+              "pt": "não",
+              "en": "no",
+              "alt_en": [
+                "not"
+              ],
+              "emoji": "🚫"
+            },
+            {
+              "id": "c2s8",
+              "kind": "vocab",
+              "pt": "haver",
+              "en": "there to be",
+              "alt_en": [
+                "to exist"
+              ],
+              "emoji": "🔇"
+            }
+          ]
+        },
+        {
+          "id": "c2-rs",
+          "title": "R · S",
+          "icon": "🚗",
+          "tip": "Strong r at the start of a word or as rr (rato, carro). Soft r alone in the middle (caro). s = /s/ at the start or as ss (sala, massa), /z/ between vowels (mesa).",
+          "items": [
+            {
+              "id": "c2r1",
+              "kind": "vocab",
+              "pt": "o rato",
+              "en": "the mouse",
+              "alt_en": [
+                "mouse",
+                "the rat",
+                "rat"
+              ],
+              "emoji": "🐭"
+            },
+            {
+              "id": "c2r2",
+              "kind": "vocab",
+              "pt": "o carro",
+              "en": "the car",
+              "alt_en": [
+                "car"
+              ],
+              "emoji": "🚗"
+            },
+            {
+              "id": "c2r3",
+              "kind": "vocab",
+              "pt": "caro",
+              "en": "expensive",
+              "alt_en": [
+                "dear"
+              ],
+              "emoji": "💰"
+            },
+            {
+              "id": "c2r4",
+              "kind": "vocab",
+              "pt": "soletrar",
+              "en": "to spell",
+              "alt_en": [
+                "spell"
+              ],
+              "emoji": "🔡"
+            },
+            {
+              "id": "c2r5",
+              "kind": "phrase",
+              "pt": "Este carro é muito caro",
+              "en": "This car is very expensive"
+            },
+            {
+              "id": "c2r6",
+              "kind": "vocab",
+              "pt": "a sala",
+              "en": "the room",
+              "alt_en": [
+                "room",
+                "the living room"
+              ],
+              "emoji": "🛋️"
+            },
+            {
+              "id": "c2r7",
+              "kind": "vocab",
+              "pt": "a massa",
+              "en": "the pasta",
+              "alt_en": [
+                "pasta",
+                "the dough"
+              ],
+              "emoji": "🍝"
+            },
+            {
+              "id": "c2r8",
+              "kind": "vocab",
+              "pt": "a mesa",
+              "en": "the table",
+              "alt_en": [
+                "table"
+              ],
+              "emoji": "🪑"
+            }
+          ]
+        },
+        {
+          "id": "c2-cgq",
+          "title": "C · Ç · G · Q",
+          "icon": "🎸",
+          "tip": "ca/co/cu = k, ce/ci = s, ç = s (cabeça). ga/go/gu = hard g, ge/gi = soft 'zh' (gelado). gue/gui = hard g (guerra, guitarra). qua = kwa, que = ke, qui = ki.",
+          "items": [
+            {
+              "id": "c2c1",
+              "kind": "vocab",
+              "pt": "a cabeça",
+              "en": "the head",
+              "alt_en": [
+                "head"
+              ],
+              "emoji": "🙆"
+            },
+            {
+              "id": "c2c2",
+              "kind": "vocab",
+              "pt": "o pescoço",
+              "en": "the neck",
+              "alt_en": [
+                "neck"
+              ],
+              "emoji": "🦒"
+            },
+            {
+              "id": "c2c3",
+              "kind": "vocab",
+              "pt": "o açúcar",
+              "en": "the sugar",
+              "alt_en": [
+                "sugar"
+              ],
+              "emoji": "🍬"
+            },
+            {
+              "id": "c2c4",
+              "kind": "vocab",
+              "pt": "o gato",
+              "en": "the cat",
+              "alt_en": [
+                "cat"
+              ],
+              "emoji": "🐱"
+            },
+            {
+              "id": "c2c5",
+              "kind": "vocab",
+              "pt": "o gelado",
+              "en": "the ice cream",
+              "alt_en": [
+                "ice cream"
+              ],
+              "emoji": "🍦"
+            },
+            {
+              "id": "c2c6",
+              "kind": "vocab",
+              "pt": "o gigante",
+              "en": "the giant",
+              "alt_en": [
+                "giant"
+              ],
+              "emoji": "🗿"
+            },
+            {
+              "id": "c2c7",
+              "kind": "vocab",
+              "pt": "o golo",
+              "en": "the goal",
+              "alt_en": [
+                "goal"
+              ],
+              "emoji": "🥅"
+            },
+            {
+              "id": "c2c8",
+              "kind": "vocab",
+              "pt": "a guerra",
+              "en": "the war",
+              "alt_en": [
+                "war"
+              ],
+              "emoji": "⚔️"
+            },
+            {
+              "id": "c2c9",
+              "kind": "vocab",
+              "pt": "a guitarra",
+              "en": "the guitar",
+              "alt_en": [
+                "guitar"
+              ],
+              "emoji": "🎸"
+            },
+            {
+              "id": "c2c10",
+              "kind": "vocab",
+              "pt": "quem",
+              "en": "who",
+              "emoji": "❓"
+            },
+            {
+              "id": "c2c11",
+              "kind": "vocab",
+              "pt": "quarta-feira",
+              "en": "Wednesday",
+              "emoji": "📅"
+            },
+            {
+              "id": "c2c12",
+              "kind": "vocab",
+              "pt": "quinta-feira",
+              "en": "Thursday",
+              "emoji": "🗓️"
+            },
+            {
+              "id": "c2c13",
+              "kind": "vocab",
+              "pt": "quotidiano",
+              "en": "daily",
+              "alt_en": [
+                "everyday"
+              ],
+              "emoji": "🔁"
+            },
+            {
+              "id": "c2c14",
+              "kind": "vocab",
+              "pt": "a gola",
+              "en": "the collar",
+              "alt_en": [
+                "collar"
+              ],
+              "emoji": "👔"
+            }
+          ]
+        },
+        {
+          "id": "c2-paises",
+          "title": "Países",
+          "icon": "🌍",
+          "tip": "Country names in European Portuguese: Irão (not Irã), Polónia (not Polônia).",
+          "items": [
+            {
+              "id": "c2p1",
+              "kind": "vocab",
+              "pt": "Portugal",
+              "en": "Portugal",
+              "emoji": "🇵🇹"
+            },
+            {
+              "id": "c2p2",
+              "kind": "vocab",
+              "pt": "Espanha",
+              "en": "Spain",
+              "emoji": "🇪🇸"
+            },
+            {
+              "id": "c2p3",
+              "kind": "vocab",
+              "pt": "Ucrânia",
+              "en": "Ukraine",
+              "emoji": "🇺🇦"
+            },
+            {
+              "id": "c2p4",
+              "kind": "vocab",
+              "pt": "Itália",
+              "en": "Italy",
+              "emoji": "🇮🇹"
+            },
+            {
+              "id": "c2p5",
+              "kind": "vocab",
+              "pt": "Alemanha",
+              "en": "Germany",
+              "emoji": "🇩🇪"
+            },
+            {
+              "id": "c2p6",
+              "kind": "vocab",
+              "pt": "Irão",
+              "en": "Iran",
+              "emoji": "🇮🇷"
+            },
+            {
+              "id": "c2p7",
+              "kind": "vocab",
+              "pt": "Brasil",
+              "en": "Brazil",
+              "emoji": "🇧🇷"
+            },
+            {
+              "id": "c2p8",
+              "kind": "vocab",
+              "pt": "Inglaterra",
+              "en": "England",
+              "emoji": "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+            },
+            {
+              "id": "c2p9",
+              "kind": "vocab",
+              "pt": "Polónia",
+              "en": "Poland",
+              "emoji": "🇵🇱"
+            },
+            {
+              "id": "c2p10",
+              "kind": "vocab",
+              "pt": "China",
+              "en": "China",
+              "emoji": "🇨🇳"
+            },
+            {
+              "id": "c2p11",
+              "kind": "vocab",
+              "pt": "Japão",
+              "en": "Japan",
+              "emoji": "🇯🇵"
+            }
+          ]
+        },
+        {
+          "id": "c2-nacio",
+          "title": "Nacionalidades",
+          "icon": "🧑‍🤝‍🧑",
+          "tip": "Masculine usually ends in -o / -ês / -ão, feminine in -a / -esa / -ã: português → portuguesa, alemão → alemã.",
+          "items": [
+            {
+              "id": "c2n1",
+              "kind": "vocab",
+              "pt": "português",
+              "en": "Portuguese (man)",
+              "alt_en": [
+                "Portuguese"
+              ],
+              "emoji": "🇵🇹"
+            },
+            {
+              "id": "c2n2",
+              "kind": "vocab",
+              "pt": "portuguesa",
+              "en": "Portuguese (woman)",
+              "alt_en": [
+                "Portuguese"
+              ],
+              "emoji": "🇵🇹"
+            },
+            {
+              "id": "c2n3",
+              "kind": "vocab",
+              "pt": "iraniano",
+              "en": "Iranian (man)",
+              "alt_en": [
+                "Iranian"
+              ],
+              "emoji": "🇮🇷"
+            },
+            {
+              "id": "c2n4",
+              "kind": "vocab",
+              "pt": "iraniana",
+              "en": "Iranian (woman)",
+              "alt_en": [
+                "Iranian"
+              ],
+              "emoji": "🇮🇷"
+            },
+            {
+              "id": "c2n5",
+              "kind": "vocab",
+              "pt": "alemão",
+              "en": "German (man)",
+              "alt_en": [
+                "German"
+              ],
+              "emoji": "🇩🇪"
+            },
+            {
+              "id": "c2n6",
+              "kind": "vocab",
+              "pt": "alemã",
+              "en": "German (woman)",
+              "alt_en": [
+                "German"
+              ],
+              "emoji": "🇩🇪"
+            },
+            {
+              "id": "c2n7",
+              "kind": "vocab",
+              "pt": "inglês",
+              "en": "English (man)",
+              "alt_en": [
+                "English"
+              ],
+              "emoji": "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+            },
+            {
+              "id": "c2n8",
+              "kind": "vocab",
+              "pt": "inglesa",
+              "en": "English (woman)",
+              "alt_en": [
+                "English"
+              ],
+              "emoji": "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+            },
+            {
+              "id": "c2n9",
+              "kind": "fill",
+              "prompt": "Ele é ___. (Portugal)",
+              "answer": "português",
+              "choices": [
+                "português",
+                "portuguesa",
+                "Portugal"
+              ],
+              "en": "He is Portuguese."
+            },
+            {
+              "id": "c2n10",
+              "kind": "fill",
+              "prompt": "Ela é ___. (Itália)",
+              "answer": "italiana",
+              "choices": [
+                "italiano",
+                "italiana",
+                "Itália"
+              ],
+              "en": "She is Italian."
+            },
+            {
+              "id": "c2n11",
+              "kind": "fill",
+              "prompt": "Ela é ___. (Espanha)",
+              "answer": "espanhola",
+              "choices": [
+                "espanhol",
+                "espanhola",
+                "espanha"
+              ],
+              "en": "She is Spanish."
+            },
+            {
+              "id": "c2n12",
+              "kind": "fill",
+              "prompt": "Ele é ___. (Ucrânia)",
+              "answer": "ucraniano",
+              "choices": [
+                "ucraniano",
+                "ucraniana",
+                "ucrânio"
+              ],
+              "en": "He is Ukrainian."
+            },
+            {
+              "id": "c2n13",
+              "kind": "fill",
+              "prompt": "Ela é ___. (Brasil)",
+              "answer": "brasileira",
+              "choices": [
+                "brasileiro",
+                "brasileira",
+                "Brasil"
+              ],
+              "en": "She is Brazilian."
+            },
+            {
+              "id": "c2n14",
+              "kind": "fill",
+              "prompt": "Ele é ___. (Polónia)",
+              "answer": "polaco",
+              "choices": [
+                "polaco",
+                "polaca",
+                "Polónia"
+              ],
+              "en": "He is Polish."
+            },
+            {
+              "id": "c2n15",
+              "kind": "fill",
+              "prompt": "Ela é ___. (China)",
+              "answer": "chinesa",
+              "choices": [
+                "chinês",
+                "chinesa",
+                "china"
+              ],
+              "en": "She is Chinese."
+            },
+            {
+              "id": "c2n16",
+              "kind": "fill",
+              "prompt": "Ele é ___. (Japão)",
+              "answer": "japonês",
+              "choices": [
+                "japonês",
+                "japonesa",
+                "japão"
+              ],
+              "en": "He is Japanese."
+            }
+          ]
+        },
+        {
+          "id": "c2-nacio2",
+          "title": "Nacionalidades 2",
+          "icon": "🌐",
+          "tip": "Masculine and feminine: espanhol → espanhola, ucraniano → ucraniana, chinês → chinesa, japonês → japonesa.",
+          "items": [
+            {
+              "id": "c2m1",
+              "kind": "vocab",
+              "pt": "espanhol",
+              "en": "Spanish (man)",
+              "alt_en": [
+                "Spanish"
+              ],
+              "emoji": "🇪🇸"
+            },
+            {
+              "id": "c2m2",
+              "kind": "vocab",
+              "pt": "espanhola",
+              "en": "Spanish (woman)",
+              "alt_en": [
+                "Spanish"
+              ],
+              "emoji": "🇪🇸"
+            },
+            {
+              "id": "c2m3",
+              "kind": "vocab",
+              "pt": "ucraniano",
+              "en": "Ukrainian (man)",
+              "alt_en": [
+                "Ukrainian"
+              ],
+              "emoji": "🇺🇦"
+            },
+            {
+              "id": "c2m4",
+              "kind": "vocab",
+              "pt": "ucraniana",
+              "en": "Ukrainian (woman)",
+              "alt_en": [
+                "Ukrainian"
+              ],
+              "emoji": "🇺🇦"
+            },
+            {
+              "id": "c2m5",
+              "kind": "vocab",
+              "pt": "italiano",
+              "en": "Italian (man)",
+              "alt_en": [
+                "Italian"
+              ],
+              "emoji": "🇮🇹"
+            },
+            {
+              "id": "c2m6",
+              "kind": "vocab",
+              "pt": "italiana",
+              "en": "Italian (woman)",
+              "alt_en": [
+                "Italian"
+              ],
+              "emoji": "🇮🇹"
+            },
+            {
+              "id": "c2m7",
+              "kind": "vocab",
+              "pt": "brasileiro",
+              "en": "Brazilian (man)",
+              "alt_en": [
+                "Brazilian"
+              ],
+              "emoji": "🇧🇷"
+            },
+            {
+              "id": "c2m8",
+              "kind": "vocab",
+              "pt": "brasileira",
+              "en": "Brazilian (woman)",
+              "alt_en": [
+                "Brazilian"
+              ],
+              "emoji": "🇧🇷"
+            },
+            {
+              "id": "c2m9",
+              "kind": "vocab",
+              "pt": "polaco",
+              "en": "Polish (man)",
+              "alt_en": [
+                "Polish"
+              ],
+              "emoji": "🇵🇱"
+            },
+            {
+              "id": "c2m10",
+              "kind": "vocab",
+              "pt": "polaca",
+              "en": "Polish (woman)",
+              "alt_en": [
+                "Polish"
+              ],
+              "emoji": "🇵🇱"
+            },
+            {
+              "id": "c2m11",
+              "kind": "vocab",
+              "pt": "chinês",
+              "en": "Chinese (man)",
+              "alt_en": [
+                "Chinese"
+              ],
+              "emoji": "🇨🇳"
+            },
+            {
+              "id": "c2m12",
+              "kind": "vocab",
+              "pt": "chinesa",
+              "en": "Chinese (woman)",
+              "alt_en": [
+                "Chinese"
+              ],
+              "emoji": "🇨🇳"
+            },
+            {
+              "id": "c2m13",
+              "kind": "vocab",
+              "pt": "japonês",
+              "en": "Japanese (man)",
+              "alt_en": [
+                "Japanese"
+              ],
+              "emoji": "🇯🇵"
+            },
+            {
+              "id": "c2m14",
+              "kind": "vocab",
+              "pt": "japonesa",
+              "en": "Japanese (woman)",
+              "alt_en": [
+                "Japanese"
+              ],
+              "emoji": "🇯🇵"
+            },
+            {
+              "id": "c2m15",
+              "kind": "fill",
+              "prompt": "Ele é ___. (Itália)",
+              "answer": "italiano",
+              "choices": [
+                "italiano",
+                "italiana",
+                "Itália"
+              ],
+              "en": "He is Italian."
+            },
+            {
+              "id": "c2m16",
+              "kind": "fill",
+              "prompt": "Ele é ___. (Espanha)",
+              "answer": "espanhol",
+              "choices": [
+                "espanhol",
+                "espanhola",
+                "Espanha"
+              ],
+              "en": "He is Spanish."
+            },
+            {
+              "id": "c2m17",
+              "kind": "fill",
+              "prompt": "Ela é ___. (Ucrânia)",
+              "answer": "ucraniana",
+              "choices": [
+                "ucraniano",
+                "ucraniana",
+                "Ucrânia"
+              ],
+              "en": "She is Ukrainian."
+            },
+            {
+              "id": "c2m18",
+              "kind": "fill",
+              "prompt": "Ele é ___. (Brasil)",
+              "answer": "brasileiro",
+              "choices": [
+                "brasileiro",
+                "brasileira",
+                "Brasil"
+              ],
+              "en": "He is Brazilian."
+            },
+            {
+              "id": "c2m19",
+              "kind": "fill",
+              "prompt": "Ela é ___. (Polónia)",
+              "answer": "polaca",
+              "choices": [
+                "polaco",
+                "polaca",
+                "Polónia"
+              ],
+              "en": "She is Polish."
+            },
+            {
+              "id": "c2m20",
+              "kind": "fill",
+              "prompt": "Ele é ___. (China)",
+              "answer": "chinês",
+              "choices": [
+                "chinês",
+                "chinesa",
+                "China"
+              ],
+              "en": "He is Chinese."
+            },
+            {
+              "id": "c2m21",
+              "kind": "fill",
+              "prompt": "Ela é ___. (Japão)",
+              "answer": "japonesa",
+              "choices": [
+                "japonês",
+                "japonesa",
+                "Japão"
+              ],
+              "en": "She is Japanese."
+            }
+          ]
+        },
+        {
+          "id": "c2-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read a short text and answer, write sentences yourself, then a short free text. Tap 🔊 to hear the text.",
+          "items": [
+            {
+              "id": "c2l-r1",
+              "kind": "read",
+              "passage": "— Quem é este?\n— Este é o Miguel. Ele é português.\n— E quem é esta?\n— Esta é a Zofia. Ela é polaca.\n— E tu?\n— Sou eu, o Amir!",
+              "question": "What nationality is Miguel?",
+              "answer": "português",
+              "choices": [
+                "português",
+                "polaco",
+                "iraniano"
+              ]
+            },
+            {
+              "id": "c2l-r2",
+              "kind": "read",
+              "passage": "— Quem é este?\n— Este é o Miguel. Ele é português.\n— E quem é esta?\n— Esta é a Zofia. Ela é polaca.\n— E tu?\n— Sou eu, o Amir!",
+              "question": "What nationality is Zofia?",
+              "answer": "polaca",
+              "choices": [
+                "polaca",
+                "portuguesa",
+                "italiana"
+              ]
+            },
+            {
+              "id": "c2l-r3",
+              "kind": "read",
+              "passage": "— Quem é este?\n— Este é o Miguel. Ele é português.\n— E quem é esta?\n— Esta é a Zofia. Ela é polaca.\n— E tu?\n— Sou eu, o Amir!",
+              "question": "How does Amir say \"It's me\"?",
+              "answer": "Sou eu",
+              "choices": [
+                "Sou eu",
+                "É a Zofia",
+                "Quem é?"
+              ]
+            },
+            {
+              "id": "c2l-w1",
+              "kind": "write",
+              "en": "This is Zofia.",
+              "pt": "Esta é a Zofia."
+            },
+            {
+              "id": "c2l-w2",
+              "kind": "write",
+              "en": "He is Italian.",
+              "pt": "Ele é italiano."
+            },
+            {
+              "id": "c2l-w3",
+              "kind": "write",
+              "en": "She is Spanish.",
+              "pt": "Ela é espanhola."
+            },
+            {
+              "id": "c2l-t1",
+              "kind": "task",
+              "prompt": "Write who 3 people are and their nationality, like: Este é o Miguel. Ele é português.",
+              "example": "Este é o João. Ele é brasileiro. Esta é a Sara. Ela é portuguesa. Esta é a Zofia. Ela é polaca.",
+              "hints": [
+                "Este é o…",
+                "Esta é a…",
+                "Ele é…",
+                "Ela é…",
+                "português / portuguesa"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Aula 3",
+      "subtitle": "Verb SER, introductions, plurals",
+      "lessons": [
+        {
+          "id": "c3-ser",
+          "title": "Verbo SER",
+          "icon": "🧍",
+          "tip": "SER (to be): eu sou, tu és, ele/ela/você é, nós somos, vocês são, eles/elas são.",
+          "items": [
+            {
+              "id": "c3s1",
+              "kind": "fill",
+              "prompt": "Eu ___ iraniano.",
+              "answer": "sou",
+              "choices": [
+                "sou",
+                "és",
+                "é",
+                "somos"
+              ],
+              "en": "I am Iranian."
+            },
+            {
+              "id": "c3s2",
+              "kind": "fill",
+              "prompt": "Tu ___ ucraniana.",
+              "answer": "és",
+              "choices": [
+                "sou",
+                "és",
+                "é",
+                "são"
+              ],
+              "en": "You are Ukrainian."
+            },
+            {
+              "id": "c3s3",
+              "kind": "fill",
+              "prompt": "Ele ___ português.",
+              "answer": "é",
+              "choices": [
+                "sou",
+                "és",
+                "é",
+                "somos"
+              ],
+              "en": "He is Portuguese."
+            },
+            {
+              "id": "c3s4",
+              "kind": "fill",
+              "prompt": "Nós ___ estudantes.",
+              "answer": "somos",
+              "choices": [
+                "sou",
+                "é",
+                "somos",
+                "são"
+              ],
+              "en": "We are students."
+            },
+            {
+              "id": "c3s5",
+              "kind": "fill",
+              "prompt": "Vocês ___ amigos.",
+              "answer": "são",
+              "choices": [
+                "és",
+                "é",
+                "somos",
+                "são"
+              ],
+              "en": "You (plural) are friends."
+            },
+            {
+              "id": "c3s6",
+              "kind": "fill",
+              "prompt": "Elas ___ brasileiras.",
+              "answer": "são",
+              "choices": [
+                "é",
+                "somos",
+                "são",
+                "sou"
+              ],
+              "en": "They are Brazilian."
+            },
+            {
+              "id": "c3s7",
+              "kind": "fill",
+              "prompt": "Ela ___ a Sara.",
+              "answer": "é",
+              "choices": [
+                "sou",
+                "és",
+                "é",
+                "são"
+              ],
+              "en": "She is Sara."
+            },
+            {
+              "id": "c3s8",
+              "kind": "phrase",
+              "pt": "Eu sou iraniano",
+              "en": "I am Iranian",
+              "alt_en": [
+                "I'm Iranian"
+              ]
+            },
+            {
+              "id": "c3s9",
+              "kind": "phrase",
+              "pt": "Eu sou portuguesa, e tu?",
+              "en": "I am Portuguese, and you?",
+              "alt_en": [
+                "I'm Portuguese, and you?"
+              ]
+            },
+            {
+              "id": "c3s10",
+              "kind": "phrase",
+              "pt": "Nós somos estudantes",
+              "en": "We are students",
+              "alt_en": [
+                "We're students"
+              ]
+            },
+            {
+              "id": "c3s11",
+              "kind": "phrase",
+              "pt": "Eu sou ucraniana",
+              "en": "I am Ukrainian (woman)",
+              "alt_en": [
+                "I am Ukrainian",
+                "I'm Ukrainian"
+              ]
+            },
+            {
+              "id": "c3s12",
+              "kind": "phrase",
+              "pt": "Eu sou portuguesa e tu és ucraniana",
+              "en": "I am Portuguese and you are Ukrainian",
+              "alt_en": [
+                "I'm Portuguese and you're Ukrainian"
+              ]
+            },
+            {
+              "id": "c3s13",
+              "kind": "fill",
+              "prompt": "Você ___ brasileiro.",
+              "answer": "é",
+              "choices": [
+                "sou",
+                "és",
+                "é",
+                "são"
+              ],
+              "en": "You (formal) are Brazilian."
+            }
+          ]
+        },
+        {
+          "id": "c3-apres",
+          "title": "Apresentações",
+          "icon": "🤝",
+          "tip": "Como está? is formal, Como estás? is informal. Muito prazer = Nice to meet you. When someone sneezes: Saúde! or Santinho!",
+          "items": [
+            {
+              "id": "c3a1",
+              "kind": "phrase",
+              "pt": "Olá",
+              "en": "Hello",
+              "alt_en": [
+                "Hi"
+              ]
+            },
+            {
+              "id": "c3a2",
+              "kind": "phrase",
+              "pt": "Tudo bem?",
+              "en": "All good?",
+              "alt_en": [
+                "How are things?",
+                "Everything OK?",
+                "Everything good?"
+              ]
+            },
+            {
+              "id": "c3a3",
+              "kind": "phrase",
+              "pt": "Muito prazer",
+              "en": "Nice to meet you",
+              "alt_en": [
+                "Pleased to meet you"
+              ]
+            },
+            {
+              "id": "c3a4",
+              "kind": "phrase",
+              "pt": "Sou a Sara",
+              "en": "I'm Sara",
+              "alt_en": [
+                "I am Sara"
+              ]
+            },
+            {
+              "id": "c3a5",
+              "kind": "phrase",
+              "pt": "Eu estudo Direito",
+              "en": "I study law",
+              "alt_en": [
+                "I'm studying law"
+              ]
+            },
+            {
+              "id": "c3a6",
+              "kind": "phrase",
+              "pt": "Esta é a minha namorada",
+              "en": "This is my girlfriend"
+            },
+            {
+              "id": "c3a7",
+              "kind": "phrase",
+              "pt": "Tomas um café?",
+              "en": "Will you have a coffee?",
+              "alt_en": [
+                "Do you want a coffee?",
+                "Are you having a coffee?",
+                "Would you like a coffee?"
+              ]
+            },
+            {
+              "id": "c3a8",
+              "kind": "phrase",
+              "pt": "Adeus",
+              "en": "Goodbye",
+              "alt_en": [
+                "Bye"
+              ]
+            },
+            {
+              "id": "c3a9",
+              "kind": "phrase",
+              "pt": "Santinho!",
+              "en": "Bless you!",
+              "alt_en": [
+                "Bless you"
+              ]
+            },
+            {
+              "id": "c3a10",
+              "kind": "vocab",
+              "pt": "o namorado",
+              "en": "the boyfriend",
+              "alt_en": [
+                "boyfriend"
+              ],
+              "emoji": "💑"
+            },
+            {
+              "id": "c3a11",
+              "kind": "vocab",
+              "pt": "a namorada",
+              "en": "the girlfriend",
+              "alt_en": [
+                "girlfriend"
+              ],
+              "emoji": "💑"
+            },
+            {
+              "id": "c3a12",
+              "kind": "phrase",
+              "pt": "Saúde!",
+              "en": "Bless you!",
+              "alt_en": [
+                "Bless you",
+                "Cheers"
+              ]
+            },
+            {
+              "id": "c3a13",
+              "kind": "phrase",
+              "pt": "Santinha!",
+              "en": "Bless you! (to a woman)",
+              "alt_en": [
+                "Bless you!",
+                "Bless you"
+              ]
+            },
+            {
+              "id": "c3a14",
+              "kind": "phrase",
+              "pt": "Olá, Sara! Tudo bem?",
+              "en": "Hi, Sara! All good?",
+              "alt_en": [
+                "Hello, Sara! All good?",
+                "Hi Sara! How are things?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c3-x",
+          "title": "O X e mais",
+          "icon": "❌",
+          "tip": "X has several sounds: /ks/ in boxe, 'sh' in baixa, /z/ in exame. bem = well, bom = good.",
+          "items": [
+            {
+              "id": "c3x1",
+              "kind": "vocab",
+              "pt": "o boxe",
+              "en": "boxing",
+              "alt_en": [
+                "the boxing"
+              ],
+              "emoji": "🥊"
+            },
+            {
+              "id": "c3x2",
+              "kind": "vocab",
+              "pt": "baixa",
+              "en": "low",
+              "alt_en": [
+                "short",
+                "downtown"
+              ],
+              "emoji": "⬇️"
+            },
+            {
+              "id": "c3x3",
+              "kind": "vocab",
+              "pt": "o exame",
+              "en": "the exam",
+              "alt_en": [
+                "exam"
+              ],
+              "emoji": "📝"
+            },
+            {
+              "id": "c3x4",
+              "kind": "vocab",
+              "pt": "o nascimento",
+              "en": "the birth",
+              "alt_en": [
+                "birth"
+              ],
+              "emoji": "👶"
+            },
+            {
+              "id": "c3x5",
+              "kind": "vocab",
+              "pt": "bem",
+              "en": "well",
+              "alt_en": [
+                "fine"
+              ],
+              "emoji": "👍"
+            },
+            {
+              "id": "c3x6",
+              "kind": "vocab",
+              "pt": "bom",
+              "en": "good",
+              "emoji": "⭐"
+            },
+            {
+              "id": "c3x7",
+              "kind": "vocab",
+              "pt": "o lar",
+              "en": "the home",
+              "alt_en": [
+                "home"
+              ],
+              "emoji": "🏠"
+            }
+          ]
+        },
+        {
+          "id": "c3-plural",
+          "title": "O, A e plural",
+          "icon": "👥",
+          "tip": "o = masculine, a = feminine. Plural: os / as and add -s. Words ending in -r or stressed -s add -es: professor → professores, japonês → japoneses.",
+          "items": [
+            {
+              "id": "c3p1",
+              "kind": "fill",
+              "prompt": "___ casa",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the house"
+            },
+            {
+              "id": "c3p2",
+              "kind": "fill",
+              "prompt": "___ professor",
+              "answer": "o",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the teacher (man)"
+            },
+            {
+              "id": "c3p3",
+              "kind": "fill",
+              "prompt": "___ universidade",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the university"
+            },
+            {
+              "id": "c3p4",
+              "kind": "fill",
+              "prompt": "___ livro",
+              "answer": "o",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the book"
+            },
+            {
+              "id": "c3p5",
+              "kind": "fill",
+              "prompt": "___ cidade",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the city"
+            },
+            {
+              "id": "c3p6",
+              "kind": "fill",
+              "prompt": "___ menina",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the girl"
+            },
+            {
+              "id": "c3p7",
+              "kind": "fill",
+              "prompt": "a casa → ___ casas",
+              "answer": "as",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the houses"
+            },
+            {
+              "id": "c3p8",
+              "kind": "fill",
+              "prompt": "o professor → os ___",
+              "answer": "professores",
+              "choices": [
+                "professora",
+                "professores",
+                "professoras"
+              ],
+              "en": "the teachers"
+            },
+            {
+              "id": "c3p9",
+              "kind": "fill",
+              "prompt": "o japonês → os ___",
+              "answer": "japoneses",
+              "choices": [
+                "japonês",
+                "japoneses",
+                "japonesa"
+              ],
+              "en": "the Japanese (people)"
+            },
+            {
+              "id": "c3p10",
+              "kind": "fill",
+              "prompt": "a cidade → as ___",
+              "answer": "cidades",
+              "choices": [
+                "cidade",
+                "cidades",
+                "casas"
+              ],
+              "en": "the cities"
+            },
+            {
+              "id": "c3p11",
+              "kind": "fill",
+              "prompt": "o café → ___ cafés",
+              "answer": "os",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the coffees"
+            },
+            {
+              "id": "c3p12",
+              "kind": "fill",
+              "prompt": "o amigo → os ___",
+              "answer": "amigos",
+              "choices": [
+                "amigos",
+                "amigas",
+                "amigo"
+              ],
+              "en": "the friends"
+            },
+            {
+              "id": "c3p13",
+              "kind": "vocab",
+              "pt": "a casa",
+              "en": "the house",
+              "alt_en": [
+                "house",
+                "the home"
+              ],
+              "emoji": "🏡"
+            },
+            {
+              "id": "c3p14",
+              "kind": "vocab",
+              "pt": "a universidade",
+              "en": "the university",
+              "alt_en": [
+                "university"
+              ],
+              "emoji": "🎓"
+            },
+            {
+              "id": "c3p15",
+              "kind": "vocab",
+              "pt": "a menina",
+              "en": "the girl",
+              "alt_en": [
+                "girl"
+              ],
+              "emoji": "👧"
+            },
+            {
+              "id": "c3p16",
+              "kind": "vocab",
+              "pt": "o professor",
+              "en": "the teacher",
+              "alt_en": [
+                "teacher",
+                "the professor"
+              ],
+              "emoji": "👨‍🏫"
+            },
+            {
+              "id": "c3p17",
+              "kind": "vocab",
+              "pt": "a professora",
+              "en": "the teacher (woman)",
+              "alt_en": [
+                "the teacher",
+                "teacher"
+              ],
+              "emoji": "👩‍🏫"
+            },
+            {
+              "id": "c3p18",
+              "kind": "vocab",
+              "pt": "o estudante",
+              "en": "the student",
+              "alt_en": [
+                "student"
+              ],
+              "emoji": "🧑‍🎓"
+            },
+            {
+              "id": "c3p19",
+              "kind": "vocab",
+              "pt": "a cidade",
+              "en": "the city",
+              "alt_en": [
+                "city",
+                "the town"
+              ],
+              "emoji": "🏙️"
+            },
+            {
+              "id": "c3p20",
+              "kind": "fill",
+              "prompt": "a universidade → as ___",
+              "answer": "universidades",
+              "choices": [
+                "universidade",
+                "universidades",
+                "cidades"
+              ],
+              "en": "the universities"
+            },
+            {
+              "id": "c3p21",
+              "kind": "fill",
+              "prompt": "o namorado → ___ namorados",
+              "answer": "os",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the boyfriends"
+            },
+            {
+              "id": "c3p22",
+              "kind": "fill",
+              "prompt": "o estudante → os ___",
+              "answer": "estudantes",
+              "choices": [
+                "estudante",
+                "estudantes",
+                "professores"
+              ],
+              "en": "the students"
+            },
+            {
+              "id": "c3p23",
+              "kind": "fill",
+              "prompt": "a menina → as ___",
+              "answer": "meninas",
+              "choices": [
+                "menina",
+                "meninas",
+                "meninos"
+              ],
+              "en": "the girls"
+            },
+            {
+              "id": "c3p24",
+              "kind": "fill",
+              "prompt": "a professora → as ___",
+              "answer": "professoras",
+              "choices": [
+                "professora",
+                "professoras",
+                "professores"
+              ],
+              "en": "the teachers (women)"
+            },
+            {
+              "id": "c3p25",
+              "kind": "fill",
+              "prompt": "o livro → os ___",
+              "answer": "livros",
+              "choices": [
+                "livro",
+                "livros",
+                "amigos"
+              ],
+              "en": "the books"
+            }
+          ]
+        },
+        {
+          "id": "c3-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read a short text and answer, write sentences yourself, then a short free text. Tap 🔊 to hear the text.",
+          "items": [
+            {
+              "id": "c3l-r1",
+              "kind": "read",
+              "passage": "— Olá! Sou a Sara. Tudo bem?\n— Tudo bem! Muito prazer. Eu sou o Amir.\n— Eu sou portuguesa. E tu?\n— Eu sou iraniano. Eu estudo português.\n— Tomas um café?\n— Sim! Adeus!",
+              "question": "What is Sara's nationality?",
+              "answer": "portuguesa",
+              "choices": [
+                "portuguesa",
+                "iraniana",
+                "ucraniana"
+              ]
+            },
+            {
+              "id": "c3l-r2",
+              "kind": "read",
+              "passage": "— Olá! Sou a Sara. Tudo bem?\n— Tudo bem! Muito prazer. Eu sou o Amir.\n— Eu sou portuguesa. E tu?\n— Eu sou iraniano. Eu estudo português.\n— Tomas um café?\n— Sim! Adeus!",
+              "question": "What does Amir study?",
+              "answer": "português",
+              "choices": [
+                "português",
+                "Direito",
+                "inglês"
+              ]
+            },
+            {
+              "id": "c3l-r3",
+              "kind": "read",
+              "passage": "— Olá! Sou a Sara. Tudo bem?\n— Tudo bem! Muito prazer. Eu sou o Amir.\n— Eu sou portuguesa. E tu?\n— Eu sou iraniano. Eu estudo português.\n— Tomas um café?\n— Sim! Adeus!",
+              "question": "What does Sara offer Amir?",
+              "answer": "um café",
+              "choices": [
+                "um café",
+                "uma cerveja",
+                "um cigarro"
+              ]
+            },
+            {
+              "id": "c3l-w1",
+              "kind": "write",
+              "en": "Nice to meet you. I'm Sara.",
+              "pt": "Muito prazer. Sou a Sara.",
+              "alt_pt": [
+                "Muito prazer. Eu sou a Sara."
+              ]
+            },
+            {
+              "id": "c3l-w2",
+              "kind": "write",
+              "en": "I am Iranian, and you?",
+              "pt": "Eu sou iraniano, e tu?",
+              "alt_pt": [
+                "Sou iraniano, e tu?"
+              ]
+            },
+            {
+              "id": "c3l-w3",
+              "kind": "write",
+              "en": "We are students.",
+              "pt": "Nós somos estudantes.",
+              "alt_pt": [
+                "Somos estudantes."
+              ]
+            },
+            {
+              "id": "c3l-t1",
+              "kind": "task",
+              "prompt": "Introduce yourself in 3–4 sentences: your name, your nationality and what you study.",
+              "example": "Olá! Chamo-me Amir. Eu sou iraniano. Eu estudo português. Muito prazer!",
+              "hints": [
+                "Olá!",
+                "Chamo-me…",
+                "Eu sou…",
+                "Eu estudo…",
+                "Muito prazer"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Aula 4",
+      "subtitle": "Greetings, numbers, -AR verbs",
+      "lessons": [
+        {
+          "id": "c4-expr",
+          "title": "Expressões",
+          "icon": "👋",
+          "tip": "Até já = see you in a moment, Até logo = see you later. Como estás? (informal) / Como está? (formal). Unstressed e often sounds like i (telefone, de).",
+          "items": [
+            {
+              "id": "c4e1",
+              "kind": "phrase",
+              "pt": "Bom dia!",
+              "en": "Good morning!",
+              "alt_en": [
+                "Good morning"
+              ]
+            },
+            {
+              "id": "c4e2",
+              "kind": "phrase",
+              "pt": "Até logo!",
+              "en": "See you later!",
+              "alt_en": [
+                "See you later"
+              ]
+            },
+            {
+              "id": "c4e3",
+              "kind": "phrase",
+              "pt": "Até já!",
+              "en": "See you soon!",
+              "alt_en": [
+                "See you in a moment",
+                "See you soon"
+              ]
+            },
+            {
+              "id": "c4e4",
+              "kind": "phrase",
+              "pt": "Como estás?",
+              "en": "How are you?",
+              "alt_en": [
+                "How are you"
+              ]
+            },
+            {
+              "id": "c4e5",
+              "kind": "phrase",
+              "pt": "Como está?",
+              "en": "How are you? (formal)",
+              "alt_en": [
+                "How are you?",
+                "How are you"
+              ]
+            },
+            {
+              "id": "c4e6",
+              "kind": "phrase",
+              "pt": "Olha a Sara!",
+              "en": "Look, it's Sara!",
+              "alt_en": [
+                "Look at Sara!",
+                "Look, Sara!"
+              ]
+            },
+            {
+              "id": "c4e7",
+              "kind": "phrase",
+              "pt": "Olha o João!",
+              "en": "Look, it's João!",
+              "alt_en": [
+                "Look at João!",
+                "Look, João!"
+              ]
+            },
+            {
+              "id": "c4e8",
+              "kind": "vocab",
+              "pt": "nada",
+              "en": "nothing",
+              "emoji": "🫥"
+            }
+          ]
+        },
+        {
+          "id": "c4-num",
+          "title": "Números",
+          "icon": "🔢",
+          "tip": "Numbers 0–10, plus cinquenta (50) and oitenta (80). In class you did a ditado (dictation) of phone numbers: listen and pick the right number.",
+          "items": [
+            {
+              "id": "c4n0",
+              "kind": "vocab",
+              "pt": "zero",
+              "en": "zero",
+              "alt_en": [
+                "0"
+              ],
+              "emoji": "0️⃣"
+            },
+            {
+              "id": "c4n1",
+              "kind": "vocab",
+              "pt": "um",
+              "en": "one",
+              "alt_en": [
+                "1"
+              ],
+              "emoji": "1️⃣"
+            },
+            {
+              "id": "c4n2",
+              "kind": "vocab",
+              "pt": "dois",
+              "en": "two",
+              "alt_en": [
+                "2"
+              ],
+              "emoji": "2️⃣"
+            },
+            {
+              "id": "c4n3",
+              "kind": "vocab",
+              "pt": "três",
+              "en": "three",
+              "alt_en": [
+                "3"
+              ],
+              "emoji": "3️⃣"
+            },
+            {
+              "id": "c4n4",
+              "kind": "vocab",
+              "pt": "quatro",
+              "en": "four",
+              "alt_en": [
+                "4"
+              ],
+              "emoji": "4️⃣"
+            },
+            {
+              "id": "c4n5",
+              "kind": "vocab",
+              "pt": "cinco",
+              "en": "five",
+              "alt_en": [
+                "5"
+              ],
+              "emoji": "5️⃣"
+            },
+            {
+              "id": "c4n6",
+              "kind": "vocab",
+              "pt": "seis",
+              "en": "six",
+              "alt_en": [
+                "6"
+              ],
+              "emoji": "6️⃣"
+            },
+            {
+              "id": "c4n7",
+              "kind": "vocab",
+              "pt": "sete",
+              "en": "seven",
+              "alt_en": [
+                "7"
+              ],
+              "emoji": "7️⃣"
+            },
+            {
+              "id": "c4n8",
+              "kind": "vocab",
+              "pt": "oito",
+              "en": "eight",
+              "alt_en": [
+                "8"
+              ],
+              "emoji": "8️⃣"
+            },
+            {
+              "id": "c4n9",
+              "kind": "vocab",
+              "pt": "nove",
+              "en": "nine",
+              "alt_en": [
+                "9"
+              ],
+              "emoji": "9️⃣"
+            },
+            {
+              "id": "c4n10",
+              "kind": "vocab",
+              "pt": "dez",
+              "en": "ten",
+              "alt_en": [
+                "10"
+              ],
+              "emoji": "🔟"
+            },
+            {
+              "id": "c4n11",
+              "kind": "vocab",
+              "pt": "cinquenta",
+              "en": "fifty",
+              "alt_en": [
+                "50"
+              ],
+              "emoji": "5️⃣"
+            },
+            {
+              "id": "c4n12",
+              "kind": "vocab",
+              "pt": "oitenta",
+              "en": "eighty",
+              "alt_en": [
+                "80"
+              ],
+              "emoji": "8️⃣"
+            },
+            {
+              "id": "c4n13",
+              "kind": "vocab",
+              "pt": "o ditado",
+              "en": "the dictation",
+              "alt_en": [
+                "dictation"
+              ],
+              "emoji": "✍️"
+            },
+            {
+              "id": "c4n14",
+              "kind": "phrase",
+              "pt": "dois um três dois seis sete oito nove cinco",
+              "en": "213 267 895",
+              "alt_en": [
+                "213267895"
+              ]
+            },
+            {
+              "id": "c4n15",
+              "kind": "phrase",
+              "pt": "dois um seis seis sete oito cinco quatro três",
+              "en": "216 678 543",
+              "alt_en": [
+                "216678543"
+              ]
+            },
+            {
+              "id": "c4n16",
+              "kind": "phrase",
+              "pt": "dois um sete seis sete seis cinco quatro quatro",
+              "en": "217 676 544",
+              "alt_en": [
+                "217676544"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4-ar",
+          "title": "Verbos em -AR",
+          "icon": "🔁",
+          "tip": "Regular -AR verbs: drop -ar and add eu -o, tu -as, nós -amos. estudar → estudo, estudas, estudamos.",
+          "items": [
+            {
+              "id": "c4v1",
+              "kind": "vocab",
+              "pt": "estudar",
+              "en": "to study",
+              "alt_en": [
+                "study"
+              ],
+              "emoji": "📚"
+            },
+            {
+              "id": "c4v2",
+              "kind": "vocab",
+              "pt": "pagar",
+              "en": "to pay",
+              "alt_en": [
+                "pay"
+              ],
+              "emoji": "💳"
+            },
+            {
+              "id": "c4v3",
+              "kind": "vocab",
+              "pt": "tomar",
+              "en": "to take",
+              "alt_en": [
+                "take",
+                "to have"
+              ],
+              "emoji": "☕"
+            },
+            {
+              "id": "c4v4",
+              "kind": "vocab",
+              "pt": "morar",
+              "en": "to live",
+              "alt_en": [
+                "live",
+                "to reside"
+              ],
+              "emoji": "🏠"
+            },
+            {
+              "id": "c4v5",
+              "kind": "vocab",
+              "pt": "ficar",
+              "en": "to stay",
+              "alt_en": [
+                "stay",
+                "to be located"
+              ],
+              "emoji": "📍"
+            },
+            {
+              "id": "c4v6",
+              "kind": "vocab",
+              "pt": "falar",
+              "en": "to speak",
+              "alt_en": [
+                "speak",
+                "to talk"
+              ],
+              "emoji": "🗣️"
+            },
+            {
+              "id": "c4v9",
+              "kind": "fill",
+              "prompt": "Eu ___ português. (estudar)",
+              "answer": "estudo",
+              "choices": [
+                "estudo",
+                "estudas",
+                "estudamos"
+              ],
+              "en": "I study Portuguese."
+            },
+            {
+              "id": "c4v10",
+              "kind": "fill",
+              "prompt": "Tu ___ em Lisboa. (morar)",
+              "answer": "moras",
+              "choices": [
+                "moro",
+                "moras",
+                "moramos"
+              ],
+              "en": "You live in Lisbon."
+            },
+            {
+              "id": "c4v11",
+              "kind": "fill",
+              "prompt": "Nós ___ o café. (pagar)",
+              "answer": "pagamos",
+              "choices": [
+                "pago",
+                "pagas",
+                "pagamos"
+              ],
+              "en": "We pay for the coffee."
+            },
+            {
+              "id": "c4v12",
+              "kind": "fill",
+              "prompt": "Eu ___-me Amir. (chamar)",
+              "answer": "chamo",
+              "choices": [
+                "chamo",
+                "chamas",
+                "chamamos"
+              ],
+              "en": "My name is Amir."
+            },
+            {
+              "id": "c4v13",
+              "kind": "fill",
+              "prompt": "Tu ___ um café? (tomar)",
+              "answer": "tomas",
+              "choices": [
+                "tomo",
+                "tomas",
+                "tomamos"
+              ],
+              "en": "Will you have a coffee?"
+            },
+            {
+              "id": "c4v14",
+              "kind": "fill",
+              "prompt": "Nós ___ português. (falar)",
+              "answer": "falamos",
+              "choices": [
+                "falo",
+                "falas",
+                "falamos"
+              ],
+              "en": "We speak Portuguese."
+            },
+            {
+              "id": "c4v15",
+              "kind": "fill",
+              "prompt": "Tu ___? (fumar)",
+              "answer": "fumas",
+              "choices": [
+                "fumo",
+                "fumas",
+                "fumamos"
+              ],
+              "en": "Do you smoke?"
+            },
+            {
+              "id": "c4v16",
+              "kind": "phrase",
+              "pt": "Eu estudo português",
+              "en": "I study Portuguese",
+              "alt_en": [
+                "I'm studying Portuguese"
+              ]
+            },
+            {
+              "id": "c4v17",
+              "kind": "phrase",
+              "pt": "Nós falamos português",
+              "en": "We speak Portuguese"
+            },
+            {
+              "id": "c4v18",
+              "kind": "fill",
+              "prompt": "Tu ___ português? (estudar)",
+              "answer": "estudas",
+              "choices": [
+                "estudo",
+                "estudas",
+                "estudamos"
+              ],
+              "en": "Do you study Portuguese?"
+            },
+            {
+              "id": "c4v19",
+              "kind": "fill",
+              "prompt": "Nós ___ português. (estudar)",
+              "answer": "estudamos",
+              "choices": [
+                "estudo",
+                "estudas",
+                "estudamos"
+              ],
+              "en": "We study Portuguese."
+            },
+            {
+              "id": "c4v20",
+              "kind": "fill",
+              "prompt": "Como te ___? (chamar)",
+              "answer": "chamas",
+              "choices": [
+                "chamo",
+                "chamas",
+                "chamamos"
+              ],
+              "en": "What's your name?"
+            },
+            {
+              "id": "c4v21",
+              "kind": "fill",
+              "prompt": "Nós ___ a Sara. (chamar)",
+              "answer": "chamamos",
+              "choices": [
+                "chamo",
+                "chamas",
+                "chamamos"
+              ],
+              "en": "We call Sara."
+            }
+          ]
+        },
+        {
+          "id": "c4-novas",
+          "title": "Palavras novas",
+          "icon": "✨",
+          "tip": "porque = because. Trabalho can mean work or job. escrever (-ER) and partir (-IR) are the other two verb groups.",
+          "items": [
+            {
+              "id": "c4w1",
+              "kind": "vocab",
+              "pt": "agora",
+              "en": "now",
+              "emoji": "⏱️"
+            },
+            {
+              "id": "c4w2",
+              "kind": "vocab",
+              "pt": "difícil",
+              "en": "difficult",
+              "alt_en": [
+                "hard"
+              ],
+              "emoji": "🧗"
+            },
+            {
+              "id": "c4w3",
+              "kind": "vocab",
+              "pt": "ainda",
+              "en": "still",
+              "alt_en": [
+                "yet"
+              ],
+              "emoji": "⏳"
+            },
+            {
+              "id": "c4w4",
+              "kind": "vocab",
+              "pt": "também",
+              "en": "also",
+              "alt_en": [
+                "too",
+                "as well"
+              ],
+              "emoji": "➕"
+            },
+            {
+              "id": "c4w5",
+              "kind": "vocab",
+              "pt": "a empresa",
+              "en": "the company",
+              "alt_en": [
+                "company",
+                "the business",
+                "the firm"
+              ],
+              "emoji": "🏢"
+            },
+            {
+              "id": "c4w6",
+              "kind": "vocab",
+              "pt": "o trabalho",
+              "en": "the work",
+              "alt_en": [
+                "work",
+                "the job",
+                "job"
+              ],
+              "emoji": "💼"
+            },
+            {
+              "id": "c4w7",
+              "kind": "vocab",
+              "pt": "porque",
+              "en": "because",
+              "emoji": "💡"
+            },
+            {
+              "id": "c4w8",
+              "kind": "vocab",
+              "pt": "a estadia",
+              "en": "the stay",
+              "alt_en": [
+                "stay"
+              ],
+              "emoji": "🛏️"
+            },
+            {
+              "id": "c4v7",
+              "kind": "vocab",
+              "pt": "escrever",
+              "en": "to write",
+              "alt_en": [
+                "write"
+              ],
+              "emoji": "✍️"
+            },
+            {
+              "id": "c4v8",
+              "kind": "vocab",
+              "pt": "partir",
+              "en": "to leave",
+              "alt_en": [
+                "leave",
+                "to break",
+                "to depart"
+              ],
+              "emoji": "🚆"
+            },
+            {
+              "id": "c4w11",
+              "kind": "vocab",
+              "pt": "fica",
+              "en": "it is located",
+              "alt_en": [
+                "is located",
+                "it stays",
+                "stays"
+              ],
+              "emoji": "📍"
+            }
+          ]
+        },
+        {
+          "id": "c4-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read a short text and answer, write sentences yourself, then a short free text. Tap 🔊 to hear the text.",
+          "items": [
+            {
+              "id": "c4l-r1",
+              "kind": "read",
+              "passage": "— Bom dia, João! Como estás?\n— Tudo bem! Olha a Sara!\n— Olá, Sara! Tomas um café?\n— Agora não. Eu estudo português. Até logo!\n— Até já!",
+              "question": "How do they greet João?",
+              "answer": "Bom dia",
+              "choices": [
+                "Bom dia",
+                "Até logo",
+                "Adeus"
+              ]
+            },
+            {
+              "id": "c4l-r2",
+              "kind": "read",
+              "passage": "— Bom dia, João! Como estás?\n— Tudo bem! Olha a Sara!\n— Olá, Sara! Tomas um café?\n— Agora não. Eu estudo português. Até logo!\n— Até já!",
+              "question": "Does Sara want a coffee now?",
+              "answer": "Agora não",
+              "choices": [
+                "Agora não",
+                "Sim",
+                "Tudo bem"
+              ]
+            },
+            {
+              "id": "c4l-r3",
+              "kind": "read",
+              "passage": "— Bom dia, João! Como estás?\n— Tudo bem! Olha a Sara!\n— Olá, Sara! Tomas um café?\n— Agora não. Eu estudo português. Até logo!\n— Até já!",
+              "question": "What is Sara doing?",
+              "answer": "Eu estudo português",
+              "choices": [
+                "Eu estudo português",
+                "Eu pago o café",
+                "Eu moro em Lisboa"
+              ]
+            },
+            {
+              "id": "c4l-w1",
+              "kind": "write",
+              "en": "I study Portuguese.",
+              "pt": "Eu estudo português.",
+              "alt_pt": [
+                "Estudo português."
+              ]
+            },
+            {
+              "id": "c4l-w2",
+              "kind": "write",
+              "en": "Do you smoke?",
+              "pt": "Tu fumas?",
+              "alt_pt": [
+                "Fumas?"
+              ]
+            },
+            {
+              "id": "c4l-w3",
+              "kind": "write",
+              "en": "We pay for the coffee.",
+              "pt": "Nós pagamos o café.",
+              "alt_pt": [
+                "Pagamos o café."
+              ]
+            },
+            {
+              "id": "c4l-t1",
+              "kind": "task",
+              "prompt": "Write 3 sentences about you with -AR verbs, like: Eu estudo português.",
+              "example": "Eu estudo português. Eu moro em Lisboa. Eu não fumo.",
+              "hints": [
+                "estudo",
+                "moro",
+                "falo",
+                "tomo",
+                "pago",
+                "fumo",
+                "não"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Aula 5",
+      "subtitle": "Prepositions de and em",
+      "lessons": [
+        {
+          "id": "c5-pal",
+          "title": "Direções",
+          "icon": "🧭",
+          "tip": "nove = nine, novo = new. piso and andar both mean the floor (storey) of a building.",
+          "items": [
+            {
+              "id": "c5w1",
+              "kind": "vocab",
+              "pt": "novo",
+              "en": "new",
+              "emoji": "🆕"
+            },
+            {
+              "id": "c5w2",
+              "kind": "vocab",
+              "pt": "nove",
+              "en": "nine",
+              "alt_en": [
+                "9"
+              ],
+              "emoji": "9️⃣"
+            },
+            {
+              "id": "c5w3",
+              "kind": "vocab",
+              "pt": "em frente",
+              "en": "in front",
+              "alt_en": [
+                "front",
+                "straight ahead",
+                "opposite",
+                "ahead"
+              ],
+              "emoji": "⬆️"
+            },
+            {
+              "id": "c5w4",
+              "kind": "vocab",
+              "pt": "o piso",
+              "en": "the floor",
+              "alt_en": [
+                "floor",
+                "the storey"
+              ],
+              "emoji": "🏢"
+            },
+            {
+              "id": "c5w5",
+              "kind": "vocab",
+              "pt": "o andar",
+              "en": "the floor",
+              "alt_en": [
+                "floor",
+                "the storey"
+              ],
+              "emoji": "🛗"
+            },
+            {
+              "id": "c5w6",
+              "kind": "vocab",
+              "pt": "esquerdo",
+              "en": "left",
+              "emoji": "⬅️"
+            },
+            {
+              "id": "c5w7",
+              "kind": "vocab",
+              "pt": "direito",
+              "en": "right",
+              "emoji": "➡️"
+            }
+          ]
+        },
+        {
+          "id": "c5-de",
+          "title": "Preposição DE",
+          "icon": "🏷️",
+          "tip": "de = from / of. de + o = do, de + a = da, de + os = dos, de + as = das. Isto é do Amir = This is Amir's.",
+          "items": [
+            {
+              "id": "c5d1",
+              "kind": "phrase",
+              "pt": "De onde és?",
+              "en": "Where are you from?"
+            },
+            {
+              "id": "c5d2",
+              "kind": "phrase",
+              "pt": "Eu sou de Teerão",
+              "en": "I am from Tehran",
+              "alt_en": [
+                "I'm from Tehran"
+              ]
+            },
+            {
+              "id": "c5d3",
+              "kind": "phrase",
+              "pt": "De quem é isto?",
+              "en": "Whose is this?"
+            },
+            {
+              "id": "c5d4",
+              "kind": "phrase",
+              "pt": "Isto é do Amir",
+              "en": "This is Amir's",
+              "alt_en": [
+                "This belongs to Amir"
+              ]
+            },
+            {
+              "id": "c5d5",
+              "kind": "fill",
+              "prompt": "Eu sou ___ Teerão.",
+              "answer": "de",
+              "choices": [
+                "de",
+                "do",
+                "da",
+                "em"
+              ],
+              "en": "I am from Tehran."
+            },
+            {
+              "id": "c5d6",
+              "kind": "fill",
+              "prompt": "Isto é ___ Amir.",
+              "answer": "do",
+              "choices": [
+                "de",
+                "do",
+                "da",
+                "dos"
+              ],
+              "en": "This is Amir's."
+            },
+            {
+              "id": "c5d7",
+              "kind": "fill",
+              "prompt": "Isto é ___ Zofia.",
+              "answer": "da",
+              "choices": [
+                "de",
+                "do",
+                "da",
+                "das"
+              ],
+              "en": "This is Zofia's."
+            },
+            {
+              "id": "c5d8",
+              "kind": "fill",
+              "prompt": "Isto é ___ estudantes.",
+              "answer": "dos",
+              "choices": [
+                "do",
+                "da",
+                "dos",
+                "das"
+              ],
+              "en": "This belongs to the students."
+            },
+            {
+              "id": "c5d9",
+              "kind": "fill",
+              "prompt": "A Ágata é ___ Angola.",
+              "answer": "de",
+              "choices": [
+                "de",
+                "em",
+                "no",
+                "na"
+              ],
+              "en": "Ágata is from Angola."
+            },
+            {
+              "id": "c5d10",
+              "kind": "phrase",
+              "pt": "Isto é da Zofia",
+              "en": "This is Zofia's",
+              "alt_en": [
+                "This belongs to Zofia"
+              ]
+            },
+            {
+              "id": "c5d11",
+              "kind": "phrase",
+              "pt": "Isto é dos estudantes",
+              "en": "This belongs to the students",
+              "alt_en": [
+                "This is the students'"
+              ]
+            },
+            {
+              "id": "c5d12",
+              "kind": "fill",
+              "prompt": "Isto é ___ meninas.",
+              "answer": "das",
+              "choices": [
+                "do",
+                "da",
+                "dos",
+                "das"
+              ],
+              "en": "This belongs to the girls."
+            },
+            {
+              "id": "c5d13",
+              "kind": "fill",
+              "prompt": "de + as = ___",
+              "answer": "das",
+              "choices": [
+                "dos",
+                "das",
+                "nas"
+              ],
+              "en": "of the (feminine plural)"
+            },
+            {
+              "id": "c5d14",
+              "kind": "fill",
+              "prompt": "de + os = ___",
+              "answer": "dos",
+              "choices": [
+                "dos",
+                "das",
+                "nos"
+              ],
+              "en": "of the (masculine plural)"
+            },
+            {
+              "id": "c5d15",
+              "kind": "vocab",
+              "pt": "meu",
+              "en": "my",
+              "alt_en": [
+                "mine"
+              ],
+              "emoji": "🙋"
+            },
+            {
+              "id": "c5d16",
+              "kind": "vocab",
+              "pt": "teu",
+              "en": "your",
+              "alt_en": [
+                "yours",
+                "your (informal)"
+              ],
+              "emoji": "👉"
+            }
+          ]
+        },
+        {
+          "id": "c5-em",
+          "title": "Preposição EM",
+          "icon": "📍",
+          "tip": "em = in / at (location). em + o = no, em + a = na, em + os = nos, em + as = nas. Moro em Lisboa, moram no Porto.",
+          "items": [
+            {
+              "id": "c5e1",
+              "kind": "phrase",
+              "pt": "Moro em Lisboa",
+              "en": "I live in Lisbon"
+            },
+            {
+              "id": "c5e2",
+              "kind": "phrase",
+              "pt": "Trabalho em Paris",
+              "en": "I work in Paris"
+            },
+            {
+              "id": "c5e3",
+              "kind": "phrase",
+              "pt": "Eles moram no Porto",
+              "en": "They live in Porto",
+              "alt_en": [
+                "They live in Oporto"
+              ]
+            },
+            {
+              "id": "c5e4",
+              "kind": "fill",
+              "prompt": "Trabalho ___ Paris.",
+              "answer": "em",
+              "choices": [
+                "em",
+                "no",
+                "na",
+                "de"
+              ],
+              "en": "I work in Paris."
+            },
+            {
+              "id": "c5e5",
+              "kind": "fill",
+              "prompt": "Moro ___ Lisboa.",
+              "answer": "em",
+              "choices": [
+                "em",
+                "no",
+                "na",
+                "de"
+              ],
+              "en": "I live in Lisbon."
+            },
+            {
+              "id": "c5e6",
+              "kind": "fill",
+              "prompt": "Eles moram ___ Porto.",
+              "answer": "no",
+              "choices": [
+                "em",
+                "no",
+                "na",
+                "de"
+              ],
+              "en": "They live in Porto."
+            },
+            {
+              "id": "c5e7",
+              "kind": "fill",
+              "prompt": "Moras ___ Avenida de Ceuta?",
+              "answer": "na",
+              "choices": [
+                "em",
+                "no",
+                "na",
+                "da"
+              ],
+              "en": "Do you live on Avenida de Ceuta?"
+            },
+            {
+              "id": "c5e8",
+              "kind": "fill",
+              "prompt": "___ que rua mora?",
+              "answer": "Em",
+              "choices": [
+                "Em",
+                "No",
+                "Na",
+                "De"
+              ],
+              "en": "What street do you live on?"
+            },
+            {
+              "id": "c5e9",
+              "kind": "fill",
+              "prompt": "em + os = ___",
+              "answer": "nos",
+              "choices": [
+                "no",
+                "na",
+                "nos",
+                "nas"
+              ],
+              "en": "in the (masculine plural)"
+            },
+            {
+              "id": "c5e10",
+              "kind": "fill",
+              "prompt": "em + as = ___",
+              "answer": "nas",
+              "choices": [
+                "no",
+                "na",
+                "nos",
+                "nas"
+              ],
+              "en": "in the (feminine plural)"
+            },
+            {
+              "id": "c5e11",
+              "kind": "fill",
+              "prompt": "em + o = ___",
+              "answer": "no",
+              "choices": [
+                "no",
+                "na",
+                "nos",
+                "nas"
+              ],
+              "en": "in the (masculine)"
+            },
+            {
+              "id": "c5e12",
+              "kind": "vocab",
+              "pt": "a localização",
+              "en": "the location",
+              "alt_en": [
+                "location"
+              ],
+              "emoji": "🗺️"
+            }
+          ]
+        },
+        {
+          "id": "c5-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read a short text and answer, write sentences yourself, then a short free text. Tap 🔊 to hear the text.",
+          "items": [
+            {
+              "id": "c5l-r1",
+              "kind": "read",
+              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
+              "question": "Where is Amir from?",
+              "answer": "de Teerão",
+              "choices": [
+                "de Teerão",
+                "de Angola",
+                "de Lisboa"
+              ]
+            },
+            {
+              "id": "c5l-r2",
+              "kind": "read",
+              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
+              "question": "Where does Ágata live?",
+              "answer": "em Lisboa",
+              "choices": [
+                "em Lisboa",
+                "em Angola",
+                "no Porto"
+              ]
+            },
+            {
+              "id": "c5l-r3",
+              "kind": "read",
+              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
+              "question": "Whose is the last thing?",
+              "answer": "dos estudantes",
+              "choices": [
+                "dos estudantes",
+                "do Amir",
+                "da Ágata"
+              ]
+            },
+            {
+              "id": "c5l-w1",
+              "kind": "write",
+              "en": "This belongs to the girls.",
+              "pt": "Isto é das meninas."
+            },
+            {
+              "id": "c5l-w2",
+              "kind": "write",
+              "en": "Whose is this? It's Amir's.",
+              "pt": "De quem é isto? É do Amir.",
+              "alt_pt": [
+                "De quem é isto? Isto é do Amir."
+              ]
+            },
+            {
+              "id": "c5l-w3",
+              "kind": "write",
+              "en": "I work in Paris and I live in Lisbon.",
+              "pt": "Trabalho em Paris e moro em Lisboa."
+            },
+            {
+              "id": "c5l-t1",
+              "kind": "task",
+              "prompt": "Write 3 sentences: where you are from, where you live, and whose something is.",
+              "example": "Eu sou de Teerão. Moro em Lisboa. Isto é do professor.",
+              "hints": [
+                "Eu sou de…",
+                "Moro em / no / na…",
+                "Isto é do / da…"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
