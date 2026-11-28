@@ -2857,7 +2857,7 @@
     {
       "id": "a5",
       "title": "Aula 5",
-      "subtitle": "Verbos regulares: -AR, -ER, -IR",
+      "subtitle": "Verbos regulares: -AR, -ER, -IR · Trabalho · Ficar e falar",
       "lessons": [
         {
           "id": "a5-verbos",
@@ -3034,82 +3034,6 @@
           ]
         },
         {
-          "id": "a5-ler",
-          "title": "Ler e escrever",
-          "icon": "📖",
-          "tip": "Read, write and say sentences with the verbs from this class.",
-          "items": [
-            {
-              "id": "a5l-r1",
-              "kind": "read",
-              "passage": "— Moras em Lisboa?\n— Sim, eu moro em Lisboa.\n— Tomas um café agora?\n— Agora não. Eu estudo português. É difícil!",
-              "question": "Where does the person live?",
-              "answer": "em Lisboa",
-              "choices": [
-                "em Lisboa",
-                "no Porto",
-                "em Paris"
-              ]
-            },
-            {
-              "id": "a5l-r2",
-              "kind": "read",
-              "passage": "— Moras em Lisboa?\n— Sim, eu moro em Lisboa.\n— Tomas um café agora?\n— Agora não. Eu estudo português. É difícil!",
-              "question": "Why not a coffee now?",
-              "answer": "Eu estudo português",
-              "choices": [
-                "Eu estudo português",
-                "Eu pago o café",
-                "Eu moro em Lisboa"
-              ]
-            },
-            {
-              "id": "a5l-w1",
-              "kind": "write",
-              "en": "I live in Lisbon.",
-              "pt": "Eu moro em Lisboa.",
-              "alt_pt": [
-                "Moro em Lisboa."
-              ]
-            },
-            {
-              "id": "a5l-w2",
-              "kind": "write",
-              "en": "Not now. It's difficult.",
-              "pt": "Agora não. É difícil."
-            },
-            {
-              "id": "a5l-t1",
-              "kind": "task",
-              "prompt": "Write 3 sentences with verbs from this class (morar, estudar, tomar, pagar).",
-              "example": "Eu moro em Lisboa. Eu estudo português. Eu tomo um café.",
-              "hints": [
-                "moro",
-                "estudo",
-                "tomo",
-                "pago",
-                "agora",
-                "ainda"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "a5-rev",
-          "title": "Revisão",
-          "icon": "🏆",
-          "review": true,
-          "tip": "Review of this whole class: a mix of everything you learned in it.",
-          "items": []
-        }
-      ]
-    },
-    {
-      "id": "a6",
-      "title": "Aula 6",
-      "subtitle": "Trabalho e palavras do dia a dia",
-      "lessons": [
-        {
           "id": "c4-novas",
           "title": "Trabalho e dia a dia",
           "icon": "💼",
@@ -3230,21 +3154,6 @@
             }
           ]
         },
-        {
-          "id": "a6-rev",
-          "title": "Revisão",
-          "icon": "🏆",
-          "review": true,
-          "tip": "Review of this whole class: a mix of everything you learned in it.",
-          "items": []
-        }
-      ]
-    },
-    {
-      "id": "a7",
-      "title": "Aula 7",
-      "subtitle": "Verbos ficar e falar · Dias da semana",
-      "lessons": [
         {
           "id": "a7-ficar-falar",
           "title": "Ficar e falar",
@@ -3404,186 +3313,68 @@
           ]
         },
         {
-          "id": "a7-dias",
-          "title": "Dias da semana",
-          "icon": "📅",
-          "tip": "Days of the week in Portugal: segunda-feira (Monday) … sexta-feira (Friday), then sábado and domingo. They are written in lowercase. 'feira' days count from Sunday: segunda = 2nd day.",
+          "id": "a5-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read, write and say sentences with the verbs from this class.",
           "items": [
             {
-              "id": "a7d1",
-              "kind": "vocab",
-              "pt": "segunda-feira",
-              "en": "Monday",
-              "alt_en": [
-                "monday"
-              ],
-              "emoji": "1️⃣"
-            },
-            {
-              "id": "a7d2",
-              "kind": "vocab",
-              "pt": "terça-feira",
-              "en": "Tuesday",
-              "alt_en": [
-                "tuesday"
-              ],
-              "emoji": "2️⃣"
-            },
-            {
-              "id": "a7d3",
-              "kind": "vocab",
-              "pt": "quarta-feira",
-              "en": "Wednesday",
-              "alt_en": [
-                "wednesday"
-              ],
-              "emoji": "3️⃣"
-            },
-            {
-              "id": "a7d4",
-              "kind": "vocab",
-              "pt": "quinta-feira",
-              "en": "Thursday",
-              "alt_en": [
-                "thursday"
-              ],
-              "emoji": "4️⃣"
-            },
-            {
-              "id": "a7d5",
-              "kind": "vocab",
-              "pt": "sexta-feira",
-              "en": "Friday",
-              "alt_en": [
-                "friday"
-              ],
-              "emoji": "5️⃣"
-            },
-            {
-              "id": "a7d6",
-              "kind": "vocab",
-              "pt": "sábado",
-              "en": "Saturday",
-              "alt_en": [
-                "saturday"
-              ],
-              "emoji": "6️⃣"
-            },
-            {
-              "id": "a7d7",
-              "kind": "vocab",
-              "pt": "domingo",
-              "en": "Sunday",
-              "alt_en": [
-                "sunday"
-              ],
-              "emoji": "7️⃣"
-            },
-            {
-              "id": "a7d8",
-              "kind": "vocab",
-              "pt": "o fim de semana",
-              "en": "the weekend",
-              "alt_en": [
-                "weekend"
-              ],
-              "emoji": "🌴"
-            },
-            {
-              "id": "a7d9",
-              "kind": "vocab",
-              "pt": "hoje",
-              "en": "today",
-              "emoji": "📍"
-            },
-            {
-              "id": "a7d10",
-              "kind": "phrase",
-              "pt": "Que dia é hoje?",
-              "en": "What day is it today?",
-              "alt_en": [
-                "What day is today?"
+              "id": "a5l-r1",
+              "kind": "read",
+              "passage": "— Moras em Lisboa?\n— Sim, eu moro em Lisboa.\n— Tomas um café agora?\n— Agora não. Eu estudo português. É difícil!",
+              "question": "Where does the person live?",
+              "answer": "em Lisboa",
+              "choices": [
+                "em Lisboa",
+                "no Porto",
+                "em Paris"
               ]
             },
             {
-              "id": "a7d11",
-              "kind": "phrase",
-              "pt": "Hoje é segunda-feira",
-              "en": "Today is Monday",
-              "alt_en": [
-                "It's Monday today"
+              "id": "a5l-r2",
+              "kind": "read",
+              "passage": "— Moras em Lisboa?\n— Sim, eu moro em Lisboa.\n— Tomas um café agora?\n— Agora não. Eu estudo português. É difícil!",
+              "question": "Why not a coffee now?",
+              "answer": "Eu estudo português",
+              "choices": [
+                "Eu estudo português",
+                "Eu pago o café",
+                "Eu moro em Lisboa"
               ]
             },
             {
-              "id": "a7d12",
-              "kind": "phrase",
-              "pt": "Hoje é sábado",
-              "en": "Today is Saturday"
-            },
-            {
-              "id": "a7d13",
-              "kind": "fill",
-              "prompt": "segunda-feira, terça-feira, ___, quinta-feira",
-              "answer": "quarta-feira",
-              "choices": [
-                "quarta-feira",
-                "sexta-feira",
-                "domingo"
-              ],
-              "en": "Monday, Tuesday, …, Thursday"
-            },
-            {
-              "id": "a7d14",
-              "kind": "fill",
-              "prompt": "sexta-feira, ___, domingo",
-              "answer": "sábado",
-              "choices": [
-                "sábado",
-                "segunda-feira",
-                "terça-feira"
-              ],
-              "en": "Friday, …, Sunday"
-            },
-            {
-              "id": "a7d15",
-              "kind": "fill",
-              "prompt": "Sábado e domingo são o ___.",
-              "answer": "fim de semana",
-              "choices": [
-                "fim de semana",
-                "dia",
-                "trabalho"
-              ],
-              "en": "Saturday and Sunday are the weekend."
-            },
-            {
-              "id": "a7d16",
-              "kind": "fill",
-              "prompt": "Hoje ___ quinta-feira.",
-              "answer": "é",
-              "choices": [
-                "é",
-                "sou",
-                "és"
-              ],
-              "en": "Today is Thursday."
-            },
-            {
-              "id": "a7d17",
+              "id": "a5l-w1",
               "kind": "write",
-              "en": "Today is Friday.",
-              "pt": "Hoje é sexta-feira."
+              "en": "I live in Lisbon.",
+              "pt": "Eu moro em Lisboa.",
+              "alt_pt": [
+                "Moro em Lisboa."
+              ]
             },
             {
-              "id": "a7d18",
+              "id": "a5l-w2",
               "kind": "write",
-              "en": "What day is it today?",
-              "pt": "Que dia é hoje?"
+              "en": "Not now. It's difficult.",
+              "pt": "Agora não. É difícil."
+            },
+            {
+              "id": "a5l-t1",
+              "kind": "task",
+              "prompt": "Write 3 sentences with verbs from this class (morar, estudar, tomar, pagar).",
+              "example": "Eu moro em Lisboa. Eu estudo português. Eu tomo um café.",
+              "hints": [
+                "moro",
+                "estudo",
+                "tomo",
+                "pago",
+                "agora",
+                "ainda"
+              ]
             }
           ]
         },
         {
-          "id": "a7-rev",
+          "id": "a5-rev",
           "title": "Revisão",
           "icon": "🏆",
           "review": true,
@@ -3593,299 +3384,10 @@
       ]
     },
     {
-      "id": "a8",
-      "title": "Aula 8",
-      "subtitle": "O, A, OS, AS · Preposições \"de\" e \"em\" · Meses do ano",
+      "id": "a6",
+      "title": "Aula 6",
+      "subtitle": "Preposições \"de\" e \"em\" · Verbos regulares (cont.)",
       "lessons": [
-        {
-          "id": "c3-plural",
-          "title": "O, A, OS, AS",
-          "icon": "👥",
-          "tip": "The articles: o (masc.), a (fem.), os / as (plural). Plural adds -s; o professor → os professores, o japonês → os japoneses. You need these for de and em: de + o = do, em + a = na.",
-          "items": [
-            {
-              "id": "c3p1",
-              "kind": "fill",
-              "prompt": "___ casa",
-              "answer": "a",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the house"
-            },
-            {
-              "id": "c3p2",
-              "kind": "fill",
-              "prompt": "___ professor",
-              "answer": "o",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the teacher (man)"
-            },
-            {
-              "id": "c3p3",
-              "kind": "fill",
-              "prompt": "___ universidade",
-              "answer": "a",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the university"
-            },
-            {
-              "id": "c3p4",
-              "kind": "fill",
-              "prompt": "___ livro",
-              "answer": "o",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the book"
-            },
-            {
-              "id": "c3p5",
-              "kind": "fill",
-              "prompt": "___ cidade",
-              "answer": "a",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the city"
-            },
-            {
-              "id": "c3p6",
-              "kind": "fill",
-              "prompt": "___ menina",
-              "answer": "a",
-              "choices": [
-                "o",
-                "a"
-              ],
-              "en": "the girl"
-            },
-            {
-              "id": "c3p7",
-              "kind": "fill",
-              "prompt": "a casa → ___ casas",
-              "answer": "as",
-              "choices": [
-                "os",
-                "as"
-              ],
-              "en": "the houses"
-            },
-            {
-              "id": "c3p8",
-              "kind": "fill",
-              "prompt": "o professor → os ___",
-              "answer": "professores",
-              "choices": [
-                "professora",
-                "professores",
-                "professoras"
-              ],
-              "en": "the teachers"
-            },
-            {
-              "id": "c3p9",
-              "kind": "fill",
-              "prompt": "o japonês → os ___",
-              "answer": "japoneses",
-              "choices": [
-                "japonês",
-                "japoneses",
-                "japonesa"
-              ],
-              "en": "the Japanese (people)"
-            },
-            {
-              "id": "c3p10",
-              "kind": "fill",
-              "prompt": "a cidade → as ___",
-              "answer": "cidades",
-              "choices": [
-                "cidade",
-                "cidades",
-                "casas"
-              ],
-              "en": "the cities"
-            },
-            {
-              "id": "c3p11",
-              "kind": "fill",
-              "prompt": "o café → ___ cafés",
-              "answer": "os",
-              "choices": [
-                "os",
-                "as"
-              ],
-              "en": "the coffees"
-            },
-            {
-              "id": "c3p12",
-              "kind": "fill",
-              "prompt": "o amigo → os ___",
-              "answer": "amigos",
-              "choices": [
-                "amigos",
-                "amigas",
-                "amigo"
-              ],
-              "en": "the friends"
-            },
-            {
-              "id": "c3p13",
-              "kind": "vocab",
-              "pt": "a casa",
-              "en": "the house",
-              "alt_en": [
-                "house",
-                "the home"
-              ],
-              "emoji": "🏡"
-            },
-            {
-              "id": "c3p14",
-              "kind": "vocab",
-              "pt": "a universidade",
-              "en": "the university",
-              "alt_en": [
-                "university"
-              ],
-              "emoji": "🎓"
-            },
-            {
-              "id": "c3p15",
-              "kind": "vocab",
-              "pt": "a menina",
-              "en": "the girl",
-              "alt_en": [
-                "girl"
-              ],
-              "emoji": "👧"
-            },
-            {
-              "id": "c3p16",
-              "kind": "vocab",
-              "pt": "o professor",
-              "en": "the teacher",
-              "alt_en": [
-                "teacher",
-                "the professor"
-              ],
-              "emoji": "👨‍🏫"
-            },
-            {
-              "id": "c3p17",
-              "kind": "vocab",
-              "pt": "a professora",
-              "en": "the teacher (woman)",
-              "alt_en": [
-                "the teacher",
-                "teacher"
-              ],
-              "emoji": "👩‍🏫"
-            },
-            {
-              "id": "c3p18",
-              "kind": "vocab",
-              "pt": "o estudante",
-              "en": "the student",
-              "alt_en": [
-                "student"
-              ],
-              "emoji": "🧑‍🎓"
-            },
-            {
-              "id": "c3p19",
-              "kind": "vocab",
-              "pt": "a cidade",
-              "en": "the city",
-              "alt_en": [
-                "city",
-                "the town"
-              ],
-              "emoji": "🏙️"
-            },
-            {
-              "id": "c3p20",
-              "kind": "fill",
-              "prompt": "a universidade → as ___",
-              "answer": "universidades",
-              "choices": [
-                "universidade",
-                "universidades",
-                "cidades"
-              ],
-              "en": "the universities"
-            },
-            {
-              "id": "c3p21",
-              "kind": "fill",
-              "prompt": "o namorado → ___ namorados",
-              "answer": "os",
-              "choices": [
-                "os",
-                "as"
-              ],
-              "en": "the boyfriends"
-            },
-            {
-              "id": "c3p22",
-              "kind": "fill",
-              "prompt": "o estudante → os ___",
-              "answer": "estudantes",
-              "choices": [
-                "estudante",
-                "estudantes",
-                "professores"
-              ],
-              "en": "the students"
-            },
-            {
-              "id": "c3p23",
-              "kind": "fill",
-              "prompt": "a menina → as ___",
-              "answer": "meninas",
-              "choices": [
-                "menina",
-                "meninas",
-                "meninos"
-              ],
-              "en": "the girls"
-            },
-            {
-              "id": "c3p24",
-              "kind": "fill",
-              "prompt": "a professora → as ___",
-              "answer": "professoras",
-              "choices": [
-                "professora",
-                "professoras",
-                "professores"
-              ],
-              "en": "the teachers (women)"
-            },
-            {
-              "id": "c3p25",
-              "kind": "fill",
-              "prompt": "o livro → os ___",
-              "answer": "livros",
-              "choices": [
-                "livro",
-                "livros",
-                "amigos"
-              ],
-              "en": "the books"
-            }
-          ]
-        },
         {
           "id": "c5-de",
           "title": "Preposição DE",
@@ -4283,6 +3785,291 @@
           ]
         },
         {
+          "id": "c5-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read a short text and answer, write sentences yourself, then a short free text. Tap 🔊 to hear the text.",
+          "items": [
+            {
+              "id": "c5l-r1",
+              "kind": "read",
+              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
+              "question": "Where is Amir from?",
+              "answer": "de Teerão",
+              "choices": [
+                "de Teerão",
+                "de Angola",
+                "de Lisboa"
+              ]
+            },
+            {
+              "id": "c5l-r2",
+              "kind": "read",
+              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
+              "question": "Where does Ágata live?",
+              "answer": "em Lisboa",
+              "choices": [
+                "em Lisboa",
+                "em Angola",
+                "no Porto"
+              ]
+            },
+            {
+              "id": "c5l-r3",
+              "kind": "read",
+              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
+              "question": "Whose is the last thing?",
+              "answer": "dos estudantes",
+              "choices": [
+                "dos estudantes",
+                "do Amir",
+                "da Ágata"
+              ]
+            },
+            {
+              "id": "c5l-w1",
+              "kind": "write",
+              "en": "This belongs to the girls.",
+              "pt": "Isto é das meninas."
+            },
+            {
+              "id": "c5l-w2",
+              "kind": "write",
+              "en": "Whose is this? It's Amir's.",
+              "pt": "De quem é isto? É do Amir.",
+              "alt_pt": [
+                "De quem é isto? Isto é do Amir."
+              ]
+            },
+            {
+              "id": "c5l-w3",
+              "kind": "write",
+              "en": "I work in Paris and I live in Lisbon.",
+              "pt": "Trabalho em Paris e moro em Lisboa."
+            },
+            {
+              "id": "c5l-t1",
+              "kind": "task",
+              "prompt": "Write 3 sentences: where you are from, where you live, and whose something is.",
+              "example": "Eu sou de Teerão. Moro em Lisboa. Isto é do professor.",
+              "hints": [
+                "Eu sou de…",
+                "Moro em / no / na…",
+                "Isto é do / da…"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a6-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "title": "Aula 7",
+      "subtitle": "Dias da semana",
+      "lessons": [
+        {
+          "id": "a7-dias",
+          "title": "Dias da semana",
+          "icon": "📅",
+          "tip": "Days of the week in Portugal: segunda-feira (Monday) … sexta-feira (Friday), then sábado and domingo. They are written in lowercase. 'feira' days count from Sunday: segunda = 2nd day.",
+          "items": [
+            {
+              "id": "a7d1",
+              "kind": "vocab",
+              "pt": "segunda-feira",
+              "en": "Monday",
+              "alt_en": [
+                "monday"
+              ],
+              "emoji": "1️⃣"
+            },
+            {
+              "id": "a7d2",
+              "kind": "vocab",
+              "pt": "terça-feira",
+              "en": "Tuesday",
+              "alt_en": [
+                "tuesday"
+              ],
+              "emoji": "2️⃣"
+            },
+            {
+              "id": "a7d3",
+              "kind": "vocab",
+              "pt": "quarta-feira",
+              "en": "Wednesday",
+              "alt_en": [
+                "wednesday"
+              ],
+              "emoji": "3️⃣"
+            },
+            {
+              "id": "a7d4",
+              "kind": "vocab",
+              "pt": "quinta-feira",
+              "en": "Thursday",
+              "alt_en": [
+                "thursday"
+              ],
+              "emoji": "4️⃣"
+            },
+            {
+              "id": "a7d5",
+              "kind": "vocab",
+              "pt": "sexta-feira",
+              "en": "Friday",
+              "alt_en": [
+                "friday"
+              ],
+              "emoji": "5️⃣"
+            },
+            {
+              "id": "a7d6",
+              "kind": "vocab",
+              "pt": "sábado",
+              "en": "Saturday",
+              "alt_en": [
+                "saturday"
+              ],
+              "emoji": "6️⃣"
+            },
+            {
+              "id": "a7d7",
+              "kind": "vocab",
+              "pt": "domingo",
+              "en": "Sunday",
+              "alt_en": [
+                "sunday"
+              ],
+              "emoji": "7️⃣"
+            },
+            {
+              "id": "a7d8",
+              "kind": "vocab",
+              "pt": "o fim de semana",
+              "en": "the weekend",
+              "alt_en": [
+                "weekend"
+              ],
+              "emoji": "🌴"
+            },
+            {
+              "id": "a7d9",
+              "kind": "vocab",
+              "pt": "hoje",
+              "en": "today",
+              "emoji": "📍"
+            },
+            {
+              "id": "a7d10",
+              "kind": "phrase",
+              "pt": "Que dia é hoje?",
+              "en": "What day is it today?",
+              "alt_en": [
+                "What day is today?"
+              ]
+            },
+            {
+              "id": "a7d11",
+              "kind": "phrase",
+              "pt": "Hoje é segunda-feira",
+              "en": "Today is Monday",
+              "alt_en": [
+                "It's Monday today"
+              ]
+            },
+            {
+              "id": "a7d12",
+              "kind": "phrase",
+              "pt": "Hoje é sábado",
+              "en": "Today is Saturday"
+            },
+            {
+              "id": "a7d13",
+              "kind": "fill",
+              "prompt": "segunda-feira, terça-feira, ___, quinta-feira",
+              "answer": "quarta-feira",
+              "choices": [
+                "quarta-feira",
+                "sexta-feira",
+                "domingo"
+              ],
+              "en": "Monday, Tuesday, …, Thursday"
+            },
+            {
+              "id": "a7d14",
+              "kind": "fill",
+              "prompt": "sexta-feira, ___, domingo",
+              "answer": "sábado",
+              "choices": [
+                "sábado",
+                "segunda-feira",
+                "terça-feira"
+              ],
+              "en": "Friday, …, Sunday"
+            },
+            {
+              "id": "a7d15",
+              "kind": "fill",
+              "prompt": "Sábado e domingo são o ___.",
+              "answer": "fim de semana",
+              "choices": [
+                "fim de semana",
+                "dia",
+                "trabalho"
+              ],
+              "en": "Saturday and Sunday are the weekend."
+            },
+            {
+              "id": "a7d16",
+              "kind": "fill",
+              "prompt": "Hoje ___ quinta-feira.",
+              "answer": "é",
+              "choices": [
+                "é",
+                "sou",
+                "és"
+              ],
+              "en": "Today is Thursday."
+            },
+            {
+              "id": "a7d17",
+              "kind": "write",
+              "en": "Today is Friday.",
+              "pt": "Hoje é sexta-feira."
+            },
+            {
+              "id": "a7d18",
+              "kind": "write",
+              "en": "What day is it today?",
+              "pt": "Que dia é hoje?"
+            }
+          ]
+        },
+        {
+          "id": "a7-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "title": "Aula 8",
+      "subtitle": "Meses do ano · O, A, OS, AS",
+      "lessons": [
+        {
           "id": "a8-meses",
           "title": "Meses do ano",
           "icon": "🗓️",
@@ -4512,78 +4299,291 @@
           ]
         },
         {
-          "id": "c5-ler",
-          "title": "Ler e escrever",
-          "icon": "📖",
-          "tip": "Read a short text and answer, write sentences yourself, then a short free text. Tap 🔊 to hear the text.",
+          "id": "c3-plural",
+          "title": "O, A, OS, AS",
+          "icon": "👥",
+          "tip": "The articles: o (masc.), a (fem.), os / as (plural). Plural adds -s; o professor → os professores, o japonês → os japoneses. You need these for de and em: de + o = do, em + a = na.",
           "items": [
             {
-              "id": "c5l-r1",
-              "kind": "read",
-              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
-              "question": "Where is Amir from?",
-              "answer": "de Teerão",
+              "id": "c3p1",
+              "kind": "fill",
+              "prompt": "___ casa",
+              "answer": "a",
               "choices": [
-                "de Teerão",
-                "de Angola",
-                "de Lisboa"
-              ]
+                "o",
+                "a"
+              ],
+              "en": "the house"
             },
             {
-              "id": "c5l-r2",
-              "kind": "read",
-              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
-              "question": "Where does Ágata live?",
-              "answer": "em Lisboa",
+              "id": "c3p2",
+              "kind": "fill",
+              "prompt": "___ professor",
+              "answer": "o",
               "choices": [
-                "em Lisboa",
-                "em Angola",
-                "no Porto"
-              ]
+                "o",
+                "a"
+              ],
+              "en": "the teacher (man)"
             },
             {
-              "id": "c5l-r3",
-              "kind": "read",
-              "passage": "— De onde és, Amir?\n— Eu sou de Teerão. E tu, Ágata?\n— Eu sou de Angola. Moro em Lisboa, na Avenida de Ceuta.\n— De quem é isto?\n— Isto é do Amir. E isto é dos estudantes.",
-              "question": "Whose is the last thing?",
-              "answer": "dos estudantes",
+              "id": "c3p3",
+              "kind": "fill",
+              "prompt": "___ universidade",
+              "answer": "a",
               "choices": [
-                "dos estudantes",
-                "do Amir",
-                "da Ágata"
-              ]
+                "o",
+                "a"
+              ],
+              "en": "the university"
             },
             {
-              "id": "c5l-w1",
-              "kind": "write",
-              "en": "This belongs to the girls.",
-              "pt": "Isto é das meninas."
+              "id": "c3p4",
+              "kind": "fill",
+              "prompt": "___ livro",
+              "answer": "o",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the book"
             },
             {
-              "id": "c5l-w2",
-              "kind": "write",
-              "en": "Whose is this? It's Amir's.",
-              "pt": "De quem é isto? É do Amir.",
-              "alt_pt": [
-                "De quem é isto? Isto é do Amir."
-              ]
+              "id": "c3p5",
+              "kind": "fill",
+              "prompt": "___ cidade",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the city"
             },
             {
-              "id": "c5l-w3",
-              "kind": "write",
-              "en": "I work in Paris and I live in Lisbon.",
-              "pt": "Trabalho em Paris e moro em Lisboa."
+              "id": "c3p6",
+              "kind": "fill",
+              "prompt": "___ menina",
+              "answer": "a",
+              "choices": [
+                "o",
+                "a"
+              ],
+              "en": "the girl"
             },
             {
-              "id": "c5l-t1",
-              "kind": "task",
-              "prompt": "Write 3 sentences: where you are from, where you live, and whose something is.",
-              "example": "Eu sou de Teerão. Moro em Lisboa. Isto é do professor.",
-              "hints": [
-                "Eu sou de…",
-                "Moro em / no / na…",
-                "Isto é do / da…"
-              ]
+              "id": "c3p7",
+              "kind": "fill",
+              "prompt": "a casa → ___ casas",
+              "answer": "as",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the houses"
+            },
+            {
+              "id": "c3p8",
+              "kind": "fill",
+              "prompt": "o professor → os ___",
+              "answer": "professores",
+              "choices": [
+                "professora",
+                "professores",
+                "professoras"
+              ],
+              "en": "the teachers"
+            },
+            {
+              "id": "c3p9",
+              "kind": "fill",
+              "prompt": "o japonês → os ___",
+              "answer": "japoneses",
+              "choices": [
+                "japonês",
+                "japoneses",
+                "japonesa"
+              ],
+              "en": "the Japanese (people)"
+            },
+            {
+              "id": "c3p10",
+              "kind": "fill",
+              "prompt": "a cidade → as ___",
+              "answer": "cidades",
+              "choices": [
+                "cidade",
+                "cidades",
+                "casas"
+              ],
+              "en": "the cities"
+            },
+            {
+              "id": "c3p11",
+              "kind": "fill",
+              "prompt": "o café → ___ cafés",
+              "answer": "os",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the coffees"
+            },
+            {
+              "id": "c3p12",
+              "kind": "fill",
+              "prompt": "o amigo → os ___",
+              "answer": "amigos",
+              "choices": [
+                "amigos",
+                "amigas",
+                "amigo"
+              ],
+              "en": "the friends"
+            },
+            {
+              "id": "c3p13",
+              "kind": "vocab",
+              "pt": "a casa",
+              "en": "the house",
+              "alt_en": [
+                "house",
+                "the home"
+              ],
+              "emoji": "🏡"
+            },
+            {
+              "id": "c3p14",
+              "kind": "vocab",
+              "pt": "a universidade",
+              "en": "the university",
+              "alt_en": [
+                "university"
+              ],
+              "emoji": "🎓"
+            },
+            {
+              "id": "c3p15",
+              "kind": "vocab",
+              "pt": "a menina",
+              "en": "the girl",
+              "alt_en": [
+                "girl"
+              ],
+              "emoji": "👧"
+            },
+            {
+              "id": "c3p16",
+              "kind": "vocab",
+              "pt": "o professor",
+              "en": "the teacher",
+              "alt_en": [
+                "teacher",
+                "the professor"
+              ],
+              "emoji": "👨‍🏫"
+            },
+            {
+              "id": "c3p17",
+              "kind": "vocab",
+              "pt": "a professora",
+              "en": "the teacher (woman)",
+              "alt_en": [
+                "the teacher",
+                "teacher"
+              ],
+              "emoji": "👩‍🏫"
+            },
+            {
+              "id": "c3p18",
+              "kind": "vocab",
+              "pt": "o estudante",
+              "en": "the student",
+              "alt_en": [
+                "student"
+              ],
+              "emoji": "🧑‍🎓"
+            },
+            {
+              "id": "c3p19",
+              "kind": "vocab",
+              "pt": "a cidade",
+              "en": "the city",
+              "alt_en": [
+                "city",
+                "the town"
+              ],
+              "emoji": "🏙️"
+            },
+            {
+              "id": "c3p20",
+              "kind": "fill",
+              "prompt": "a universidade → as ___",
+              "answer": "universidades",
+              "choices": [
+                "universidade",
+                "universidades",
+                "cidades"
+              ],
+              "en": "the universities"
+            },
+            {
+              "id": "c3p21",
+              "kind": "fill",
+              "prompt": "o namorado → ___ namorados",
+              "answer": "os",
+              "choices": [
+                "os",
+                "as"
+              ],
+              "en": "the boyfriends"
+            },
+            {
+              "id": "c3p22",
+              "kind": "fill",
+              "prompt": "o estudante → os ___",
+              "answer": "estudantes",
+              "choices": [
+                "estudante",
+                "estudantes",
+                "professores"
+              ],
+              "en": "the students"
+            },
+            {
+              "id": "c3p23",
+              "kind": "fill",
+              "prompt": "a menina → as ___",
+              "answer": "meninas",
+              "choices": [
+                "menina",
+                "meninas",
+                "meninos"
+              ],
+              "en": "the girls"
+            },
+            {
+              "id": "c3p24",
+              "kind": "fill",
+              "prompt": "a professora → as ___",
+              "answer": "professoras",
+              "choices": [
+                "professora",
+                "professoras",
+                "professores"
+              ],
+              "en": "the teachers (women)"
+            },
+            {
+              "id": "c3p25",
+              "kind": "fill",
+              "prompt": "o livro → os ___",
+              "answer": "livros",
+              "choices": [
+                "livro",
+                "livros",
+                "amigos"
+              ],
+              "en": "the books"
             }
           ]
         },
