@@ -4596,6 +4596,1321 @@
           "items": []
         }
       ]
+    },
+    {
+      "id": "a9",
+      "title": "Aula 9",
+      "subtitle": "Verbo costumar · Horas e dias (cont.)",
+      "lessons": [
+        {
+          "id": "a9-costumar",
+          "title": "Verbo costumar",
+          "icon": "🔁",
+          "tip": "costumar + infinitive = to usually do something (a habit). eu costumo, tu costumas, ele/ela/você costuma, nós costumamos, eles/elas/vocês costumam. Eu costumo comer na cantina.",
+          "items": [
+            {
+              "id": "a9c1",
+              "kind": "vocab",
+              "pt": "costumar",
+              "en": "to usually do",
+              "alt_en": [
+                "usually"
+              ],
+              "emoji": "🔁"
+            },
+            {
+              "id": "a9c2",
+              "kind": "vocab",
+              "pt": "normalmente",
+              "en": "normally",
+              "alt_en": [
+                "usually"
+              ],
+              "emoji": "📆"
+            },
+            {
+              "id": "a9c3",
+              "kind": "vocab",
+              "pt": "comer",
+              "en": "to eat",
+              "alt_en": [
+                "eat"
+              ],
+              "emoji": "🍽️"
+            },
+            {
+              "id": "a9c4",
+              "kind": "vocab",
+              "pt": "jogar",
+              "en": "to play",
+              "alt_en": [
+                "play"
+              ],
+              "emoji": "🏓"
+            },
+            {
+              "id": "a9c5",
+              "kind": "vocab",
+              "pt": "praticar desporto",
+              "en": "to do sport",
+              "alt_en": [
+                "do sport",
+                "to play sport",
+                "to do sports"
+              ],
+              "emoji": "🏃"
+            },
+            {
+              "id": "a9c6",
+              "kind": "vocab",
+              "pt": "a cantina",
+              "en": "the canteen",
+              "alt_en": [
+                "canteen",
+                "the cafeteria"
+              ],
+              "emoji": "🥗"
+            },
+            {
+              "id": "a9c7",
+              "kind": "vocab",
+              "pt": "cedo",
+              "en": "early",
+              "emoji": "🌅"
+            },
+            {
+              "id": "a9c8",
+              "kind": "vocab",
+              "pt": "o metro",
+              "en": "the metro",
+              "alt_en": [
+                "metro",
+                "the underground",
+                "the subway"
+              ],
+              "emoji": "🚇"
+            },
+            {
+              "id": "a9c9",
+              "kind": "vocab",
+              "pt": "o ténis",
+              "en": "tennis",
+              "alt_en": [
+                "the tennis"
+              ],
+              "emoji": "🎾"
+            },
+            {
+              "id": "a9c10",
+              "kind": "vocab",
+              "pt": "o futebol",
+              "en": "football",
+              "alt_en": [
+                "soccer",
+                "the football"
+              ],
+              "emoji": "⚽"
+            },
+            {
+              "id": "a9c11",
+              "kind": "fill",
+              "prompt": "Eu ___ comer na cantina.",
+              "answer": "costumo",
+              "choices": [
+                "costumo",
+                "costumas",
+                "costuma",
+                "costumamos",
+                "costumam"
+              ],
+              "en": "I usually eat in the canteen."
+            },
+            {
+              "id": "a9c12",
+              "kind": "fill",
+              "prompt": "Tu ___ praticar desporto?",
+              "answer": "costumas",
+              "choices": [
+                "costumo",
+                "costumas",
+                "costuma",
+                "costumamos",
+                "costumam"
+              ],
+              "en": "Do you usually do sport?"
+            },
+            {
+              "id": "a9c13",
+              "kind": "fill",
+              "prompt": "Você não ___ jogar golfe?",
+              "answer": "costuma",
+              "choices": [
+                "costumo",
+                "costumas",
+                "costuma",
+                "costumamos",
+                "costumam"
+              ],
+              "en": "Don't you usually play golf?"
+            },
+            {
+              "id": "a9c14",
+              "kind": "fill",
+              "prompt": "Nós ___ estudar à noite.",
+              "answer": "costumamos",
+              "choices": [
+                "costumo",
+                "costumas",
+                "costuma",
+                "costumamos",
+                "costumam"
+              ],
+              "en": "We usually study at night."
+            },
+            {
+              "id": "a9c15",
+              "kind": "fill",
+              "prompt": "Eles ___ levantar-se cedo.",
+              "answer": "costumam",
+              "choices": [
+                "costumo",
+                "costumas",
+                "costuma",
+                "costumamos",
+                "costumam"
+              ],
+              "en": "They usually get up early."
+            },
+            {
+              "id": "a9c16",
+              "kind": "fill",
+              "prompt": "Vocês ___ apanhar o metro?",
+              "answer": "costumam",
+              "choices": [
+                "costumo",
+                "costumas",
+                "costuma",
+                "costumamos",
+                "costumam"
+              ],
+              "en": "Do you (plural) usually take the metro?"
+            },
+            {
+              "id": "a9c17",
+              "kind": "fill",
+              "prompt": "O Eduardo costuma ___ ténis aos sábados.",
+              "answer": "jogar",
+              "choices": [
+                "jogar",
+                "joga",
+                "jogo"
+              ],
+              "en": "Eduardo usually plays tennis on Saturdays."
+            },
+            {
+              "id": "a9c18",
+              "kind": "phrase",
+              "pt": "O Eduardo costuma jogar ténis aos sábados",
+              "en": "Eduardo usually plays tennis on Saturdays"
+            },
+            {
+              "id": "a9c19",
+              "kind": "phrase",
+              "pt": "Ele costuma jogar futebol aos domingos",
+              "en": "He usually plays football on Sundays",
+              "alt_en": [
+                "He usually plays soccer on Sundays"
+              ]
+            },
+            {
+              "id": "a9c20",
+              "kind": "phrase",
+              "pt": "Eu costumo comer na cantina",
+              "en": "I usually eat in the canteen",
+              "alt_pt": [
+                "Costumo comer na cantina"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a9-reflexos",
+          "title": "Me, te, se, nos",
+          "icon": "🪞",
+          "tip": "Reflexive pronouns: eu → me, tu → te, ele/ela/você → se, nós → nos, eles/elas/vocês → se. In Portugal they usually go after the verb with a hyphen (Chamo-me, Ele chama-se), but before it in questions with a question word (Como te chamas?).",
+          "items": [
+            {
+              "id": "a9r1",
+              "kind": "fill",
+              "prompt": "Chamo-___ Amir.",
+              "answer": "me",
+              "choices": [
+                "me",
+                "te",
+                "se",
+                "nos"
+              ],
+              "en": "My name is Amir."
+            },
+            {
+              "id": "a9r2",
+              "kind": "fill",
+              "prompt": "Como ___ chamas?",
+              "answer": "te",
+              "choices": [
+                "me",
+                "te",
+                "se",
+                "nos"
+              ],
+              "en": "What's your name?"
+            },
+            {
+              "id": "a9r3",
+              "kind": "fill",
+              "prompt": "Ele chama-___ João.",
+              "answer": "se",
+              "choices": [
+                "me",
+                "te",
+                "se",
+                "nos"
+              ],
+              "en": "His name is João."
+            },
+            {
+              "id": "a9r4",
+              "kind": "fill",
+              "prompt": "Nós chamamo-___ Sara e Zofia.",
+              "answer": "nos",
+              "choices": [
+                "me",
+                "te",
+                "se",
+                "nos"
+              ],
+              "en": "Our names are Sara and Zofia."
+            },
+            {
+              "id": "a9r5",
+              "kind": "fill",
+              "prompt": "Eles levantam-___ cedo.",
+              "answer": "se",
+              "choices": [
+                "me",
+                "te",
+                "se",
+                "nos"
+              ],
+              "en": "They get up early."
+            },
+            {
+              "id": "a9r6",
+              "kind": "fill",
+              "prompt": "Eu levanto-___ às sete.",
+              "answer": "me",
+              "choices": [
+                "me",
+                "te",
+                "se",
+                "nos"
+              ],
+              "en": "I get up at seven."
+            },
+            {
+              "id": "a9r7",
+              "kind": "vocab",
+              "pt": "levantar-se",
+              "en": "to get up",
+              "alt_en": [
+                "get up"
+              ],
+              "emoji": "🛏️"
+            },
+            {
+              "id": "a9r8",
+              "kind": "vocab",
+              "pt": "deitar-se",
+              "en": "to go to bed",
+              "alt_en": [
+                "go to bed",
+                "to lie down"
+              ],
+              "emoji": "😴"
+            },
+            {
+              "id": "a9r9",
+              "kind": "phrase",
+              "pt": "Ele chama-se João",
+              "en": "His name is João",
+              "alt_en": [
+                "He is called João"
+              ]
+            },
+            {
+              "id": "a9r10",
+              "kind": "phrase",
+              "pt": "Como se chama?",
+              "en": "What's your name? (formal)",
+              "alt_en": [
+                "What is your name?",
+                "What's his name?",
+                "What's her name?"
+              ]
+            },
+            {
+              "id": "a9r11",
+              "kind": "phrase",
+              "pt": "Eu levanto-me cedo",
+              "en": "I get up early",
+              "alt_pt": [
+                "Levanto-me cedo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a9-horas",
+          "title": "Que horas são?",
+          "icon": "🕒",
+          "tip": "Que horas são? — É uma hora / São duas horas. Minutes after: e cinco, e um quarto, e meia. Minutes before the next hour: cinco para as oito (7:55), um quarto para as oito (7:45). em ponto = on the dot.",
+          "items": [
+            {
+              "id": "a9h1",
+              "kind": "phrase",
+              "pt": "Que horas são?",
+              "en": "What time is it?"
+            },
+            {
+              "id": "a9h2",
+              "kind": "phrase",
+              "pt": "É uma hora",
+              "en": "It's one o'clock",
+              "alt_en": [
+                "It is one o'clock",
+                "1:00"
+              ]
+            },
+            {
+              "id": "a9h3",
+              "kind": "phrase",
+              "pt": "São dezasseis horas em ponto",
+              "en": "16:00",
+              "alt_en": [
+                "It's four o'clock on the dot",
+                "4:00 pm",
+                "16h00"
+              ]
+            },
+            {
+              "id": "a9h4",
+              "kind": "phrase",
+              "pt": "São quinze e quarenta",
+              "en": "15:40",
+              "alt_en": [
+                "3:40",
+                "15h40"
+              ],
+              "alt_pt": [
+                "São vinte para as dezasseis"
+              ]
+            },
+            {
+              "id": "a9h5",
+              "kind": "phrase",
+              "pt": "São vinte para as dezasseis",
+              "en": "15:40 (20 to 16:00)",
+              "alt_en": [
+                "15:40",
+                "3:40",
+                "twenty to four"
+              ],
+              "alt_pt": [
+                "São quinze e quarenta"
+              ]
+            },
+            {
+              "id": "a9h6",
+              "kind": "phrase",
+              "pt": "São vinte e três e cinco",
+              "en": "23:05",
+              "alt_en": [
+                "11:05 pm",
+                "23h05"
+              ]
+            },
+            {
+              "id": "a9h7",
+              "kind": "phrase",
+              "pt": "São seis e trinta e cinco",
+              "en": "6:35",
+              "alt_en": [
+                "06:35",
+                "6h35"
+              ],
+              "alt_pt": [
+                "São vinte e cinco para as sete"
+              ]
+            },
+            {
+              "id": "a9h8",
+              "kind": "phrase",
+              "pt": "São cinco para as vinte",
+              "en": "19:55 (5 to 20:00)",
+              "alt_en": [
+                "19:55",
+                "7:55 pm",
+                "five to eight"
+              ],
+              "alt_pt": [
+                "São dezanove e cinquenta e cinco"
+              ]
+            },
+            {
+              "id": "a9h9",
+              "kind": "phrase",
+              "pt": "São cinco para as oito",
+              "en": "7:55",
+              "alt_en": [
+                "five to eight",
+                "07:55"
+              ],
+              "alt_pt": [
+                "São sete e cinquenta e cinco"
+              ]
+            },
+            {
+              "id": "a9h10",
+              "kind": "vocab",
+              "pt": "em ponto",
+              "en": "on the dot",
+              "alt_en": [
+                "sharp",
+                "exactly"
+              ],
+              "emoji": "🎯"
+            },
+            {
+              "id": "a9h11",
+              "kind": "vocab",
+              "pt": "e meia",
+              "en": "half past",
+              "alt_en": [
+                "and a half",
+                "thirty"
+              ],
+              "emoji": "🕧"
+            },
+            {
+              "id": "a9h12",
+              "kind": "vocab",
+              "pt": "um quarto",
+              "en": "a quarter",
+              "alt_en": [
+                "quarter"
+              ],
+              "emoji": "🕒"
+            },
+            {
+              "id": "a9h13",
+              "kind": "vocab",
+              "pt": "o meio-dia",
+              "en": "noon",
+              "alt_en": [
+                "midday",
+                "the noon"
+              ],
+              "emoji": "☀️"
+            },
+            {
+              "id": "a9h14",
+              "kind": "vocab",
+              "pt": "a meia-noite",
+              "en": "midnight",
+              "alt_en": [
+                "the midnight"
+              ],
+              "emoji": "🌙"
+            },
+            {
+              "id": "a9h15",
+              "kind": "vocab",
+              "pt": "a hora",
+              "en": "the hour",
+              "alt_en": [
+                "hour",
+                "the time",
+                "o'clock"
+              ],
+              "emoji": "⏰"
+            },
+            {
+              "id": "a9h16",
+              "kind": "vocab",
+              "pt": "treze",
+              "en": "thirteen",
+              "alt_en": [
+                "13"
+              ],
+              "emoji": "🔢"
+            },
+            {
+              "id": "a9h17",
+              "kind": "vocab",
+              "pt": "quinze",
+              "en": "fifteen",
+              "alt_en": [
+                "15"
+              ],
+              "emoji": "🔢"
+            },
+            {
+              "id": "a9h18",
+              "kind": "vocab",
+              "pt": "dezasseis",
+              "en": "sixteen",
+              "alt_en": [
+                "16"
+              ],
+              "emoji": "🔢"
+            },
+            {
+              "id": "a9h19",
+              "kind": "vocab",
+              "pt": "dezanove",
+              "en": "nineteen",
+              "alt_en": [
+                "19"
+              ],
+              "emoji": "🔢"
+            },
+            {
+              "id": "a9h20",
+              "kind": "vocab",
+              "pt": "vinte",
+              "en": "twenty",
+              "alt_en": [
+                "20"
+              ],
+              "emoji": "🔢"
+            },
+            {
+              "id": "a9h21",
+              "kind": "vocab",
+              "pt": "trinta",
+              "en": "thirty",
+              "alt_en": [
+                "30"
+              ],
+              "emoji": "🔢"
+            },
+            {
+              "id": "a9h22",
+              "kind": "vocab",
+              "pt": "quarenta",
+              "en": "forty",
+              "alt_en": [
+                "40"
+              ],
+              "emoji": "🔢"
+            },
+            {
+              "id": "a9h23",
+              "kind": "fill",
+              "prompt": "16:00 → São dezasseis horas em ___.",
+              "answer": "ponto",
+              "choices": [
+                "ponto",
+                "meia",
+                "quarto"
+              ],
+              "en": "It's 16:00 on the dot."
+            },
+            {
+              "id": "a9h24",
+              "kind": "fill",
+              "prompt": "19:55 → São cinco para as ___.",
+              "answer": "vinte",
+              "choices": [
+                "vinte",
+                "dezanove",
+                "vinte e um"
+              ],
+              "en": "It's 19:55 (five to 20:00)."
+            },
+            {
+              "id": "a9h25",
+              "kind": "fill",
+              "prompt": "7:55 → São cinco ___ as oito.",
+              "answer": "para",
+              "choices": [
+                "para",
+                "e",
+                "de"
+              ],
+              "en": "It's five to eight."
+            },
+            {
+              "id": "a9h26",
+              "kind": "fill",
+              "prompt": "15:40 → São vinte para as ___.",
+              "answer": "dezasseis",
+              "choices": [
+                "dezasseis",
+                "quinze",
+                "catorze"
+              ],
+              "en": "It's 15:40 (twenty to 16:00)."
+            },
+            {
+              "id": "a9h27",
+              "kind": "fill",
+              "prompt": "1:00 → É uma ___.",
+              "answer": "hora",
+              "choices": [
+                "hora",
+                "horas",
+                "meia"
+              ],
+              "en": "It's one o'clock."
+            },
+            {
+              "id": "a9h28",
+              "kind": "fill",
+              "prompt": "7:30 → São sete e ___.",
+              "answer": "meia",
+              "choices": [
+                "meia",
+                "um quarto",
+                "ponto"
+              ],
+              "en": "It's half past seven."
+            }
+          ]
+        },
+        {
+          "id": "a9-prep",
+          "title": "À, ao, às, aos",
+          "icon": "⏱️",
+          "tip": "Time prepositions: a + a = à (à uma hora, à meia-noite, à tarde, à noite), a + o = ao (ao meio-dia), a + as = às (às duas horas, às segundas), a + os = aos (aos sábados, aos domingos). But: de manhã.",
+          "items": [
+            {
+              "id": "a9p1",
+              "kind": "fill",
+              "prompt": "A secretaria abre ___ dez horas.",
+              "answer": "às",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "The office opens at ten."
+            },
+            {
+              "id": "a9p2",
+              "kind": "fill",
+              "prompt": "O centro comercial fecha ___ meia-noite.",
+              "answer": "à",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "The shopping centre closes at midnight."
+            },
+            {
+              "id": "a9p3",
+              "kind": "fill",
+              "prompt": "Eu almoço ___ meio-dia.",
+              "answer": "ao",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "I have lunch at noon."
+            },
+            {
+              "id": "a9p4",
+              "kind": "fill",
+              "prompt": "Eu jogo ténis ___ sábados.",
+              "answer": "aos",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "I play tennis on Saturdays."
+            },
+            {
+              "id": "a9p5",
+              "kind": "fill",
+              "prompt": "Eu estudo ___ segundas.",
+              "answer": "às",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "I study on Mondays."
+            },
+            {
+              "id": "a9p6",
+              "kind": "fill",
+              "prompt": "Ela trabalha ___ tarde.",
+              "answer": "à",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "She works in the afternoon."
+            },
+            {
+              "id": "a9p7",
+              "kind": "fill",
+              "prompt": "Eu estudo ___ manhã.",
+              "answer": "de",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "de"
+              ],
+              "en": "I study in the morning."
+            },
+            {
+              "id": "a9p8",
+              "kind": "fill",
+              "prompt": "Ele chega ___ uma hora.",
+              "answer": "à",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "He arrives at one o'clock."
+            },
+            {
+              "id": "a9p9",
+              "kind": "fill",
+              "prompt": "Ela ___ sempre o jantar ao sábado. (fazer)",
+              "answer": "faz",
+              "choices": [
+                "faz",
+                "fazes",
+                "fazem"
+              ],
+              "en": "She always makes dinner on Saturdays."
+            },
+            {
+              "id": "a9p10",
+              "kind": "vocab",
+              "pt": "de manhã",
+              "en": "in the morning",
+              "alt_en": [
+                "morning"
+              ],
+              "emoji": "🌅"
+            },
+            {
+              "id": "a9p11",
+              "kind": "vocab",
+              "pt": "à tarde",
+              "en": "in the afternoon",
+              "alt_en": [
+                "afternoon"
+              ],
+              "emoji": "🌤️"
+            },
+            {
+              "id": "a9p12",
+              "kind": "vocab",
+              "pt": "à noite",
+              "en": "at night",
+              "alt_en": [
+                "in the evening",
+                "at night time"
+              ],
+              "emoji": "🌙"
+            },
+            {
+              "id": "a9p13",
+              "kind": "vocab",
+              "pt": "às segundas",
+              "en": "on Mondays",
+              "alt_en": [
+                "mondays"
+              ],
+              "emoji": "📅"
+            },
+            {
+              "id": "a9p14",
+              "kind": "vocab",
+              "pt": "aos sábados",
+              "en": "on Saturdays",
+              "alt_en": [
+                "saturdays"
+              ],
+              "emoji": "📅"
+            },
+            {
+              "id": "a9p15",
+              "kind": "vocab",
+              "pt": "aos domingos",
+              "en": "on Sundays",
+              "alt_en": [
+                "sundays"
+              ],
+              "emoji": "📅"
+            },
+            {
+              "id": "a9p16",
+              "kind": "phrase",
+              "pt": "A secretaria abre às dez horas",
+              "en": "The office opens at ten o'clock",
+              "alt_en": [
+                "The office opens at ten"
+              ]
+            },
+            {
+              "id": "a9p17",
+              "kind": "phrase",
+              "pt": "As lojas fecham às dezanove horas",
+              "en": "The shops close at 19:00",
+              "alt_en": [
+                "The shops close at seven pm"
+              ]
+            },
+            {
+              "id": "a9p18",
+              "kind": "phrase",
+              "pt": "O filme começa às vinte e uma horas",
+              "en": "The film starts at 21:00",
+              "alt_en": [
+                "The movie starts at 21:00",
+                "The film starts at nine pm"
+              ]
+            },
+            {
+              "id": "a9p19",
+              "kind": "phrase",
+              "pt": "O centro comercial fecha à meia-noite",
+              "en": "The shopping centre closes at midnight",
+              "alt_en": [
+                "The mall closes at midnight"
+              ]
+            },
+            {
+              "id": "a9p20",
+              "kind": "vocab",
+              "pt": "de noite",
+              "en": "at night",
+              "alt_en": [
+                "by night",
+                "in the night"
+              ],
+              "emoji": "🌃"
+            },
+            {
+              "id": "a9p21",
+              "kind": "vocab",
+              "pt": "às terças",
+              "en": "on Tuesdays",
+              "alt_en": [
+                "tuesdays"
+              ],
+              "emoji": "📅"
+            },
+            {
+              "id": "a9p22",
+              "kind": "vocab",
+              "pt": "às quintas",
+              "en": "on Thursdays",
+              "alt_en": [
+                "thursdays"
+              ],
+              "emoji": "📅"
+            },
+            {
+              "id": "a9p23",
+              "kind": "vocab",
+              "pt": "às duas horas",
+              "en": "at two o'clock",
+              "alt_en": [
+                "at two",
+                "at 2:00"
+              ],
+              "emoji": "🕑"
+            },
+            {
+              "id": "a9p24",
+              "kind": "fill",
+              "prompt": "Eu estudo ___ terças.",
+              "answer": "às",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "I study on Tuesdays."
+            },
+            {
+              "id": "a9p25",
+              "kind": "fill",
+              "prompt": "A aula começa ___ duas horas.",
+              "answer": "às",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "aos"
+              ],
+              "en": "The class starts at two o'clock."
+            }
+          ]
+        },
+        {
+          "id": "a9-rotina",
+          "title": "A rotina diária",
+          "icon": "🚌",
+          "tip": "Daily routine verbs: acordar (wake up), levantar-se, tomar banho, tomar o pequeno-almoço, sair de casa, apanhar o autocarro, chegar, almoçar, voltar para casa, ver televisão, dormir, deitar-se. 'E depois' = and then.",
+          "items": [
+            {
+              "id": "a9t1",
+              "kind": "vocab",
+              "pt": "acordar",
+              "en": "to wake up",
+              "alt_en": [
+                "wake up"
+              ],
+              "emoji": "⏰"
+            },
+            {
+              "id": "a9t2",
+              "kind": "vocab",
+              "pt": "tomar o pequeno-almoço",
+              "en": "to have breakfast",
+              "alt_en": [
+                "have breakfast",
+                "to eat breakfast"
+              ],
+              "emoji": "🥐"
+            },
+            {
+              "id": "a9t3",
+              "kind": "vocab",
+              "pt": "sair de casa",
+              "en": "to leave home",
+              "alt_en": [
+                "leave home",
+                "to leave the house"
+              ],
+              "emoji": "🚪"
+            },
+            {
+              "id": "a9t4",
+              "kind": "vocab",
+              "pt": "apanhar o autocarro",
+              "en": "to catch the bus",
+              "alt_en": [
+                "catch the bus",
+                "to take the bus",
+                "take the bus"
+              ],
+              "emoji": "🚌"
+            },
+            {
+              "id": "a9t5",
+              "kind": "vocab",
+              "pt": "chegar",
+              "en": "to arrive",
+              "alt_en": [
+                "arrive"
+              ],
+              "emoji": "🏁"
+            },
+            {
+              "id": "a9t6",
+              "kind": "vocab",
+              "pt": "almoçar",
+              "en": "to have lunch",
+              "alt_en": [
+                "have lunch",
+                "to eat lunch"
+              ],
+              "emoji": "🍲"
+            },
+            {
+              "id": "a9t7",
+              "kind": "vocab",
+              "pt": "voltar para casa",
+              "en": "to go back home",
+              "alt_en": [
+                "go back home",
+                "to return home",
+                "to go home"
+              ],
+              "emoji": "🏠"
+            },
+            {
+              "id": "a9t8",
+              "kind": "vocab",
+              "pt": "ver televisão",
+              "en": "to watch TV",
+              "alt_en": [
+                "watch TV",
+                "to watch television"
+              ],
+              "emoji": "📺"
+            },
+            {
+              "id": "a9t9",
+              "kind": "vocab",
+              "pt": "dormir",
+              "en": "to sleep",
+              "alt_en": [
+                "sleep"
+              ],
+              "emoji": "😴"
+            },
+            {
+              "id": "a9t10",
+              "kind": "vocab",
+              "pt": "depois",
+              "en": "then",
+              "alt_en": [
+                "after",
+                "afterwards",
+                "later"
+              ],
+              "emoji": "➡️"
+            },
+            {
+              "id": "a9t11",
+              "kind": "vocab",
+              "pt": "o escritório",
+              "en": "the office",
+              "alt_en": [
+                "office"
+              ],
+              "emoji": "🏢"
+            },
+            {
+              "id": "a9t12",
+              "kind": "phrase",
+              "pt": "A Mariana acorda às sete",
+              "en": "Mariana wakes up at seven"
+            },
+            {
+              "id": "a9t13",
+              "kind": "phrase",
+              "pt": "Depois toma banho às sete e meia",
+              "en": "Then she has a shower at half past seven",
+              "alt_en": [
+                "Then she takes a shower at half past seven",
+                "Then she has a shower at 7:30"
+              ]
+            },
+            {
+              "id": "a9t14",
+              "kind": "phrase",
+              "pt": "Ela apanha o autocarro às oito e dez",
+              "en": "She catches the bus at ten past eight",
+              "alt_en": [
+                "She takes the bus at ten past eight",
+                "She catches the bus at 8:10"
+              ]
+            },
+            {
+              "id": "a9t15",
+              "kind": "phrase",
+              "pt": "Ela almoça à uma",
+              "en": "She has lunch at one",
+              "alt_en": [
+                "She has lunch at one o'clock",
+                "She eats lunch at one"
+              ]
+            },
+            {
+              "id": "a9t16",
+              "kind": "phrase",
+              "pt": "Ela dorme à meia-noite",
+              "en": "She sleeps at midnight",
+              "alt_en": [
+                "She goes to sleep at midnight"
+              ]
+            },
+            {
+              "id": "a9t17",
+              "kind": "fill",
+              "prompt": "A Mariana ___ às sete. (acordar)",
+              "answer": "acorda",
+              "choices": [
+                "acorda",
+                "acordo",
+                "acordas"
+              ],
+              "en": "Mariana wakes up at seven."
+            },
+            {
+              "id": "a9t18",
+              "kind": "fill",
+              "prompt": "Ela chega ___ universidade às oito e meia.",
+              "answer": "à",
+              "choices": [
+                "à",
+                "ao",
+                "às",
+                "na"
+              ],
+              "en": "She arrives at the university at half past eight."
+            },
+            {
+              "id": "a9t19",
+              "kind": "fill",
+              "prompt": "Ela volta ___ casa às dezasseis.",
+              "answer": "para",
+              "choices": [
+                "para",
+                "à",
+                "de"
+              ],
+              "en": "She goes back home at 16:00."
+            }
+          ]
+        },
+        {
+          "id": "a9-ler",
+          "title": "Ler e escrever",
+          "icon": "📖",
+          "tip": "Read Mariana's and Sandra's days, answer, then write about your own routine with times.",
+          "items": [
+            {
+              "id": "a9l-r1",
+              "kind": "read",
+              "passage": "A Mariana acorda às sete. Depois toma banho às sete e meia e toma o pequeno-almoço a um quarto para as oito.\nSai de casa às oito e apanha o autocarro às oito e dez. Chega à universidade às oito e meia.\nAlmoça à uma. Volta para casa às dezasseis, vê televisão às vinte e dorme à meia-noite.",
+              "question": "When does Mariana wake up?",
+              "answer": "às sete",
+              "choices": [
+                "às sete",
+                "às oito",
+                "à uma"
+              ]
+            },
+            {
+              "id": "a9l-r2",
+              "kind": "read",
+              "passage": "A Mariana acorda às sete. Depois toma banho às sete e meia e toma o pequeno-almoço a um quarto para as oito.\nSai de casa às oito e apanha o autocarro às oito e dez. Chega à universidade às oito e meia.\nAlmoça à uma. Volta para casa às dezasseis, vê televisão às vinte e dorme à meia-noite.",
+              "question": "How does Mariana go to university?",
+              "answer": "de autocarro",
+              "choices": [
+                "de autocarro",
+                "de metro",
+                "de carro"
+              ]
+            },
+            {
+              "id": "a9l-r3",
+              "kind": "read",
+              "passage": "A Mariana acorda às sete. Depois toma banho às sete e meia e toma o pequeno-almoço a um quarto para as oito.\nSai de casa às oito e apanha o autocarro às oito e dez. Chega à universidade às oito e meia.\nAlmoça à uma. Volta para casa às dezasseis, vê televisão às vinte e dorme à meia-noite.",
+              "question": "When does Mariana sleep?",
+              "answer": "à meia-noite",
+              "choices": [
+                "à meia-noite",
+                "às vinte",
+                "às dezasseis"
+              ]
+            },
+            {
+              "id": "a9l-r4",
+              "kind": "read",
+              "passage": "A Sandra levanta-se às sete.\nTrabalha das nove às dezoito. Chega a casa por volta das dezanove e trinta.\nCostuma deitar-se à meia-noite.",
+              "question": "Until what time does Sandra work?",
+              "answer": "às dezoito",
+              "choices": [
+                "às dezoito",
+                "às nove",
+                "à meia-noite"
+              ]
+            },
+            {
+              "id": "a9l-r5",
+              "kind": "read",
+              "passage": "A Sandra levanta-se às sete.\nTrabalha das nove às dezoito. Chega a casa por volta das dezanove e trinta.\nCostuma deitar-se à meia-noite.",
+              "question": "When does Sandra usually go to bed?",
+              "answer": "à meia-noite",
+              "choices": [
+                "à meia-noite",
+                "às onze",
+                "às sete"
+              ]
+            },
+            {
+              "id": "a9l-w1",
+              "kind": "write",
+              "en": "I usually have lunch at one.",
+              "pt": "Eu costumo almoçar à uma.",
+              "alt_pt": [
+                "Costumo almoçar à uma."
+              ]
+            },
+            {
+              "id": "a9l-w2",
+              "kind": "write",
+              "en": "She wakes up at seven.",
+              "pt": "Ela acorda às sete."
+            },
+            {
+              "id": "a9l-w3",
+              "kind": "write",
+              "en": "What time is it? It's five to eight.",
+              "pt": "Que horas são? São cinco para as oito."
+            },
+            {
+              "id": "a9l-w4",
+              "kind": "write",
+              "en": "I get up early.",
+              "pt": "Eu levanto-me cedo.",
+              "alt_pt": [
+                "Levanto-me cedo."
+              ]
+            },
+            {
+              "id": "a9l-t1",
+              "kind": "task",
+              "prompt": "Write your daily routine in 4–5 sentences with times, like Mariana's text.",
+              "example": "Eu acordo às sete. Depois tomo banho e tomo o pequeno-almoço. Apanho o autocarro às oito. Almoço à uma. Volto para casa às dezoito e costumo deitar-me à meia-noite.",
+              "hints": [
+                "acordo",
+                "tomo banho",
+                "apanho o autocarro",
+                "almoço",
+                "volto para casa",
+                "costumo",
+                "às / à / ao",
+                "e depois"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a9-rev",
+          "title": "Revisão",
+          "icon": "🏆",
+          "review": true,
+          "tip": "Review of this whole class: a mix of everything you learned in it.",
+          "items": []
+        }
+      ]
     }
   ]
 }

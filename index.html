@@ -482,8 +482,9 @@
     clean.goalDays = Object.fromEntries(Object.keys(record(value.goalDays))
       .filter(day => count(get(value.goalDays, day)) > 0 && get(clean.xpByDay, day) >= get(value.goalDays, day))
       .map(day => [day, value.goalDays[day]]));
-    clean.hearts = Number.isFinite(value.hearts) ? clamp(count(value.hearts), 0, 5) : 5;
-    clean.heartsAt = count(value.heartsAt);
+    // Hearts are unlimited now: saved (or synced) progress always comes back full.
+    clean.hearts = 5;
+    clean.heartsAt = 0;
     clean.settings = {
       goal: GOALS.includes(settings.goal) ? settings.goal : 20,
       sound: settings.sound !== false,
@@ -626,6 +627,7 @@
       merged.lessons.l.stars === 3 && merged.lessons.l.done && merged.xpByDay["2026-11-27"] === 21 &&
       merged.xpByDay["2026-11-28"] === 30 && merged.settings.goal === 30 && merged.bestStreak === 2, "Cloud merge");
     assert(!mergeState(merged, { ...freshState(), resetAt: 3 }).lessons.l, "A synced reset stays reset");
+    assert(readState({ v: 1, hearts: 0, heartsAt: 9 }).hearts === 5, "Hearts are unlimited");
     assert(similarity("Bom dia", "bom dia!") === 1 && similarity("Não entendi", "nao entendi") === 1, "Speech match ignores accents/punctuation");
     assert(similarity("Mais devagar", "Outra vez") < 0.75, "Speech match rejects other phrases");
   }
@@ -703,15 +705,6 @@
     state.hearts += earned;
     state.heartsAt = state.hearts === 5 ? 0 : state.heartsAt + earned * HEART_DELAY;
     return true;
-  }
-
-  function loseHeart() {
-    const now = Date.now();
-    regenerate(now);
-    if (state.hearts === 5) state.heartsAt = now;
-    state.hearts = Math.max(0, state.hearts - 1);
-    stamp(now);
-    saveLocal();
   }
 
   function stamp(now = Date.now()) {
@@ -1284,7 +1277,7 @@
     return `<div class="stat-bar" role="group" aria-label="Your progress">
       <div class="stat"><span class="stat-glyph" aria-hidden="true">🔥</span><div><b>${currentStreak()}</b><small>day streak</small></div></div>
       <div class="stat"><span class="stat-glyph" aria-hidden="true">⭐</span><div><b>${format(totalXp())}</b><small>total XP</small></div></div>
-      <div class="stat"><span class="stat-glyph heart-glyph" aria-hidden="true">❤</span><div><b>${state.hearts}/5</b><small>hearts</small></div></div>
+      <div class="stat"><span class="stat-glyph heart-glyph" aria-hidden="true">❤</span><div><b>∞</b><small>hearts</small></div></div>
       <div class="stat"><span class="ring" style="--ring:${pct}%" aria-hidden="true"></span><div><b>${xp}/${goal}</b><small>XP today</small></div></div>
     </div>`;
   }
@@ -1372,7 +1365,7 @@
       <section class="panel intro-tip"><div><span class="overline">Tip from Galo</span><p>${escapeHtml(lesson.tip || "Let's practise!")}</p></div>${galo("", "Vamos lá!")}</section>
       <div class="intro-actions stack">
         <button class="button primary wide" type="button" data-action="start">${icon("play")} ${progress?.done ? "Practise again" : "Start lesson"}</button>
-        <p class="muted center">❤ ${state.hearts}/5 hearts · each mistake costs one</p></div>`;
+        <p class="muted center">❤ Unlimited hearts · mistakes come back at the end to try again</p></div>`;
   }
 
   function renderHearts() {
@@ -1477,7 +1470,7 @@
           <div class="metric"><b>${Math.max(state.bestStreak, currentStreak())}</b><small>best streak</small></div>
           <div class="metric"><b>${learnedItems().length}</b><small>words learned</small></div>
           <div class="metric"><b>${done}/${lessons.length}</b><small>lessons done</small></div>
-          <div class="metric"><b>${state.hearts}/5 ❤</b><small>hearts</small></div></div>
+          <div class="metric"><b>∞ ❤</b><small>hearts</small></div></div>
         <section class="panel"><h2>Last 12 weeks</h2>${heatmap()}</section>
         <section class="panel"><h2>Settings</h2>
           <div class="settings-row"><label for="goal-select">Daily goal</label><select id="goal-select">${GOALS.map(g => `<option value="${g}"${g === s.goal ? " selected" : ""}>${g} XP</option>`).join("")}</select></div>
@@ -1829,7 +1822,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       <div class="session-head"><button class="icon-btn" type="button" data-action="quit" aria-label="Quit">${icon("close")}</button>
         <div class="session-track"><small>${s.mode === "daily" ? "Daily practice" : `<span lang="pt-PT">${escapeHtml(s.lesson.title)}</span>`}</small>
           <progress max="${total}" value="${s.done}" aria-label="Exercise ${s.done + 1} of ${total}"></progress></div>
-        ${s.mode === "lesson" ? `<span class="session-heart" aria-label="${state.hearts} hearts"><span class="heart-glyph" aria-hidden="true">❤</span> ${state.hearts}</span>` : ""}</div>
+        ${s.mode === "lesson" ? `<span class="session-heart" aria-label="Unlimited hearts"><span class="heart-glyph" aria-hidden="true">❤</span> ∞</span>` : ""}</div>
       <div class="exercise-heading"><h1>${TITLES[q.type]}</h1>${s.combo >= 3 ? `<span class="combo">🔥 ${s.combo} in a row</span>` : ""}</div>
       ${exerciseBody(q)}</section>`;
     renderActions();
@@ -1897,8 +1890,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     } else {
       s.combo = 0;
       effect("bad");
-      // Speech recognition can mishear, so speaking never costs a heart.
-      if (s.mode === "lesson" && q.type !== "speak") loseHeart();
+      // Hearts are unlimited: a mistake just brings the question back at the end.
       s.queue.push({ ...makeQuestion(q.item), first: false });
     }
     s.feedback = feedbackFor(q, correct, accent);
