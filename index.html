@@ -417,6 +417,9 @@
   const STORAGE_KEY = "galo-progress-v1";
   const DAY = 86_400_000;
   const HEART_DELAY = 30 * 60_000;
+  // Android app only (android/GaloApp.java): ads, the Premium purchase and limited hearts. Web versions stay free.
+  const APP = typeof window.GaloApp?.showInterstitial === "function" ? window.GaloApp : null;
+  const LANGS = { en: "English" }; // native language for meanings; more come with translations
   const SRS_DAYS = [0.5, 1, 2, 4, 8, 16];
   const GOALS = [10, 20, 30, 50];
   const SPEEDS = [0.7, 0.85, 1, 1.15];
@@ -457,7 +460,7 @@
   function freshState() {
     return {
       v: 1, items: {}, lessons: {}, xpByDay: {}, hearts: 5, heartsAt: 0,
-      settings: { goal: 20, sound: true, speed: 1, lead: 0.7 }, bestStreak: 0, updatedAt: 0,
+      settings: { goal: 20, sound: true, speed: 1, lead: 0.7, name: "", lang: "en" }, bestStreak: 0, updatedAt: 0,
       goalDays: {}, resetAt: 0
     };
   }
@@ -466,6 +469,20 @@
     const item = record(value);
     return { s: clamp(count(item.s), 0, 5), due: count(item.due), seen: count(item.seen),
       wrong: count(item.wrong), last: count(item.last) };
+  }
+
+  function cleanName(value) {
+    return typeof value === "string" ? value.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 24) : "";
+  }
+
+  // Hearts run out only in the Android app without Premium; everywhere else they are unlimited.
+  let premium = APP?.isPremium?.() === true;
+  const limited = () => Boolean(APP) && !premium;
+  const heartsLabel = () => limited() ? String(state.hearts) : "∞";
+  function outOfHearts() {
+    if (!limited()) return false;
+    if (regenerate()) saveLocal();
+    return state.hearts <= 0;
   }
 
   function readState(value) {
@@ -482,14 +499,15 @@
     clean.goalDays = Object.fromEntries(Object.keys(record(value.goalDays))
       .filter(day => count(get(value.goalDays, day)) > 0 && get(clean.xpByDay, day) >= get(value.goalDays, day))
       .map(day => [day, value.goalDays[day]]));
-    // Hearts are unlimited now: saved (or synced) progress always comes back full.
-    clean.hearts = 5;
-    clean.heartsAt = 0;
+    clean.hearts = clamp(Number.isInteger(value.hearts) ? value.hearts : 5, 0, 5);
+    clean.heartsAt = count(value.heartsAt);
     clean.settings = {
       goal: GOALS.includes(settings.goal) ? settings.goal : 20,
       sound: settings.sound !== false,
       speed: SPEEDS.includes(settings.speed) ? settings.speed : 1,
-      lead: LEADS.includes(settings.lead) ? settings.lead : 0.7
+      lead: LEADS.includes(settings.lead) ? settings.lead : 0.7,
+      name: cleanName(settings.name),
+      lang: Object.hasOwn(LANGS, settings.lang) ? settings.lang : "en"
     };
     clean.bestStreak = count(value.bestStreak);
     clean.updatedAt = count(value.updatedAt);
@@ -629,7 +647,9 @@
       merged.lessons.l.stars === 3 && merged.lessons.l.done && merged.xpByDay["2026-11-27"] === 21 &&
       merged.xpByDay["2026-11-28"] === 30 && merged.settings.goal === 30 && merged.bestStreak === 2, "Cloud merge");
     assert(!mergeState(merged, { ...freshState(), resetAt: 3 }).lessons.l, "A synced reset stays reset");
-    assert(readState({ v: 1, hearts: 0, heartsAt: 9 }).hearts === 5, "Hearts are unlimited");
+    assert(readState({ v: 1, hearts: 0, heartsAt: 9 }).hearts === 0 && readState({ v: 1 }).hearts === 5, "Hearts are read back");
+    assert(readState({ v: 1, settings: { name: " <Ana>\n ", lang: "xx" } }).settings.name === "Ana" &&
+      readState({ v: 1, settings: { lang: "xx" } }).settings.lang === "en", "Name and language are cleaned");
     assert(similarity("Bom dia", "bom dia!") === 1 && similarity("Não entendi", "nao entendi") === 1, "Speech match ignores accents/punctuation");
     assert(similarity("Mais devagar", "Outra vez") < 0.75, "Speech match rejects other phrases");
   }
@@ -738,7 +758,7 @@
     regenerate();
     updateBestStreak(state);
     saveLocal();
-    if (view === "home") refreshView();
+    if (view === "home" || (view === "welcome" && state.settings.name)) { if (view === "welcome") view = "home"; refreshView(); }
     if (view === "words") renderWordList();
     if (view === "profile" && !dialog.open) refreshView();
     if ((view === "intro" || view === "hearts") && !dialog.open) refreshView();
@@ -934,7 +954,7 @@
       lessons = units.flatMap(unit => unit.lessons);
       lessonById = new Map(lessons.map(lesson => [lesson.id, lesson]));
       courseItems = lessons.filter(lesson => !lesson.review).flatMap(lesson => lesson.items);
-      go("home", false);
+      go(state.settings.name ? "home" : "welcome", false);
     } catch {
       go("error", false);
     }
@@ -1248,7 +1268,7 @@
     }
     const render = {
       loading: renderLoading, error: renderError, home: renderHome, words: renderWords, profile: renderProfile,
-      intro: renderIntro, exercise: () => renderExercise(true), result: renderResult, hearts: renderHearts
+      intro: renderIntro, exercise: () => renderExercise(true), result: renderResult, hearts: renderHearts, welcome: renderWelcome
     }[view];
     render();
     if (tabbed) renderNav();
@@ -1285,7 +1305,7 @@
     return `<div class="stat-bar" role="group" aria-label="Your progress">
       <div class="stat"><span class="stat-glyph" aria-hidden="true">🔥</span><div><b>${currentStreak()}</b><small>day streak</small></div></div>
       <div class="stat"><span class="stat-glyph" aria-hidden="true">⭐</span><div><b>${format(totalXp())}</b><small>total XP</small></div></div>
-      <div class="stat"><span class="stat-glyph heart-glyph" aria-hidden="true">❤</span><div><b>∞</b><small>hearts</small></div></div>
+      <div class="stat"><span class="stat-glyph heart-glyph" aria-hidden="true">❤</span><div><b>${heartsLabel()}</b><small>hearts</small></div></div>
       <div class="stat"><span class="ring" style="--ring:${pct}%" aria-hidden="true"></span><div><b>${xp}/${goal}</b><small>XP today</small></div></div>
     </div>`;
   }
@@ -1346,7 +1366,7 @@
       ? `<button class="button reward" type="button" data-action="daily">${icon("play")} Practise now</button>`
       : current ? `<button class="button reward" type="button" data-lesson="${escapeHtml(current.id)}">${icon("play")} Start: <span lang="pt-PT">${escapeHtml(current.title)}</span></button>` : "";
     screen.innerHTML = `
-      <div class="page-head"><h1 class="sr-only">Hoje</h1><span class="overline" lang="pt-PT">Hoje</span><span class="date-chip">${escapeHtml(DAY_LABEL.format(new Date()))}</span></div>
+      <div class="page-head"><h1 class="sr-only">Hoje</h1><span class="overline" lang="pt-PT">${state.settings.name ? `Olá, ${escapeHtml(state.settings.name)}!` : "Hoje"}</span><span class="date-chip">${escapeHtml(DAY_LABEL.format(new Date()))}</span></div>
       ${statBar()}
       <section class="hero" aria-labelledby="today-title">
         <div class="hero-pattern" aria-hidden="true">${'<svg><use href="#i-tile"/></svg>'.repeat(9)}</div>
@@ -1373,7 +1393,42 @@
       <section class="panel intro-tip"><div><span class="overline">Tip from Galo</span><p>${escapeHtml(lesson.tip || "Let's practise!")}</p></div>${galo("", "Vamos lá!")}</section>
       <div class="intro-actions stack">
         <button class="button primary wide" type="button" data-action="start">${icon("play")} ${progress?.done ? "Practise again" : "Start lesson"}</button>
-        <p class="muted center">❤ Unlimited hearts · mistakes come back at the end to try again</p></div>`;
+        <p class="muted center">${limited() ? `❤ ${state.hearts} heart${state.hearts === 1 ? "" : "s"} · each mistake costs one and comes back at the end` : "❤ Unlimited hearts · mistakes come back at the end to try again"}</p></div>`;
+  }
+
+  function renderWelcome() {
+    screen.innerHTML = `<section class="panel center stack">${galo("", "Olá!")}
+      <h1>Bem-vindo!</h1><p class="lead">Before we start, tell Galo about you.</p>
+      <div class="settings-row"><label for="welcome-name">Your name</label><input class="text-field" id="welcome-name" type="text" maxlength="24" autocomplete="given-name" value="${escapeHtml(state.settings.name)}"></div>
+      <div class="settings-row"><label for="welcome-lang">Your language</label><select id="welcome-lang">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === state.settings.lang ? " selected" : ""}>${v}</option>`).join("")}</select></div>
+      <p class="muted">Meanings are shown in your language. More languages are coming.</p>
+      <button class="button primary wide" type="button" data-action="welcome">${icon("play")} Start learning</button></section>`;
+  }
+
+  function saveWelcome() {
+    const name = cleanName(document.getElementById("welcome-name")?.value);
+    if (!name) { const input = document.getElementById("welcome-name"); input?.focus(); announce("Type your name first"); return; }
+    state.settings.name = name;
+    const lang = document.getElementById("welcome-lang")?.value;
+    state.settings.lang = Object.hasOwn(LANGS, lang) ? lang : "en";
+    stamp();
+    saveLocal();
+    scheduleCloud();
+    go("home");
+  }
+
+  function premiumButton() {
+    if (!APP || premium) return "";
+    const price = APP.premiumPrice?.() || "";
+    return `<button class="button reward wide" type="button" data-action="premium">Premium: no ads, unlimited hearts${price ? ` · ${escapeHtml(price)}` : ""}</button>`;
+  }
+
+  function refillHearts() {
+    state.hearts = 5;
+    state.heartsAt = 0;
+    stamp();
+    saveLocal();
+    scheduleCloud();
   }
 
   function renderHearts() {
@@ -1385,6 +1440,8 @@
       <h1>${state.hearts ? "Hearts are back" : "Out of hearts"}</h1>
       <p class="lead">${state.hearts ? `You have ${state.hearts} heart${state.hearts === 1 ? "" : "s"} now.` : `Next heart in ${minutes} min.`}
         ${pool.length ? "Practise words you know to win a heart back. Daily practice never costs hearts." : "Hearts come back one every 30 minutes."}</p>
+      ${limited() && state.hearts < 5 ? `<button class="button primary wide" type="button" data-action="ad-refill"${APP.rewardedReady?.() ? "" : " disabled"}>Watch an ad: refill hearts</button>` : ""}
+      ${premiumButton()}
       ${pool.length ? `<button class="button reward wide" type="button" data-action="daily">Practise to refill</button>` : ""}
       ${state.hearts && introLesson ? `<button class="button primary wide" type="button" data-action="intro">Back to the lesson</button>` : ""}
       <button class="button wide" type="button" data-nav="home">Back home</button></section>`;
@@ -1478,9 +1535,11 @@
           <div class="metric"><b>${Math.max(state.bestStreak, currentStreak())}</b><small>best streak</small></div>
           <div class="metric"><b>${learnedItems().length}</b><small>words learned</small></div>
           <div class="metric"><b>${done}/${lessons.length}</b><small>lessons done</small></div>
-          <div class="metric"><b>∞ ❤</b><small>hearts</small></div></div>
+          <div class="metric"><b>${heartsLabel()} ❤</b><small>hearts</small></div></div>
+        ${APP ? `<section class="panel stack"><h2>Premium</h2>${premium ? '<p>✓ No ads and unlimited hearts. Obrigado!</p>' : `<p class="muted">Remove all ads and never run out of hearts. One payment, yours forever.</p>${premiumButton()}`}</section>` : ""}
         <section class="panel"><h2>Last 12 weeks</h2>${heatmap()}</section>
         <section class="panel"><h2>Settings</h2>
+          <div class="settings-row"><label for="name-input">Your name</label><input class="text-field" id="name-input" type="text" maxlength="24" value="${escapeHtml(s.name)}"></div>
           <div class="settings-row"><label for="goal-select">Daily goal</label><select id="goal-select">${GOALS.map(g => `<option value="${g}"${g === s.goal ? " selected" : ""}>${g} XP</option>`).join("")}</select></div>
           <div class="settings-row"><label for="sound-select">Sound effects</label><select id="sound-select"><option value="on"${s.sound ? " selected" : ""}>On</option><option value="off"${s.sound ? "" : " selected"}>Off</option></select></div>
           <div class="settings-row"><label for="lead-select">Voice start delay</label><select id="lead-select">${LEADS.map((v, i) => `<option value="${v}"${v === s.lead ? " selected" : ""}>${["Short", "Medium", "Long"][i]} (${v} s)</option>`).join("")}</select></div>
@@ -1605,8 +1664,7 @@
       if (!pool.length) { go("home"); return; }
       queue = pickDaily(pool).map(makeQuestion);
     } else {
-      if (regenerate()) saveLocal();
-      if (state.hearts <= 0) { go("hearts"); return; }
+      if (outOfHearts()) { go("hearts"); return; }
       queue = lessonQueue(lesson);
     }
     session = { mode, lesson, queue, graded: new Set(), done: 0, answeredFirst: 0, correctFirst: 0, combo: 0, bestCombo: 0,
@@ -1843,7 +1901,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       <div class="session-head"><button class="icon-btn" type="button" data-action="quit" aria-label="Quit">${icon("close")}</button>
         <div class="session-track"><small>${s.mode === "daily" ? "Daily practice" : `<span lang="pt-PT">${escapeHtml(s.lesson.title)}</span>`}</small>
           <progress max="${total}" value="${s.done}" aria-label="Exercise ${s.done + 1} of ${total}"></progress></div>
-        ${s.mode === "lesson" ? `<span class="session-heart" aria-label="Unlimited hearts"><span class="heart-glyph" aria-hidden="true">❤</span> ∞</span>` : ""}</div>
+        ${s.mode === "lesson" ? `<span class="session-heart" aria-label="${limited() ? `${state.hearts} hearts` : "Unlimited hearts"}"><span class="heart-glyph" aria-hidden="true">❤</span> ${heartsLabel()}</span>` : ""}</div>
       <div class="exercise-heading"><h1>${TITLES[q.type]}</h1>${s.combo >= 3 ? `<span class="combo">🔥 ${s.combo} in a row</span>` : ""}</div>
       ${exerciseBody(q)}</section>`;
     renderActions();
@@ -1911,7 +1969,8 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     } else {
       s.combo = 0;
       effect("bad");
-      // Hearts are unlimited: a mistake just brings the question back at the end.
+      // A mistake brings the question back at the end; in the free Android app it also costs a heart.
+      if (s.mode === "lesson" && limited() && state.hearts > 0) { state.hearts -= 1; regenerate(); saveLocal(); }
       s.queue.push({ ...makeQuestion(q.item), first: false });
     }
     s.feedback = feedbackFor(q, correct, accent);
@@ -2043,7 +2102,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
   function next() {
     const s = session;
     if (!s?.feedback) return;
-    if (s.mode === "lesson" && state.hearts <= 0) {
+    if (s.mode === "lesson" && outOfHearts()) {
       session = null;
       saveLocal();
       scheduleCloud();
@@ -2092,6 +2151,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     result = { mode: s.mode, acc, stars, xp, goalNow, heartEarned, time: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` };
     session = null;
     go("result");
+    if (s.mode === "lesson" && limited()) APP.showInterstitial();
     effect("complete");
     confetti();
   }
@@ -2144,7 +2204,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     if (!button || button.disabled) return;
     const d = button.dataset;
     if (d.nav) { session = null; go(d.nav); return; }
-    if (d.lesson) { const l = lessonById.get(d.lesson); if (l && isUnlocked(l)) { introLesson = l; go(state.hearts > 0 ? "intro" : "hearts"); } return; }
+    if (d.lesson) { const l = lessonById.get(d.lesson); if (l && isUnlocked(l)) { introLesson = l; go(outOfHearts() ? "hearts" : "intro"); } return; }
     if (d.speak) { speak(d.speak, d.slow === "1"); return; }
     if (session && view === "exercise") {
       if (d.choice !== undefined) { session.answer = Number(d.choice); renderExercise(true, `[data-choice="${d.choice}"]`); return; }
@@ -2167,6 +2227,9 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       case "daily": startSession("daily"); break;
       case "start": startSession("lesson", introLesson); break;
       case "intro": go("intro"); break;
+      case "welcome": saveWelcome(); break;
+      case "premium": APP?.buyPremium(); break;
+      case "ad-refill": button.disabled = true; APP?.showRewarded(); break;
       case "check": check(); break;
       case "skip-speak":
         if (session && !session.feedback && !session.checking && session.question.type === "speak") selfCheck();
@@ -2220,6 +2283,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       noteGoal(dateKey());
       updateBestStreak(state);
     }
+    else if (t.id === "name-input") { const name = cleanName(t.value); if (!name) { t.value = state.settings.name; return; } state.settings.name = name; }
     else if (t.id === "sound-select") state.settings.sound = t.value === "on";
     else if (t.id === "speed-select") state.settings.speed = Number(t.value);
     else if (t.id === "lead-select") { state.settings.lead = Number(t.value); speak("Olá"); }
@@ -2231,6 +2295,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
   });
 
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && view === "welcome" && event.target.id === "welcome-name") { saveWelcome(); return; }
     if (event.key !== "Enter" || view !== "exercise" || !session || dialog.open) return;
     if (event.target.closest?.("button")) return;
     if (event.target.tagName === "TEXTAREA" && !session.feedback) return; // new line in free writing
@@ -2239,6 +2304,14 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
   });
 
   dialog.addEventListener("close", () => { sheetYes = null; });
+
+  window.addEventListener("galoapp", (event) => {
+    const d = event.detail || {};
+    if (d.type === "premium") { premium = d.owned === true; if (premium && state.hearts < 5) refillHearts(); }
+    else if (d.type === "rewarded") { if (d.ok === true) { refillHearts(); announce("Hearts refilled"); } }
+    else if (d.type !== "price") return;
+    if (["home", "profile", "hearts", "intro"].includes(view) && !dialog.open) refreshView();
+  });
 
   setInterval(() => {
     if (view === "hearts") refreshView();
