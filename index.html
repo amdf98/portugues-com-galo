@@ -556,7 +556,8 @@
 
   function normalize(text) {
     return String(text ?? "").normalize("NFC").toLowerCase()
-      .replace(/[.,!?¿¡;:"'’‘“”\-‐‑–—]/g, "").trim().replace(/\s+/g, " ");
+      // Dashes become spaces, so "pingue pongue" matches "pingue-pongue" (and "deito me" matches "deito-me").
+      .replace(/[.,!?¿¡;:"'’‘“”]/g, "").replace(/[\-‐‑–—]/g, " ").trim().replace(/\s+/g, " ");
   }
 
   function unaccent(text) {
@@ -611,6 +612,7 @@
     assert(!answerCheck("o maçã", "a maçã", "pt").correct, "Reject an incorrect Portuguese article");
     assert(answerCheck("TO REQUEST.", "to ask for", "en", ["request"]).correct, "English alternatives and prefixes");
     assert(answerCheck("a", "one", "en", ["a"]).correct, "Single-letter alternative");
+    assert(answerCheck("jogo pingue pongue", "Jogo pingue-pongue.", "pt").correct, "A space may replace a hyphen");
     const now = 1234;
     const known = updateSrs(itemState(), true, true, now);
     const lapse = updateSrs({ ...known, s: 4 }, false, true, now);
