@@ -949,14 +949,14 @@
     }
   }
 
-  // Recorded pt-PT clips (local Piper voice) keyed by spoken text; the device voice is only a fallback.
+  // Recorded pt-PT clips (local Qwen3-TTS "Ana" voice, tools/make-audio.js) keyed by spoken text; the device voice is only a fallback.
   let clips = new Map();
   let player = null;
   let playerUrl = null; // Blob URL of the element clip, revoked when it ends or is stopped
   const clipFor = (text) => clips.get(normalize(text));
   const canSpeak = (text) => Boolean(clipFor(text) || voice);
 
-  // Clips are packed one file per lesson (normal + slow); each clip is a whole WAV at [offset, length].
+  // Clips are packed one file per lesson (normal + slow); each clip is a whole MP3 file at [offset, length] (packs keep the .wav name).
   async function loadClips() {
     const span = (v) => Array.isArray(v) && v.length === 2 && v.every(n => Number.isInteger(n) && n >= 0) && v[1] > 44;
     try {
@@ -1070,7 +1070,7 @@
       .catch(() => slow ? clipBytes(clip, false).then(b => [b, 0.7]) : Promise.reject());
     bytes.then(([data, rate]) => {
       if (token !== speakToken) return;
-      const url = playerUrl = URL.createObjectURL(new Blob([data], { type: "audio/wav" }));
+      const url = playerUrl = URL.createObjectURL(new Blob([data], { type: "audio/mpeg" }));
       const el = player = new Audio(url);
       el.preservesPitch = true;
       el.playbackRate = rate * state.settings.speed;
