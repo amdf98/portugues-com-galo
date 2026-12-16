@@ -858,11 +858,17 @@
   }
 
   function lessonProgress(lesson) {
-    return get(state.lessons, lesson.id);
+    const saved = get(state.lessons, lesson.id);
+    if (saved || lesson.review) return saved;
+    // A lesson split out of older ones (course rebalanced) counts as done once every item was practised.
+    return lesson.items.every(item => get(state.items, item.id)?.seen) ? { done: true, stars: 0 } : saved;
   }
 
   function isUnlocked(lesson) {
     if (lesson.index === 0 || lessonProgress(lesson)?.done) return true;
+    // Everything up to the furthest finished lesson stays open, so lessons added or moved in front of a
+    // learner (course rebalanced) are gaps to fill, never walls in front of lessons that were open before.
+    if (lessons.some(l => l.index > lesson.index && get(state.lessons, l.id)?.done)) return true;
     // Reviews are optional: they never block the next lesson, so look back to the nearest normal lesson.
     let i = lesson.index - 1;
     while (i > 0 && lessons[i].review) i -= 1;
@@ -1363,7 +1369,7 @@
     screen.innerHTML = `
       <div class="section-top"><button class="icon-btn" type="button" data-nav="home" aria-label="Back to lessons">${icon("back")}</button><span class="overline" lang="pt-PT">${escapeHtml(lesson.unitTitle)}</span></div>
       <div class="intro-title"><span class="unit-heading" aria-hidden="true">${escapeHtml(lesson.icon || "📘")}</span>
-        <h1 lang="pt-PT">${escapeHtml(lesson.title)}</h1><p class="muted">${lesson.items.length} words and phrases${progress?.done ? ` · best ${progress.best}%` : ""}</p></div>
+        <h1 lang="pt-PT">${escapeHtml(lesson.title)}</h1><p class="muted">${lesson.items.length} words and phrases${progress?.best != null ? ` · best ${progress.best}%` : ""}</p></div>
       <section class="panel intro-tip"><div><span class="overline">Tip from Galo</span><p>${escapeHtml(lesson.tip || "Let's practise!")}</p></div>${galo("", "Vamos lá!")}</section>
       <div class="intro-actions stack">
         <button class="button primary wide" type="button" data-action="start">${icon("play")} ${progress?.done ? "Practise again" : "Start lesson"}</button>
@@ -1492,7 +1498,10 @@
     const spellings = (i) => [i.pt || "", ...(Array.isArray(i.alt_pt) ? i.alt_pt : [])].map(normalize);
     const clash = (o) => meanings(o).some(m => meanings(item).includes(m)) || spellings(o).some(p => spellings(item).includes(p));
     const same = shuffle(courseItems.filter(o => o.kind === item.kind && o.lessonId === item.lessonId && o.id !== item.id));
-    const rest = shuffle(courseItems.filter(o => o.kind === item.kind && o.lessonId !== item.lessonId));
+    // Words already taught (same or earlier lessons) come before later ones, which are only a fallback.
+    const taught = (o) => lessonById.get(o.lessonId).index <= lessonById.get(item.lessonId).index;
+    const others = courseItems.filter(o => o.kind === item.kind && o.lessonId !== item.lessonId);
+    const rest = [...shuffle(others.filter(taught)), ...shuffle(others.filter(o => !taught(o)))];
     const seen = new Set([normalize(value(item))]);
     const out = [];
     for (const option of [...same, ...rest]) {
@@ -1505,9 +1514,11 @@
     return out;
   }
 
-  function extraWords(words) {
+  function extraWords(words, item) {
     const have = new Set(words.map(normalize));
-    const pool = [...new Set(courseItems.filter(i => i.kind === "phrase").flatMap(i => i.pt.split(/\s+/)))]
+    const upTo = lessonById.get(item.lessonId).index;
+    // Extra tiles only from phrases taught so far.
+    const pool = [...new Set(courseItems.filter(i => i.kind === "phrase" && lessonById.get(i.lessonId).index <= upTo).flatMap(i => i.pt.split(/\s+/)))]
       .filter(word => !have.has(normalize(word)));
     return shuffle(pool).slice(0, 3);
   }
@@ -1531,7 +1542,7 @@
       if (canSpeak(item.pt) && s >= 1) types.push("listen");
       if (clipFor(item.pt) && s >= 2) types.push("dictation");
       if (s >= 1 && speakOk) types.push("speak");
-      if (canBuild) types.push("build", ...(s >= 1 ? ["build"] : []));
+      if (canBuild && s >= 1) types.push("build", "build");
     }
     const type = pick(types);
     const question = { item, type, first: true };
@@ -1540,7 +1551,7 @@
     if (type === "chooseFill") question.options = shuffle(item.choices);
     if (type === "build") {
       const words = item.pt.split(/\s+/);
-      question.tiles = shuffle([...words, ...extraWords(words)]);
+      question.tiles = shuffle([...words, ...extraWords(words, item)]);
     }
     return question;
   }
@@ -1552,7 +1563,7 @@
   function uniqueVocab(items) {
     const ens = new Set();
     const pts = new Set();
-    return shuffle(items.filter(i => i.kind === "vocab")).filter(item => {
+    return items.filter(i => i.kind === "vocab").filter(item => {
       const en = normalize(cleanEn(item.en));
       const pt = normalize(item.pt);
       if (ens.has(en) || pts.has(pt)) return false;
@@ -1563,18 +1574,26 @@
   }
 
   function lessonQueue(lesson) {
-    const vocab = uniqueVocab(lesson.items).slice(0, 5);
-    const hasMatch = vocab.length === 5;
-    // Match words may also get their own question; session.graded stops them being scored twice.
     const seen = (item) => Boolean(get(state.items, item.id)?.seen);
-    // Unseen words first (so none are skipped), then weakest.
-    const sorted = shuffle(lesson.items).sort((a, b) => seen(a) - seen(b) || strength(a) - strength(b));
-    const unseen = lesson.items.filter(item => !(get(state.items, item.id)?.seen)).length;
-    // Every new word gets a question the first time, so a finished lesson leaves nothing unseen.
-    // A review takes the 15 weakest of the class; a normal lesson covers every unseen word.
-    const size = lesson.review ? Math.min(sorted.length, 15) : Math.min(sorted.length, Math.max(hasMatch ? 10 : 11, unseen));
-    const queue = shuffle(sorted.slice(0, size)).map(makeQuestion);
-    if (hasMatch) queue.splice(Math.min(4, queue.length), 0, matchQuestion(vocab));
+    const weakest = (list) => shuffle(list).sort((a, b) => strength(a) - strength(b));
+    let picked;
+    if (lesson.review) {
+      // A review takes the 15 weakest of the class (unseen first), in random order.
+      picked = shuffle([...weakest(lesson.items.filter(i => !seen(i))), ...weakest(lesson.items.filter(seen))].slice(0, 15));
+    } else {
+      // New items keep the course order (lessons teach step by step: words, then phrases, then grammar);
+      // practised ones follow, weakest first. Every new item is asked, so a finished lesson leaves nothing unseen.
+      const fresh = lesson.items.filter(i => !seen(i));
+      picked = [...fresh, ...weakest(lesson.items.filter(seen))].slice(0, Math.max(11, fresh.length));
+    }
+    const queue = picked.map(makeQuestion);
+    // Match the first five different words once all five have had their own question
+    // (session.graded stops them being scored twice).
+    const vocab = uniqueVocab(picked).slice(0, 5);
+    if (vocab.length === 5) {
+      const after = Math.max(...vocab.map(v => picked.indexOf(v))) + 1;
+      queue.splice(lesson.review ? Math.min(4, queue.length) : after, 0, matchQuestion(vocab));
+    }
     return queue;
   }
 
