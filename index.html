@@ -420,6 +420,17 @@
   // Android app only (android/GaloApp.java): ads, the Premium purchase and limited hearts. Web versions stay free.
   const APP = typeof window.GaloApp?.showInterstitial === "function" ? window.GaloApp : null;
   const LANGS = { en: "English" }; // native language for meanings; more come with translations
+  // "Sign in with Google" (public site + Android app): Firebase Auth and one Firestore doc per player, users/{uid}.
+  // These ids are public by design; the Firestore rules let each player read and write only their own doc.
+  const FIREBASE = {
+    apiKey: "AIzaSyDfcNES549b1KwS1rpSlRd44wGAPSx0e3M",
+    authDomain: "portugues-com-galo.firebaseapp.com",
+    projectId: "portugues-com-galo",
+    appId: "1:1038908347889:web:f56e2e7b44cf0fdc69a050"
+  };
+  const GOOGLE_WEB_CLIENT = "1038908347889-135sgnmbabpd3t0j7a6n85b0ga1le80e.apps.googleusercontent.com"; // OAuth web client id: the Android account picker asks for a token addressed to it
+  const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/12.7.0/";
+  const GOOGLE_KEY = "galo-google"; // "1" while signed in on this device: only then does the SDK load at start
   const SRS_DAYS = [0.5, 1, 2, 4, 8, 16];
   const GOALS = [10, 20, 30, 50];
   const SPEEDS = [0.7, 0.85, 1, 1.15];
@@ -647,6 +658,9 @@
       merged.lessons.l.stars === 3 && merged.lessons.l.done && merged.xpByDay["2026-11-27"] === 21 &&
       merged.xpByDay["2026-11-28"] === 30 && merged.settings.goal === 30 && merged.bestStreak === 2, "Cloud merge");
     assert(!mergeState(merged, { ...freshState(), resetAt: 3 }).lessons.l, "A synced reset stays reset");
+    const out = signedOutState({ ...merged, resetAt: 9, hearts: 2 });
+    assert(!Object.keys(out.lessons).length && !Object.keys(out.items).length && out.resetAt === 0 &&
+      out.hearts === 2 && out.settings.goal === 30 && mergeState(out, b).lessons.l.done, "Sign-out leaves nothing for the next account");
     assert(readState({ v: 1, hearts: 0, heartsAt: 9 }).hearts === 0 && readState({ v: 1 }).hearts === 5, "Hearts are read back");
     assert(readState({ v: 1, settings: { name: " <Ana>\n ", lang: "xx" } }).settings.name === "Ana" &&
       readState({ v: 1, settings: { lang: "xx" } }).settings.lang === "en", "Name and language are cleaned");
@@ -765,23 +779,145 @@
   }
 
   let cloudConnecting = false;
+  const viaClaude = () => typeof window.claude?.use === "function";
   async function connectCloud() {
-    if (typeof window.claude?.use !== "function" || cloudDoc || cloudConnecting) return;
+    if ((!viaClaude() && !googleRemembered()) || cloudDoc || cloudConnecting) return;
     cloudConnecting = true;
     try { await connectCloudOnce(); } finally { cloudConnecting = false; }
   }
 
-  async function connectCloudOnce() {
-    const initial = copy(state);
+  // The Claude artifact syncs through its host; everywhere else a signed-in Google account does.
+  async function claudeDoc() {
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    const uid = db && user ? await user.id() : null;
+    if (!uid) return null;
+    const doc = db.doc(`data/users/${uid}/galo-progress`);
+    return { doc, snap: await doc.get() };
+  }
+
+  // ---------- Google account (Firebase) ----------
+  let firebase = null, cloudUser = "", googleBusy = false, googleWaiter = null, accountEpoch = 0;
+  // Old app versions get new pages through WebUpdater but have no googleSignIn: no sign-in for them.
+  const googleAvailable = () => Boolean(FIREBASE.apiKey) && !viaClaude()
+    && (!APP || (typeof APP.googleSignIn === "function" && Boolean(GOOGLE_WEB_CLIENT)));
+  function googleRemembered() {
+    try { return googleAvailable() && localStorage.getItem(GOOGLE_KEY) === "1"; } catch { return false; }
+  }
+  function rememberGoogle(on) {
+    try { if (on) localStorage.setItem(GOOGLE_KEY, "1"); else localStorage.removeItem(GOOGLE_KEY); } catch { /* private mode */ }
+  }
+
+  async function firebaseLib() {
+    if (firebase) return firebase;
+    const [app, auth, fs] = await Promise.all(["app", "auth", "firestore"].map(m => import(`${FIREBASE_SDK}firebase-${m}.js`)));
+    const instance = app.initializeApp(FIREBASE);
+    firebase = { auth: auth.getAuth(instance), authLib: auth, db: fs.getFirestore(instance), fs };
+    return firebase;
+  }
+
+  async function googleDoc() {
+    const f = await firebaseLib();
+    await f.auth.authStateReady();
+    const user = f.auth.currentUser;
+    if (!user) { rememberGoogle(false); return null; }
+    cloudUser = user.email || user.displayName || "your Google account";
+    const ref = f.fs.doc(f.db, "users", user.uid);
+    const doc = {
+      async get() {
+        const snap = await f.fs.getDoc(ref);
+        let data;
+        try { data = snap.exists() ? JSON.parse(snap.get("progress")) : undefined; } catch { data = undefined; }
+        return { exists: snap.exists(), data: () => data };
+      },
+      // Stored as one JSON string: lesson/word ids then need no escaping as Firestore field names.
+      set: (value) => f.fs.setDoc(ref, { progress: JSON.stringify(value), updatedAt: f.fs.serverTimestamp() })
+    };
+    return { doc, snap: await doc.get() };
+  }
+
+  function nativeGoogleToken() {
+    googleWaiter?.reject(new Error("replaced"));
+    return withTimeout(new Promise((resolve, reject) => {
+      googleWaiter = { resolve, reject };
+      APP.googleSignIn(GOOGLE_WEB_CLIENT);
+    }), 180_000).finally(() => { googleWaiter = null; });
+  }
+
+  async function googleSignIn() {
+    if (googleBusy || !googleAvailable()) return;
+    googleBusy = true;
     setCloudStatus("connecting");
     try {
-      const loaded = await withTimeout((async () => {
-        const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
-        const uid = db && user ? await user.id() : null;
-        if (!uid) return null;
-        const doc = db.doc(`data/users/${uid}/galo-progress`);
-        return { doc, snap: await doc.get() };
-      })());
+      // Browsers allow the sign-in pop-up only right after a tap: the screens with the button preload the SDK.
+      const f = firebase || await withTimeout(firebaseLib(), 20_000);
+      const { GoogleAuthProvider, signInWithCredential, signInWithPopup } = f.authLib;
+      if (APP) await signInWithCredential(f.auth, GoogleAuthProvider.credential(await nativeGoogleToken()));
+      else await signInWithPopup(f.auth, new GoogleAuthProvider());
+      rememberGoogle(true);
+      cloudDoc = null;
+      await connectCloud();
+      announce(cloudDoc ? `Signed in as ${cloudUser || "your Google account"}`
+        : "Signed in. Your progress will sync when you're back online.");
+    } catch (error) {
+      setCloudStatus(cloudDoc ? "synced" : "local");
+      if (!/cancel|popup-closed|replaced/i.test(String(error?.code || error?.message || error))) {
+        announce("Sign-in didn't work. Check your connection and try again.");
+      }
+    } finally {
+      googleBusy = false;
+      // The welcome screen is left alone so a typed name survives; a merge with saved progress already moved on to home.
+      if ((view === "profile" || view === "home") && !dialog.open) refreshView();
+      else document.querySelectorAll('[data-action="google-in"]').forEach(b => { b.disabled = false; });
+    }
+  }
+
+  // After signing out the device keeps only its own things (settings, hearts): the next account to sign in here
+  // must not receive (or, after a reset, be wiped by) the previous player's progress.
+  function signedOutState(s) {
+    const clean = freshState();
+    clean.settings = { ...s.settings };
+    clean.hearts = s.hearts;
+    clean.heartsAt = s.heartsAt;
+    return clean;
+  }
+
+  async function googleSignOut() {
+    if (googleBusy) return;
+    googleBusy = true;
+    try {
+      // Upload the latest progress first; it is removed from this device below.
+      clearTimeout(cloudTimer);
+      for (let i = 0; cloudBusy && i < 150; i += 1) await new Promise(r => setTimeout(r, 100));
+      if (queuedCloud && cloudDoc) await flushCloud();
+      if (queuedCloud || cloudBusy) {
+        if (cloudDoc && queuedCloud) scheduleCloud(queuedCloud);
+        announce("Your latest progress isn't saved to your account yet. Connect to the internet and try again.");
+        return;
+      }
+      try { await (await firebaseLib()).auth.signOut(); } catch { /* signed out locally anyway */ }
+      APP?.googleSignOut?.();
+      rememberGoogle(false);
+      accountEpoch += 1;
+      cloudDoc = null;
+      cloudUser = "";
+      queuedCloud = null;
+      state = signedOutState(state);
+      saveLocal();
+      setCloudStatus("local");
+      announce("Signed out");
+    } finally {
+      googleBusy = false;
+      if (view === "profile" || view === "home") refreshView();
+    }
+  }
+
+  async function connectCloudOnce() {
+    const initial = copy(state);
+    const epoch = accountEpoch;
+    setCloudStatus("connecting");
+    try {
+      const loaded = await withTimeout(viaClaude() ? claudeDoc() : googleDoc(), 20_000);
+      if (epoch !== accountEpoch) return; // signed out while connecting
       if (!loaded) {
         setCloudStatus("local");
         return;
@@ -826,17 +962,20 @@
     if (cloudBusy || !queuedCloud || !cloudDoc) return;
     cloudBusy = true;
     const pending = queuedCloud;
+    const doc = cloudDoc; // the account this save belongs to, even if the player signs out meanwhile
     queuedCloud = null;
     try {
-      const snap = await withTimeout(cloudDoc.get());
+      const snap = await withTimeout(doc.get());
       const remote = readState(snap.data());
       const merged = mergeState(pending, remote);
       updateBestStreak(merged);
-      if (!snap.exists || !equalProgress(merged, remote)) await withTimeout(cloudDoc.set(merged));
+      if (!snap.exists || !equalProgress(merged, remote)) await withTimeout(doc.set(merged));
+      if (doc !== cloudDoc) return;
       mergeIntoLocal(merged);
       cloudRetries = 0;
       setCloudStatus(queuedCloud ? "connecting" : "synced");
     } catch {
+      if (doc !== cloudDoc) return;
       setCloudStatus("local");
       // Keep the unsent progress and retry a few times with a growing random delay.
       queuedCloud = queuedCloud ? mergeState(queuedCloud, pending) : pending;
@@ -1402,7 +1541,27 @@
       <div class="settings-row"><label for="welcome-name">Your name</label><input class="text-field" id="welcome-name" type="text" maxlength="24" autocomplete="given-name" value="${escapeHtml(state.settings.name)}"></div>
       <div class="settings-row"><label for="welcome-lang">Your language</label><select id="welcome-lang">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === state.settings.lang ? " selected" : ""}>${v}</option>`).join("")}</select></div>
       <p class="muted">Meanings are shown in your language. More languages are coming.</p>
-      <button class="button primary wide" type="button" data-action="welcome">${icon("play")} Start learning</button></section>`;
+      <button class="button primary wide" type="button" data-action="welcome">${icon("play")} Start learning</button>
+      ${googleAvailable() ? `<button class="button wide" type="button" data-action="google-in"${googleBusy ? " disabled" : ""}>Already learning? Sign in with Google</button>` : ""}</section>`;
+    preloadGoogle();
+  }
+
+  function preloadGoogle() {
+    if (googleAvailable() && !firebase) firebaseLib().catch(() => { /* offline: tried again on tap */ });
+  }
+
+  function accountPanel() {
+    if (!googleAvailable()) return "";
+    preloadGoogle();
+    // Signed in even while offline (no cloudDoc yet), so Sign out stays reachable.
+    const user = firebase?.auth.currentUser;
+    const signedIn = Boolean(user) || googleRemembered();
+    const who = escapeHtml(cloudUser || user?.email || "your Google account");
+    return `<section class="panel stack"><h2>Account</h2>${signedIn
+      ? `<p>Signed in with Google as <b>${who}</b>. ${cloudDoc ? "Your progress is saved to your account." : "Your progress syncs when you're online."}</p>
+         <button class="button wide" type="button" data-action="google-out">Sign out</button>`
+      : `<p class="muted">Sign in to save your progress to your Google account and carry on from any phone, tablet or computer.</p>
+         <button class="button primary wide" type="button" data-action="google-in"${googleBusy ? " disabled" : ""}>Sign in with Google</button>`}</section>`;
   }
 
   function saveWelcome() {
@@ -1536,6 +1695,7 @@
           <div class="metric"><b>${learnedItems().length}</b><small>words learned</small></div>
           <div class="metric"><b>${done}/${lessons.length}</b><small>lessons done</small></div>
           <div class="metric"><b>${heartsLabel()} ❤</b><small>hearts</small></div></div>
+        ${accountPanel()}
         ${APP ? `<section class="panel stack"><h2>Premium</h2>${premium ? '<p>✓ No ads and unlimited hearts. Obrigado!</p>' : `<p class="muted">Remove all ads and never run out of hearts. One payment, yours forever.</p>${premiumButton()}`}</section>` : ""}
         <section class="panel"><h2>Last 12 weeks</h2>${heatmap()}</section>
         <section class="panel"><h2>Settings</h2>
@@ -2229,6 +2389,8 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       case "intro": go("intro"); break;
       case "welcome": saveWelcome(); break;
       case "premium": APP?.buyPremium(); break;
+      case "google-in": button.disabled = true; googleSignIn(); break;
+      case "google-out": googleSignOut(); break;
       case "ad-refill": button.disabled = true; APP?.showRewarded(); break;
       case "check": check(); break;
       case "skip-speak":
@@ -2307,6 +2469,11 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
 
   window.addEventListener("galoapp", (event) => {
     const d = event.detail || {};
+    if (d.type === "google") {
+      if (typeof d.token === "string" && d.token) googleWaiter?.resolve(d.token);
+      else googleWaiter?.reject(new Error(d.error === "cancelled" ? "cancelled" : "failed"));
+      return;
+    }
     if (d.type === "premium") { premium = d.owned === true; if (premium && state.hearts < 5) refillHearts(); }
     else if (d.type === "rewarded") { if (d.ok === true) { refillHearts(); announce("Hearts refilled"); } }
     else if (d.type !== "price") return;
