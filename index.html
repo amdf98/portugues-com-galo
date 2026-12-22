@@ -161,7 +161,7 @@
   .stars { color: var(--gold); letter-spacing: .095em; white-space: nowrap; }
   .star-off { color: var(--locked-ink); }
   .lesson-node .stars { font-size: .75rem; line-height: 1.13; }
-  .bottom-nav { position: fixed; z-index: 4; inset: auto 0 0; max-width: 520px; margin-inline: auto; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; min-height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px)); padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
+  .bottom-nav { position: fixed; z-index: 4; inset: auto 0 0; max-width: 520px; margin-inline: auto; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; min-height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px)); padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
   .nav-btn { display: grid; justify-items: center; gap: 1px; min-height: 49px; padding: 5px; margin: 0 3px; color: var(--muted); border: 1px solid transparent; border-radius: 12px; background: none; font-size: .78rem; font-weight: 900; }
   .nav-btn[aria-current="page"] { color: var(--blue); background: var(--blue-soft); border-color: var(--line); }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 15px; }
@@ -277,6 +277,16 @@
   .tips { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
   .accent-keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .accent-keys .key { min-width: 44px; justify-content: center; font-size: 1.05rem; }
+  .board { list-style: none; margin: 0; padding: 4px 12px; }
+  .board-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 48px; border-bottom: 1px solid var(--line); }
+  .board-row:last-child { border: 0; }
+  .board-row.me { margin: 0 -8px; padding: 0 8px; border-radius: 10px; background: var(--reward-soft); color: var(--gold); }
+  .board-rank { text-align: center; font-weight: 900; color: var(--muted); }
+  .board-name { overflow-wrap: anywhere; }
+  .board-xp { font-weight: 900; white-space: nowrap; }
+  .speed-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--muted); font-weight: 900; }
+  .speed-bar b { color: var(--gold); font-size: 1.2rem; }
+  .tile-bank.letters .word-tile { min-width: 44px; justify-content: center; font-size: 1.15rem; text-transform: lowercase; }
   .exercise-game .panel + .choice-grid, .exercise-game .panel + .tile-bank { margin-top: 2px; }
   @media (min-width: 475px) {
     .inset { padding-left: max(23px, env(safe-area-inset-left, 0px)); padding-right: max(23px, env(safe-area-inset-right, 0px)); }
@@ -296,6 +306,7 @@
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Zm6 10v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15M5 8h4m-4 4h4m6-4h4m-4 4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0Zm0 2H3v1a4 4 0 0 0 4 4m10-5h4v1a4 4 0 0 1-4 4m-5 3v4m-4 3h8l-1-3H9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5Zm7 4v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -399,7 +410,7 @@
   function freshState() {
     return {
       v: 1, items: {}, lessons: {}, xpByDay: {}, hearts: 5, heartsAt: 0,
-      settings: { goal: 20, sound: true, speed: 1, lead: 0.7, name: "", lang: "en" }, bestStreak: 0, updatedAt: 0,
+      settings: { goal: 20, sound: true, speed: 1, lead: 0.7, name: "", lang: "en", board: false }, bestStreak: 0, updatedAt: 0,
       goalDays: {}, resetAt: 0
     };
   }
@@ -446,7 +457,8 @@
       speed: SPEEDS.includes(settings.speed) ? settings.speed : 1,
       lead: LEADS.includes(settings.lead) ? settings.lead : 0.7,
       name: cleanName(settings.name),
-      lang: Object.hasOwn(LANGS, settings.lang) ? settings.lang : "en"
+      lang: Object.hasOwn(LANGS, settings.lang) ? settings.lang : "en",
+      board: settings.board === true // shown on the leaderboard: only after the player chooses it
     };
     clean.bestStreak = count(value.bestStreak);
     clean.updatedAt = count(value.updatedAt);
@@ -594,6 +606,10 @@
       readState({ v: 1, settings: { lang: "xx" } }).settings.lang === "en", "Name and language are cleaned");
     assert(similarity("Bom dia", "bom dia!") === 1 && similarity("Não entendi", "nao entendi") === 1, "Speech match ignores accents/punctuation");
     assert(similarity("Mais devagar", "Outra vez") < 0.75, "Speech match rejects other phrases");
+    assert(bareWord({ kind: "vocab", pt: "o pato" }) === "pato" && bareWord({ kind: "vocab", pt: "a maçã" }) === "maçã" &&
+      !bareWord({ kind: "vocab", pt: "a sala de aula" }) && !bareWord({ kind: "phrase", pt: "Entendi" }), "Unscramble words");
+    assert(readState({ v: 1, settings: { board: "yes" } }).settings.board === false && readState({ v: 1, settings: { board: true } }).settings.board, "Leaderboard is opt-in");
+    assert(boardRow({ name: "<b>Ana</b>", xp: 12.7 }).name === "bAna/b" && boardRow({ xp: -3 }).xp === 0, "Leaderboard rows are cleaned");
   }
 
   let state = loadLocal();
@@ -794,7 +810,8 @@
     } finally {
       googleBusy = false;
       // The welcome screen is left alone so a typed name survives; a merge with saved progress already moved on to home.
-      if ((view === "profile" || view === "home") && !dialog.open) refreshView();
+      if (view === "board") loadBoard();
+      else if ((view === "profile" || view === "home") && !dialog.open) refreshView();
       else document.querySelectorAll('[data-action="google-in"]').forEach(b => { b.disabled = false; });
     }
   }
@@ -835,7 +852,8 @@
       announce("Signed out");
     } finally {
       googleBusy = false;
-      if (view === "profile" || view === "home") refreshView();
+      if (view === "board") loadBoard();
+      else if (view === "profile" || view === "home") refreshView();
     }
   }
 
@@ -1321,7 +1339,7 @@
   function refreshView(focus = false) {
     displayedDay = dateKey();
     if (regenerate()) saveLocal();
-    const tabbed = ["home", "words", "profile"].includes(view);
+    const tabbed = ["home", "words", "board", "profile"].includes(view);
     nav.hidden = !tabbed;
     app.classList.toggle("has-nav", tabbed);
     brand.hidden = view === "exercise";
@@ -1335,7 +1353,7 @@
     }
     const render = {
       loading: renderLoading, error: renderError, home: renderHome, words: renderWords, profile: renderProfile,
-      intro: renderIntro, exercise: () => renderExercise(true), result: renderResult, hearts: renderHearts, welcome: renderWelcome
+      intro: renderIntro, exercise: () => renderExercise(true), result: renderResult, hearts: renderHearts, welcome: renderWelcome, board: renderBoard
     }[view];
     render();
     if (tabbed) renderNav();
@@ -1348,7 +1366,7 @@
   }
 
   function renderNav() {
-    const tabs = [["home", "home", "Hoje"], ["words", "book", "Palavras"], ["profile", "user", "Perfil"]];
+    const tabs = [["home", "home", "Hoje"], ["words", "book", "Palavras"], ["board", "trophy", "Ranking"], ["profile", "user", "Perfil"]];
     nav.innerHTML = tabs.map(([id, glyph, label]) =>
       `<button class="nav-btn" type="button" data-nav="${id}"${view === id ? ' aria-current="page"' : ""}>${icon(glyph)}<span lang="pt-PT">${label}</span></button>`
     ).join("");
@@ -1637,6 +1655,127 @@
         </section></div>`;
   }
 
+  // ---------- leaderboard ----------
+  // Only players who chose to join are listed, with their name and total XP. The Claude artifact keeps it in
+  // its shared db (leaderboard/<viewer id>); the public site and the app in Firestore (leaderboard/<uid>, see firebase/firestore.rules).
+  const BOARD_SIZE = 20;
+  let board = { status: "idle", rows: [], me: "" };
+  let boardNote = ""; // shown on the board after a join/leave that failed
+  let boardWork = Promise.resolve(); // writes run one after another, and a list waits for them
+
+  const boardRow = (data) => ({ name: cleanName(record(data).name), xp: count(Number(record(data).xp)) });
+
+  async function boardStore() {
+    if (viaClaude()) {
+      const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+      const uid = db && user ? await user.id() : null;
+      if (!uid) return null;
+      const list = db.collection("leaderboard");
+      return { uid, list: () => list.orderBy("xp", "desc").limit(BOARD_SIZE).get(),
+        put: (entry) => list.doc(uid).set({ ...entry, at: Date.now() }), remove: () => list.doc(uid).delete() };
+    }
+    if (!googleRemembered()) return null;
+    const f = await firebaseLib();
+    await f.auth.authStateReady();
+    const user = f.auth.currentUser;
+    if (!user) return null;
+    const list = f.fs.collection(f.db, "leaderboard");
+    const ref = f.fs.doc(list, user.uid);
+    return { uid: user.uid, list: () => f.fs.getDocs(f.fs.query(list, f.fs.orderBy("xp", "desc"), f.fs.limit(BOARD_SIZE))),
+      put: (entry) => f.fs.setDoc(ref, { ...entry, updatedAt: f.fs.serverTimestamp() }), remove: () => f.fs.deleteDoc(ref) };
+  }
+
+  // Resolves true once the write reached the store; false when offline or refused (the queue itself never rejects).
+  function boardJob(job) {
+    const done = boardWork.then(async () => {
+      const store = await withTimeout(boardStore(), 20_000);
+      if (!store) return false;
+      await withTimeout(job(store));
+      return true;
+    }).catch(() => false);
+    boardWork = done;
+    return done;
+  }
+
+  function postScore() {
+    if (!state.settings.board || !state.settings.name) return boardWork.then(() => false);
+    const entry = { name: state.settings.name, xp: totalXp() };
+    return boardJob(store => store.put(entry));
+  }
+
+  const leaveBoardEntry = () => boardJob(store => store.remove());
+
+  async function setBoard(on) {
+    state.settings.board = on;
+    stamp();
+    saveLocal();
+    scheduleCloud();
+    board.status = "loading";
+    if (view === "board") refreshView();
+    const ok = await (on ? postScore() : leaveBoardEntry());
+    if (!ok) {
+      // Never claim a change that didn't happen: leaving must really delete the entry.
+      state.settings.board = !on;
+      stamp();
+      saveLocal();
+      scheduleCloud();
+    }
+    boardNote = ok ? "" : "Couldn't update the leaderboard. Check your connection and try again.";
+    announce(ok ? (on ? "You joined the leaderboard" : "You left the leaderboard") : boardNote);
+    loadBoard();
+  }
+
+  async function loadBoard() {
+    if (!viaClaude() && !googleAvailable()) { board = { status: "none", rows: [], me: "" }; if (view === "board") refreshView(); return; }
+    if (board.status !== "ready") board.status = "loading";
+    if (view === "board") refreshView();
+    try {
+      const store = await withTimeout(boardStore(), 20_000);
+      if (!store) board = { status: "signin", rows: [], me: "" };
+      else {
+        await boardWork;
+        const snap = await withTimeout(store.list());
+        const rows = snap.docs.map(d => ({ id: d.id, ...boardRow(d.data()) })).filter(r => r.name);
+        board = { status: "ready", rows, me: store.uid };
+      }
+    } catch {
+      board = { status: "error", rows: [], me: "" };
+    }
+    if (view === "board" && !dialog.open) refreshView();
+  }
+
+  function renderBoard() {
+    const s = state.settings;
+    const head = `<div class="page-head"><h1 lang="pt-PT">Ranking</h1><span class="chip">Top ${BOARD_SIZE}</span></div>`;
+    let body;
+    if (board.status === "none") {
+      body = `<section class="panel center"><p class="lead">The leaderboard needs Google sign-in. Update the app to use it.</p></section>`;
+    } else if (board.status === "signin") {
+      preloadGoogle();
+      body = `<section class="panel center stack">${galo("", "Vamos lá!")}<p class="lead">Sign in with Google to see the leaderboard and join it.</p>
+        <button class="button primary wide" type="button" data-action="google-in"${googleBusy ? " disabled" : ""}>Sign in with Google</button></section>`;
+    } else if (board.status === "error") {
+      body = `<section class="panel center stack"><p class="lead">The leaderboard didn't load. Check your connection.</p>
+        <button class="button primary wide" type="button" data-action="board-retry">Try again</button></section>`;
+    } else if (board.status !== "ready") {
+      body = `<section class="panel center"><p class="lead" role="status">Loading the leaderboard…</p></section>`;
+    } else {
+      const mine = board.rows.findIndex(r => r.id === board.me);
+      const rows = board.rows.map((r, i) => `<li class="board-row${r.id === board.me ? " me" : ""}"${r.id === board.me ? ' aria-current="true"' : ""}>
+          <span class="board-rank">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span><b class="board-name">${escapeHtml(r.name)}${r.id === board.me ? " (you)" : ""}</b><span class="board-xp">${format(r.xp)} XP</span></li>`).join("");
+      const you = s.board && mine < 0
+        ? `<p class="muted center">You: ${format(totalXp())} XP. Keep practising to reach the top ${BOARD_SIZE}!</p>` : "";
+      const join = s.board
+        ? `<p>You're on the board as <b>${escapeHtml(s.name)}</b>. Other players can see your name and total XP.</p>
+           <button class="button wide" type="button" data-action="board-leave">Leave the leaderboard</button>`
+        : `<p>Show your name (<b>${escapeHtml(s.name)}</b>) and total XP to other players? You can leave at any time.</p>
+           <button class="button reward wide" type="button" data-action="board-join">Join the leaderboard</button>`;
+      body = `<section class="panel stack">${join}${boardNote ? `<p class="muted" role="alert">${escapeHtml(boardNote)}</p>` : ""}</section>
+        ${rows ? `<ol class="board panel" aria-label="Leaderboard">${rows}</ol>` : `<section class="panel center"><p class="lead">Nobody is on the board yet. Be the first!</p></section>`}${you}`;
+    }
+    screen.innerHTML = `${head}<div class="stack">${body}</div>`;
+  }
+
   // ---------- building sessions ----------
   function distractors(item, field, n = 3) {
     const value = (o) => field === "en" ? cleanEn(o.en) : o.pt;
@@ -1684,11 +1823,14 @@
       // Sentence writing: build it from tiles first, then write it yourself, then say it.
       types = s === 0 ? ["build"] : ["typePt", "typePt", "build", ...(speakOk ? ["speak"] : [])];
     } else {
+      // Easy first: choosing (and true/false) while a word is new, typing only once it is known (strength 2+).
       const canBuild = item.kind === "phrase" && item.pt.split(/\s+/).length >= 2;
-      types = s === 0 ? ["pickEn", "pickPt"] : s <= 2 ? ["pickEn", "pickPt", "typePt"] : ["typePt", "typeEn", "pickPt"];
+      types = s === 0 ? ["pickEn", "pickPt"] : s === 1 ? ["pickEn", "pickPt", "truefalse"]
+        : s === 2 ? ["pickPt", "typePt", "truefalse"] : ["typePt", "typeEn", "pickPt"];
       if (canSpeak(item.pt) && s >= 1) types.push("listen");
-      if (clipFor(item.pt) && s >= 2) types.push("dictation");
-      if (s >= 1 && speakOk) types.push("speak");
+      if (bareWord(item) && s >= 1) types.push("unscramble");
+      if (clipFor(item.pt) && s >= 3) types.push("dictation");
+      if (s >= 2 && speakOk) types.push("speak");
       if (canBuild && s >= 1) types.push("build", "build");
     }
     const type = pick(types);
@@ -1696,21 +1838,44 @@
     if (type === "pickEn") question.options = shuffle([item, ...distractors(item, "en")]);
     if (type === "pickPt" || type === "listen") question.options = shuffle([item, ...distractors(item, "pt")]);
     if (type === "chooseFill") question.options = shuffle(item.choices);
+    if (type === "truefalse") {
+      const other = distractors(item, "en", 1)[0];
+      question.shown = other && Math.random() < 0.5 ? other : item;
+    }
     if (type === "build") {
       const words = item.pt.split(/\s+/);
       question.tiles = shuffle([...words, ...extraWords(words, item)]);
     }
+    if (type === "unscramble") {
+      const word = bareWord(item);
+      question.word = word;
+      question.tiles = shuffle([...word]);
+      for (let i = 0; i < 5 && question.tiles.join("") === word; i += 1) question.tiles = shuffle([...word]);
+    }
     return question;
   }
 
-  function matchQuestion(items) {
-    return { type: "match", items, left: shuffle(items), right: shuffle(items), paired: new Set(), flashed: new Set(), selected: null, flash: null, first: true };
+  // "o pato" → "pato": a single word of 3–9 letters can be unscrambled from its letters.
+  function bareWord(item) {
+    const word = item.kind === "vocab" ? String(item.pt).replace(/^(o|a|os|as|um|uma) /i, "") : "";
+    return /^\p{L}{3,9}$/u.test(word) ? word : "";
   }
 
-  function uniqueVocab(items) {
+  const SPEED_SECONDS = 30;
+  // Speed round: one Portuguese word at a time, two meanings to choose from, against the clock.
+  function speedQuestion(items) {
+    const rounds = items.map(item => {
+      const other = distractors(item, "en", 1)[0];
+      return other ? { item, options: shuffle([item, other]) } : null;
+    }).filter(Boolean);
+    return rounds.length >= 4 ? { type: "speed", rounds, results: [], ends: 0, first: true } : null;
+  }
+
+  // One entry per meaning and spelling, so pairs and speed rounds never show two right answers.
+  function distinctItems(items, kinds) {
     const ens = new Set();
     const pts = new Set();
-    return items.filter(i => i.kind === "vocab").filter(item => {
+    return items.filter(i => kinds.includes(i.kind)).filter(item => {
       const en = normalize(cleanEn(item.en));
       const pt = normalize(item.pt);
       if (ens.has(en) || pts.has(pt)) return false;
@@ -1720,28 +1885,57 @@
     });
   }
 
+  // Earlier material of other kinds (phrases, grammar, reading, sentences) mixed into a lesson, weakest first.
+  function mixItems(lesson, n = 3) {
+    const kinds = new Set(lesson.items.map(i => i.kind));
+    const byKind = new Map();
+    const earlier = courseItems.filter(i => i.kind !== "task" && lessonById.get(i.lessonId).index < lesson.index && get(state.items, i.id)?.seen);
+    for (const item of shuffle(earlier).sort((a, b) => strength(a) - strength(b))) {
+      if (!byKind.has(item.kind)) byKind.set(item.kind, []);
+      byKind.get(item.kind).push(item);
+    }
+    const order = shuffle([...byKind.keys()]).sort((a, b) => kinds.has(a) - kinds.has(b));
+    const out = [];
+    for (let round = 0; out.length < n && round < n; round += 1) {
+      for (const kind of order) if (out.length < n && byKind.get(kind)[round]) out.push(byKind.get(kind)[round]);
+    }
+    return out;
+  }
+
+  function matchQuestion(items) {
+    return { type: "match", items, left: shuffle(items), right: shuffle(items), paired: new Set(), flashed: new Set(), selected: null, flash: null, first: true };
+  }
+
+  // Adds the mini-games to a list of items: match pairs once five different words were asked, a speed round at the end.
+  function withGames(items, matchAt) {
+    const queue = items.map(makeQuestion);
+    const vocab = distinctItems(items, ["vocab"]).slice(0, 5);
+    if (vocab.length === 5) {
+      const after = Math.max(...vocab.map(v => items.indexOf(v))) + 1;
+      queue.splice(matchAt ?? after, 0, matchQuestion(vocab));
+    }
+    const speed = speedQuestion(shuffle(distinctItems(items, ["vocab", "phrase"])).slice(0, 6));
+    if (speed) queue.push(speed);
+    return queue;
+  }
+
   function lessonQueue(lesson) {
     const seen = (item) => Boolean(get(state.items, item.id)?.seen);
     const weakest = (list) => shuffle(list).sort((a, b) => strength(a) - strength(b));
-    let picked;
     if (lesson.review) {
       // A review takes the 15 weakest of the class (unseen first), in random order.
-      picked = shuffle([...weakest(lesson.items.filter(i => !seen(i))), ...weakest(lesson.items.filter(seen))].slice(0, 15));
-    } else {
-      // New items keep the course order (lessons teach step by step: words, then phrases, then grammar);
-      // practised ones follow, weakest first. Every new item is asked, so a finished lesson leaves nothing unseen.
-      const fresh = lesson.items.filter(i => !seen(i));
-      picked = [...fresh, ...weakest(lesson.items.filter(seen))].slice(0, Math.max(11, fresh.length));
+      const picked = shuffle([...weakest(lesson.items.filter(i => !seen(i))), ...weakest(lesson.items.filter(seen))].slice(0, 15));
+      return withGames(picked, Math.min(4, picked.length));
     }
-    const queue = picked.map(makeQuestion);
-    // Match the first five different words once all five have had their own question
-    // (session.graded stops them being scored twice).
-    const vocab = uniqueVocab(picked).slice(0, 5);
-    if (vocab.length === 5) {
-      const after = Math.max(...vocab.map(v => picked.indexOf(v))) + 1;
-      queue.splice(lesson.review ? Math.min(4, queue.length) : after, 0, matchQuestion(vocab));
-    }
-    return queue;
+    // New items keep the course order (lessons teach step by step: words, then phrases, then grammar);
+    // practised ones follow, weakest first. Every new item is asked, so a finished lesson leaves nothing unseen.
+    const fresh = lesson.items.filter(i => !seen(i));
+    const picked = [...fresh, ...weakest(lesson.items.filter(seen))].slice(0, Math.max(11, fresh.length));
+    // Earlier items of other kinds come in after every second item, so a lesson is never only word cards.
+    const mixed = [];
+    const extra = mixItems(lesson);
+    picked.forEach((item, i) => { mixed.push(item); if (i % 2 === 1 && extra.length) mixed.push(extra.shift()); });
+    return withGames([...mixed, ...extra]);
   }
 
   function startSession(mode, lesson = null) {
@@ -1750,7 +1944,7 @@
     if (mode === "daily") {
       const pool = practicePool();
       if (!pool.length) { go("home"); return; }
-      queue = pickDaily(pool).map(makeQuestion);
+      queue = withGames(pickDaily(pool));
     } else {
       if (outOfHearts()) { go("hearts"); return; }
       queue = lessonQueue(lesson);
@@ -1758,7 +1952,12 @@
     session = { mode, lesson, queue, graded: new Set(), done: 0, answeredFirst: 0, correctFirst: 0, combo: 0, bestCombo: 0,
       start: Date.now(), question: queue.shift(), feedback: null, answer: null, typed: "" };
     go("exercise");
-    if (session.question.type === "listen") speak(session.question.item.pt);
+    autoSpeak(session.question);
+  }
+
+  // Listening games play the word as soon as they appear.
+  function autoSpeak(q) {
+    if (q.type === "listen" || q.type === "truefalse") speak(q.item.pt);
   }
 
   // ---------- exercise rendering ----------
@@ -1766,7 +1965,8 @@
     pickEn: "What does this mean?", pickPt: "Choose the Portuguese", typePt: "Write this in Portuguese",
     typeEn: "Write this in English", listen: "What do you hear?", build: "Build the sentence",
     chooseFill: "Fill in the blank", typeFill: "Type the missing word", match: "Match the pairs",
-    read: "Read and answer", dictation: "Write what you hear", speak: "Say it in Portuguese", task: "Write in Portuguese"
+    read: "Read and answer", dictation: "Write what you hear", speak: "Say it in Portuguese", task: "Write in Portuguese",
+    truefalse: "True or false?", unscramble: "Unscramble the word", speed: "Speed round ⚡"
   };
 
   const promptCard = (inner, extra = "") => `<div class="panel prompt-card"><div>${inner}</div>${extra}</div>`;
@@ -1809,13 +2009,25 @@
         return promptCard(`<p>${emojiOf(item)}${escapeHtml(item.en)}</p>`) + answerField("pt");
       case "typeEn":
         return promptCard(`<p lang="pt-PT">${escapeHtml(item.pt)}</p>`, speakButton(item.pt)) + answerField("en");
-      case "build": {
+      case "build": case "unscramble": {
         const chosen = session.answer || [];
-        return promptCard(`<p>${escapeHtml(item.en)}</p>`) +
-          `<div class="sentence-slots tile-bank" aria-label="Your sentence">${chosen.length
+        const letters = q.type === "unscramble";
+        const article = letters ? item.pt.slice(0, item.pt.length - q.word.length).trim() : "";
+        return promptCard(letters ? `<p>${emojiOf(item)}${escapeHtml(cleanEn(item.en))}</p>${article ? `<small class="muted">Starts with <b lang="pt-PT">${escapeHtml(article)}</b> …</small>` : ""}` : `<p>${escapeHtml(item.en)}</p>`) +
+          `<div class="sentence-slots tile-bank${letters ? " letters" : ""}" aria-label="${letters ? "Your word" : "Your sentence"}">${chosen.length
             ? chosen.map(i => `<button class="word-tile" type="button" data-placed="${i}" lang="pt-PT"${locked}>${escapeHtml(q.tiles[i])}</button>`).join("")
-            : '<span class="muted">Tap the words below</span>'}</div>` +
-          `<div class="tile-bank" aria-label="Words">${q.tiles.map((w, i) => chosen.includes(i) ? "" : `<button class="word-tile" type="button" data-tile="${i}" lang="pt-PT"${locked}>${escapeHtml(w)}</button>`).join("")}</div>`;
+            : `<span class="muted">Tap the ${letters ? "letters" : "words"} below</span>`}</div>` +
+          `<div class="tile-bank${letters ? " letters" : ""}" aria-label="${letters ? "Letters" : "Words"}">${q.tiles.map((w, i) => chosen.includes(i) ? "" : `<button class="word-tile" type="button" data-tile="${i}" lang="pt-PT"${locked}>${escapeHtml(w)}</button>`).join("")}</div>`;
+      }
+      case "truefalse":
+        return promptCard(`<p lang="pt-PT">${escapeHtml(item.pt)}</p><small class="muted">means</small><p>${emojiOf(q.shown)}${escapeHtml(cleanEn(q.shown.en))}</p>`, speakButton(item.pt)) +
+          `<div class="choice-grid">${choiceButton("✓ True", 0)}${choiceButton("✗ False", 1)}</div>`;
+      case "speed": {
+        const round = q.rounds[q.results.length];
+        if (!round) return `<p class="lead">${q.results.filter(Boolean).length} of ${q.rounds.length} right.</p>`;
+        return `<div class="speed-bar"><span>${q.results.length + 1} / ${q.rounds.length}</span><b id="speed-left" aria-live="off">${speedLeft(q)} s</b></div>` +
+          promptCard(`<p lang="pt-PT">${escapeHtml(round.item.pt)}</p>`) +
+          `<div class="choice-grid">${round.options.map((o, i) => `<button class="choice" type="button" data-speed="${i}"${session.feedback ? " disabled" : ""}><span class="choice-bullet" aria-hidden="true"></span>${emojiOf(o)}<span>${escapeHtml(cleanEn(o.en))}</span></button>`).join("")}</div>`;
       }
       case "chooseFill":
         return promptCard(fillPrompt(item)) + `<div class="choice-grid">${q.options.map((o, i) => choiceButton(o, i, "", true)).join("")}</div>`;
@@ -1860,6 +2072,7 @@
   function hasAnswer() {
     const q = session.question;
     if (q.type === "build") return Boolean(session.answer?.length);
+    if (q.type === "unscramble") return session.answer?.length === q.tiles.length;
     if (q.type.startsWith("type") || q.type === "dictation" || q.type === "task") return Boolean(session.typed.trim());
     if (q.type === "speak") return micOn() ? Boolean(heardText()) : true;
     return session.answer !== null;
@@ -1984,6 +2197,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     const s = session;
     if (!s) return;
     const q = s.question;
+    if (q.type === "speed") startSpeed(q);
     const total = s.done + s.queue.length + 1;
     screen.innerHTML = `<section class="exercise-game${s.feedback ? " has-feedback" : ""}">
       <div class="session-head"><button class="icon-btn" type="button" data-action="quit" aria-label="Quit">${icon("close")}</button>
@@ -2012,7 +2226,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
         <div><h2>${escapeHtml(f.title || (f.correct ? (f.match ? "All matched!" : "Correct!") : "Not quite"))}</h2>${f.title ? (main ? `<p>${main}</p>` : "") : line}${f.sub ? `<p><small>${escapeHtml(f.sub)}</small></p>` : ""}${extra}</div>
         ${galo(f.correct ? "happy" : "sad", f.line)}
         <button class="button ${f.correct ? "primary" : "danger"} wide" type="button" data-action="continue" id="continue-btn">Continue</button></div>`;
-    } else if (s.question.type !== "match") {
+    } else if (s.question.type !== "match" && s.question.type !== "speed") {
       actions.innerHTML = `<div class="sticky-actions inset"><button class="button primary wide" type="button" data-action="check" id="check-btn"${hasAnswer() && !s.checking ? "" : " disabled"}>${s.checking ? (s.question.type === "task" ? "Claude is checking…" : "Checking…") : "Check"}</button></div>`;
     } else {
       actions.innerHTML = "";
@@ -2070,13 +2284,17 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
   function check() {
     const s = session;
     const q = s?.question;
-    if (!q || s.feedback || q.type === "match" || !hasAnswer()) return;
+    if (!q || s.feedback || q.type === "match" || q.type === "speed" || !hasAnswer()) return;
     const item = q.item;
     switch (q.type) {
       case "pickEn": case "pickPt": case "listen":
         grade(q.options[s.answer].id === item.id); break;
       case "chooseFill":
         grade(q.options[s.answer] === item.answer); break;
+      case "truefalse":
+        grade((s.answer === 0) === (q.shown.id === item.id)); break;
+      case "unscramble":
+        grade(normalize(s.answer.map(i => q.tiles[i]).join("")) === normalize(q.word)); break;
       case "build":
       {
         const built = normalize(s.answer.map(i => q.tiles[i]).join(" "));
@@ -2187,6 +2405,56 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     renderExercise(true);
   }
 
+  let speedTimer = 0;
+  const speedLeft = (q) => Math.max(0, Math.ceil((q.ends - Date.now()) / 1000));
+  function startSpeed(q) {
+    if (q.ends) return;
+    q.ends = Date.now() + SPEED_SECONDS * 1000;
+    clearInterval(speedTimer);
+    speedTimer = setInterval(() => {
+      if (session?.question !== q || session.feedback) { clearInterval(speedTimer); return; }
+      if (Date.now() >= q.ends) { finishSpeed(); return; }
+      const left = document.getElementById("speed-left");
+      if (left) left.textContent = `${speedLeft(q)} s`;
+    }, 250);
+  }
+
+  function speedTap(index) {
+    const s = session;
+    const q = s.question;
+    if (s.feedback || q.type !== "speed") return;
+    if (Date.now() >= q.ends) { finishSpeed(); return; }
+    const round = q.rounds[q.results.length];
+    const right = round.options[index]?.id === round.item.id;
+    q.results.push(right);
+    effect(right ? "good" : "bad");
+    if (q.results.length === q.rounds.length) { finishSpeed(); return; }
+    renderExercise(true, "[data-speed=\"0\"]");
+  }
+
+  // Answered words move their spaced repetition like any answer; words the clock ran out on are left as they were.
+  function finishSpeed() {
+    const s = session;
+    const q = s?.question;
+    if (!q || q.type !== "speed" || s.feedback) return;
+    clearInterval(speedTimer);
+    const now = Date.now();
+    q.results.forEach((right, i) => {
+      const it = q.rounds[i].item;
+      state.items[it.id] = updateSrs(itemState(get(state.items, it.id)), right, !s.graded.has(it.id), now);
+      s.graded.add(it.id);
+    });
+    const right = q.results.filter(Boolean).length;
+    const clean = right === q.rounds.length;
+    s.answeredFirst += 1;
+    if (clean) { s.correctFirst += 1; s.combo += 1; s.bestCombo = Math.max(s.bestCombo, s.combo); } else s.combo = 0;
+    s.feedback = { correct: true, title: clean ? "All in time!" : `${right} of ${q.rounds.length} right`, main: "",
+      sub: clean ? "Fast and correct." : "Missed words come back in your practice.", line: clean ? "Fixe!" : "Boa!" };
+    effect(clean ? "combo" : "good");
+    announce(s.feedback.title);
+    renderExercise(true, "#continue-btn");
+  }
+
   function next() {
     const s = session;
     if (!s?.feedback) return;
@@ -2207,7 +2475,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     s.question = s.queue.shift();
     renderExercise(false);
     if (s.question.item) preloadClip(ptOf(s.question.item));
-    if (s.question.type === "listen") speak(s.question.item.pt);
+    autoSpeak(s.question);
   }
 
   function finishSession() {
@@ -2235,6 +2503,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     stamp(now);
     saveLocal();
     scheduleCloud();
+    postScore();
     const secs = Math.round((now - s.start) / 1000);
     result = { mode: s.mode, acc, stars, xp, goalNow, heartEarned, time: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` };
     session = null;
@@ -2291,13 +2560,14 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     const button = event.target.closest("button");
     if (!button || button.disabled) return;
     const d = button.dataset;
-    if (d.nav) { session = null; go(d.nav); return; }
+    if (d.nav) { session = null; go(d.nav); if (d.nav === "board") loadBoard(); return; }
     if (d.lesson) { const l = lessonById.get(d.lesson); if (l && isUnlocked(l)) { introLesson = l; go(outOfHearts() ? "hearts" : "intro"); } return; }
     if (d.speak) { speak(d.speak, d.slow === "1"); return; }
     if (session && view === "exercise") {
       if (d.choice !== undefined) { session.answer = Number(d.choice); renderExercise(true, `[data-choice="${d.choice}"]`); return; }
       if (d.tile !== undefined) { session.answer = [...(session.answer || []), Number(d.tile)]; renderExercise(true, "[data-tile], #check-btn"); return; }
       if (d.placed !== undefined) { session.answer = session.answer.filter(i => i !== Number(d.placed)); renderExercise(true, "[data-placed], [data-tile]"); return; }
+      if (d.speed !== undefined) { speedTap(Number(d.speed)); return; }
       if (d.match) { const [side, ...rest] = d.match.split(":"); matchTap(side, rest.join(":")); return; }
       if (d.key) {
         const input = document.getElementById("answer-input");
@@ -2338,12 +2608,21 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
         paintMic();
         break;
       case "continue": next(); break;
+      case "board-join": setBoard(true); break;
+      case "board-leave": setBoard(false); break;
+      case "board-retry": loadBoard(); break;
       case "weak": weakOnly = !weakOnly; button.setAttribute("aria-pressed", String(weakOnly)); renderWordList(); break;
       case "quit":
         confirmSheet("Quit?", "Your progress in this lesson will be lost.", "Quit", () => { session = null; saveLocal(); scheduleCloud(); go("home"); });
         break;
       case "reset":
-        confirmSheet("Reset all progress?", "This deletes your XP, streak, hearts and lesson progress on all your devices. It can't be undone.", "Reset everything", () => {
+        confirmSheet("Reset all progress?", "This deletes your XP, streak, hearts and lesson progress on all your devices. It can't be undone.", "Reset everything", async () => {
+          // The leaderboard entry goes first: if it can't be deleted now, nothing is reset (it would stay up with no one to remove it).
+          if (state.settings.board && !await leaveBoardEntry()) {
+            announce("Couldn't remove you from the leaderboard, so nothing was reset. Check your connection and try again.");
+            confirmSheet("Not reset", "You're still on the leaderboard and it couldn't be updated. Check your connection and try again.", "OK", () => {});
+            return;
+          }
           state = freshState();
           state.resetAt = Date.now();
           stamp();
@@ -2373,7 +2652,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       noteGoal(dateKey());
       updateBestStreak(state);
     }
-    else if (t.id === "name-input") { const name = cleanName(t.value); if (!name) { t.value = state.settings.name; return; } state.settings.name = name; }
+    else if (t.id === "name-input") { const name = cleanName(t.value); if (!name) { t.value = state.settings.name; return; } state.settings.name = name; postScore(); }
     else if (t.id === "sound-select") state.settings.sound = t.value === "on";
     else if (t.id === "speed-select") state.settings.speed = Number(t.value);
     else if (t.id === "lead-select") { state.settings.lead = Number(t.value); speak("Olá"); }

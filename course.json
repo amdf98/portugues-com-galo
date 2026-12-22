@@ -11,7 +11,7 @@
           "id": "c1-vogais1",
           "title": "Vogais A e E",
           "icon": "🔤",
-          "tip": "Listen to familiar-looking words first. A and E can sound open, closed or nasal; accents help show the difference.",
+          "tip": "Start with picture words: o pato, a banana, a maçã. Listen first, then pick the meaning.",
           "items": [
             {
               "id": "c1v1",
@@ -44,16 +44,6 @@
               "emoji": "🦶"
             },
             {
-              "id": "c1v8",
-              "kind": "vocab",
-              "pt": "perto",
-              "en": "near",
-              "alt_en": [
-                "close"
-              ],
-              "emoji": "📍"
-            },
-            {
               "id": "c1v9",
               "kind": "vocab",
               "pt": "a caneta",
@@ -62,6 +52,44 @@
                 "pen"
               ],
               "emoji": "🖊️"
+            },
+            {
+              "id": "c1v11",
+              "kind": "vocab",
+              "pt": "três",
+              "en": "three",
+              "alt_en": [
+                "3"
+              ],
+              "emoji": "3️⃣"
+            },
+            {
+              "id": "c1v3",
+              "kind": "vocab",
+              "pt": "a maçã",
+              "en": "the apple",
+              "alt_en": [
+                "apple"
+              ],
+              "emoji": "🍎"
+            }
+          ]
+        },
+        {
+          "id": "c1-vogais1b",
+          "title": "Vogais A e E: mais palavras",
+          "icon": "🔠",
+          "tip": "Longer words with A and E. Accents show the stressed vowel: lápis, câmara, ambulância.",
+          "items": [
+            {
+              "id": "c1v8",
+              "kind": "vocab",
+              "pt": "perto",
+              "en": "near",
+              "alt_en": [
+                "close"
+              ],
+              "emoji": "📍"
             },
             {
               "id": "c1v10",
@@ -76,16 +104,6 @@
               "emoji": "☎️"
             },
             {
-              "id": "c1v11",
-              "kind": "vocab",
-              "pt": "três",
-              "en": "three",
-              "alt_en": [
-                "3"
-              ],
-              "emoji": "3️⃣"
-            },
-            {
               "id": "c1v12",
               "kind": "vocab",
               "pt": "o tempo",
@@ -96,16 +114,6 @@
                 "weather"
               ],
               "emoji": "⏰"
-            },
-            {
-              "id": "c1v3",
-              "kind": "vocab",
-              "pt": "a maçã",
-              "en": "the apple",
-              "alt_en": [
-                "apple"
-              ],
-              "emoji": "🍎"
             },
             {
               "id": "c1v4",
@@ -143,7 +151,7 @@
           "id": "c1-vogais2",
           "title": "Vogais I, O e U",
           "icon": "👂",
-          "tip": "Listen before spelling. Compare bola, ponte and um. Jota is the name of the letter J.",
+          "tip": "Listen before spelling. Compare bola, ponte and um.",
           "items": [
             {
               "id": "c1w1",
@@ -164,18 +172,6 @@
                 "ball"
               ],
               "emoji": "⚽"
-            },
-            {
-              "id": "c1w4",
-              "kind": "vocab",
-              "pt": "a bolacha",
-              "en": "the biscuit",
-              "alt_en": [
-                "biscuit",
-                "the cookie",
-                "cookie"
-              ],
-              "emoji": "🍪"
             },
             {
               "id": "c1w7",
@@ -199,6 +195,36 @@
               "emoji": "1️⃣"
             },
             {
+              "id": "c1w6",
+              "kind": "vocab",
+              "pt": "a ponte",
+              "en": "the bridge",
+              "alt_en": [
+                "bridge"
+              ],
+              "emoji": "🌉"
+            }
+          ]
+        },
+        {
+          "id": "c1-vogais2b",
+          "title": "Vogais I, O e U: mais palavras",
+          "icon": "🎧",
+          "tip": "Jota is the name of the letter J. Umbigo starts with the U sound of um.",
+          "items": [
+            {
+              "id": "c1w4",
+              "kind": "vocab",
+              "pt": "a bolacha",
+              "en": "the biscuit",
+              "alt_en": [
+                "biscuit",
+                "the cookie",
+                "cookie"
+              ],
+              "emoji": "🍪"
+            },
+            {
               "id": "c1w20",
               "kind": "vocab",
               "pt": "jota",
@@ -215,16 +241,6 @@
               "pt": "falador",
               "en": "talkative",
               "emoji": "🗣️"
-            },
-            {
-              "id": "c1w6",
-              "kind": "vocab",
-              "pt": "a ponte",
-              "en": "the bridge",
-              "alt_en": [
-                "bridge"
-              ],
-              "emoji": "🌉"
             },
             {
               "id": "c1w17",
@@ -251,7 +267,7 @@
           "id": "a1-sons",
           "title": "Mais palavras e sons",
           "icon": "🐼",
-          "tip": "Practise the class's extra sound examples, moving from short words to longer words with accents.",
+          "tip": "Short words first: panda, papel, fim.",
           "items": [
             {
               "id": "c1w18",
@@ -274,23 +290,6 @@
               "emoji": "📄"
             },
             {
-              "id": "c1w10",
-              "kind": "vocab",
-              "pt": "a ajuda",
-              "en": "the help",
-              "alt_en": [
-                "help"
-              ],
-              "emoji": "🆘"
-            },
-            {
-              "id": "c1w14",
-              "kind": "vocab",
-              "pt": "fácil",
-              "en": "easy",
-              "emoji": "👌"
-            },
-            {
               "id": "c1w15",
               "kind": "vocab",
               "pt": "o fim",
@@ -300,6 +299,31 @@
               ],
               "emoji": "🏁"
             },
+            {
+              "id": "c1w14",
+              "kind": "vocab",
+              "pt": "fácil",
+              "en": "easy",
+              "emoji": "👌"
+            },
+            {
+              "id": "c1w10",
+              "kind": "vocab",
+              "pt": "a ajuda",
+              "en": "the help",
+              "alt_en": [
+                "help"
+              ],
+              "emoji": "🆘"
+            }
+          ]
+        },
+        {
+          "id": "a1-sons2",
+          "title": "Sons: palavras mais longas",
+          "icon": "🐘",
+          "tip": "Longer words with accents: fábrica, estômago. Say each one slowly, then faster.",
+          "items": [
             {
               "id": "c1w13",
               "kind": "vocab",
@@ -449,7 +473,7 @@
           "id": "c1-extra",
           "title": "Palavras do dia a dia",
           "icon": "🌱",
-          "tip": "Learn the individual words before combining them. TPC means homework; fixe means cool.",
+          "tip": "Everyday words. Fixe means cool.",
           "items": [
             {
               "id": "c1e1",
@@ -472,16 +496,6 @@
               "emoji": "🍺"
             },
             {
-              "id": "c1e5",
-              "kind": "vocab",
-              "pt": "fumar",
-              "en": "to smoke",
-              "alt_en": [
-                "smoke"
-              ],
-              "emoji": "🚬"
-            },
-            {
               "id": "c1e6",
               "kind": "vocab",
               "pt": "fixe",
@@ -490,6 +504,66 @@
                 "great"
               ],
               "emoji": "😎"
+            },
+            {
+              "id": "c1e12",
+              "kind": "vocab",
+              "pt": "o amigo",
+              "en": "the friend",
+              "alt_en": [
+                "friend"
+              ],
+              "emoji": "🤝"
+            },
+            {
+              "id": "c1e11",
+              "kind": "vocab",
+              "pt": "a vida",
+              "en": "the life",
+              "alt_en": [
+                "life"
+              ],
+              "emoji": "🌱"
+            },
+            {
+              "id": "c1e13",
+              "kind": "vocab",
+              "pt": "a planta",
+              "en": "the plant",
+              "alt_en": [
+                "plant"
+              ],
+              "emoji": "🪴"
+            },
+            {
+              "id": "c1e10",
+              "kind": "vocab",
+              "pt": "o chão",
+              "en": "the floor",
+              "alt_en": [
+                "floor",
+                "the ground",
+                "ground"
+              ],
+              "emoji": "🟫"
+            }
+          ]
+        },
+        {
+          "id": "c1-extra2",
+          "title": "Mais palavras do dia a dia",
+          "icon": "🍍",
+          "tip": "TPC means homework. O cheirinho is the little smell in café com cheirinho.",
+          "items": [
+            {
+              "id": "c1e5",
+              "kind": "vocab",
+              "pt": "fumar",
+              "en": "to smoke",
+              "alt_en": [
+                "smoke"
+              ],
+              "emoji": "🚬"
             },
             {
               "id": "c1e7",
@@ -526,48 +600,6 @@
                 "garbage"
               ],
               "emoji": "🗑️"
-            },
-            {
-              "id": "c1e10",
-              "kind": "vocab",
-              "pt": "o chão",
-              "en": "the floor",
-              "alt_en": [
-                "floor",
-                "the ground",
-                "ground"
-              ],
-              "emoji": "🟫"
-            },
-            {
-              "id": "c1e11",
-              "kind": "vocab",
-              "pt": "a vida",
-              "en": "the life",
-              "alt_en": [
-                "life"
-              ],
-              "emoji": "🌱"
-            },
-            {
-              "id": "c1e12",
-              "kind": "vocab",
-              "pt": "o amigo",
-              "en": "the friend",
-              "alt_en": [
-                "friend"
-              ],
-              "emoji": "🤝"
-            },
-            {
-              "id": "c1e13",
-              "kind": "vocab",
-              "pt": "a planta",
-              "en": "the plant",
-              "alt_en": [
-                "plant"
-              ],
-              "emoji": "🪴"
             },
             {
               "id": "c1e15",
@@ -649,6 +681,27 @@
               ]
             },
             {
+              "id": "c1f9",
+              "kind": "phrase",
+              "pt": "Chamo-me Amir",
+              "en": "I'm called Amir",
+              "alt_en": [
+                "My name is Amir",
+                "I am called Amir"
+              ],
+              "alt_pt": [
+                "O meu nome é Amir"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c1-frases1b",
+          "title": "Mais frases úteis",
+          "icon": "🗨️",
+          "tip": "Ask the teacher to repeat: Outra vez, por favor. Mais devagar, por favor.",
+          "items": [
+            {
               "id": "c1f10",
               "kind": "phrase",
               "pt": "O que é?",
@@ -675,19 +728,6 @@
               "alt_en": [
                 "More slowly, please",
                 "Slower please"
-              ]
-            },
-            {
-              "id": "c1f9",
-              "kind": "phrase",
-              "pt": "Chamo-me Amir",
-              "en": "I'm called Amir",
-              "alt_en": [
-                "My name is Amir",
-                "I am called Amir"
-              ],
-              "alt_pt": [
-                "O meu nome é Amir"
               ]
             },
             {
