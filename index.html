@@ -50,11 +50,12 @@
   * { box-sizing: border-box; }
   html, body { min-height: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 600 1rem/1.5 Nunito, system-ui, sans-serif; }
-  h1, h2, h3, p { margin: 0; }
-  h1, h2, h3, .display { font-family: Outfit, system-ui, sans-serif; font-weight: 700; line-height: 1.08; }
+  h1, h2, h3, h4, p { margin: 0; }
+  h1, h2, h3, h4, .display { font-family: Outfit, system-ui, sans-serif; font-weight: 700; line-height: 1.08; }
   h1 { font-size: clamp(2.3rem, 8vw, 3rem); letter-spacing: -.045em; }
   h2 { font-size: 1.52rem; letter-spacing: -.025em; }
   h3 { font-size: 1.17rem; }
+  h4 { font-size: 1.05rem; }
   small { font-size: .83rem; }
   button, input, select { font: inherit; }
   button, select { cursor: pointer; }
@@ -140,6 +141,17 @@
   .unit-heading { display: flex; align-items: center; gap: 10px; padding: 10px 11px; background: var(--blue-soft); border: 1px solid var(--line); border-radius: 13px; }
   .unit-heading .tile { width: 34px; height: 34px; flex: 0 0 34px; color: var(--blue); }
   .unit-heading p { color: var(--muted); font-size: .79rem; margin-top: 2px; }
+  .section { margin-bottom: 12px; }
+  .section summary { list-style: none; cursor: pointer; }
+  .section summary::-webkit-details-marker { display: none; }
+  .section-card { padding: 14px 15px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+  .section[open] > .section-card { background: var(--blue-deep); border-color: var(--tile); color: var(--on-blue); margin-bottom: 12px; }
+  .section-card p { color: var(--muted); font-size: .85rem; margin-top: 2px; }
+  .section[open] > .section-card :is(p, .overline) { color: var(--blue-copy); }
+  .section-progress { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
+  .section-progress progress { flex: 1; min-width: 0; }
+  .unit { margin-bottom: 9px; }
+  .unit-heading > div { flex: 1; min-width: 0; }
   .unit-path { position: relative; isolation: isolate; padding: 19px 0 16px; list-style: none; margin: 0; }
   .path-row { height: 100px; display: grid; justify-items: center; align-content: start; position: relative; }
   .path-row:last-child { height: auto; min-height: 88px; }
@@ -354,6 +366,7 @@
   "use strict";
 
   const STORAGE_KEY = "galo-progress-v1";
+  const SECTION_KEY = "galo-section"; // id of the section whose lesson was finished last on this device
   const DAY = 86_400_000;
   const HEART_DELAY = 30 * 60_000;
   // Android app only (android/GaloApp.java): ads, the Premium purchase and limited hearts. Web versions stay free.
@@ -608,12 +621,32 @@
     assert(similarity("Mais devagar", "Outra vez") < 0.75, "Speech match rejects other phrases");
     assert(bareWord({ kind: "vocab", pt: "o pato" }) === "pato" && bareWord({ kind: "vocab", pt: "a maçã" }) === "maçã" &&
       !bareWord({ kind: "vocab", pt: "a sala de aula" }) && !bareWord({ kind: "phrase", pt: "Entendi" }), "Unscramble words");
+    const course = [{ id: "a1", lessons: ["x1", "x2", "x3"] }, { id: "b1", section: "t2", lessons: ["y1", "y2"] }]
+      .map(unit => ({ ...unit, lessons: unit.lessons.map(id => ({ id, review: id === "x2", items: [{ id }] })) }));
+    const groups = groupSections([{ id: "t1" }, { id: "t2" }], course);
+    const saved = state;
+    const savedSections = sections;
+    const open = (...done) => {
+      state = { ...freshState(), lessons: Object.fromEntries(done.map(id => [id, { done: true }])) };
+      return groups.flatMap(group => group.lessons).filter(isUnlocked).map(lesson => lesson.id).join();
+    };
+    try {
+      assert(open() === "x1,y1", "Every section starts open at its first lesson");
+      assert(open("x1") === "x1,x2,x3,y1", "A review never blocks, and one section doesn't open another");
+      assert(open("y2") === "x1,y1,y2", "Finishing ahead opens only that section's earlier lessons");
+      sections = groups;
+      assert(lastSection("t2") === groups[1], "The section of the last finished lesson is shown open");
+      state = freshState();
+      assert(lastSection("t2") === groups[0], "A reset starts at the first section again");
+    } finally { state = saved; sections = savedSections; }
     assert(readState({ v: 1, settings: { board: "yes" } }).settings.board === false && readState({ v: 1, settings: { board: true } }).settings.board, "Leaderboard is opt-in");
     assert(boardRow({ name: "<b>Ana</b>", xp: 12.7 }).name === "bAna/b" && boardRow({ xp: -3 }).xp === 0, "Leaderboard rows are cleaned");
   }
 
   let state = loadLocal();
   let units = [];
+  let sections = []; // chapters of the home path: { id, title, subtitle, units, lessons }
+  const opened = new Map(); // section/unit id → open or closed by the player (until the page reloads)
   let lessons = [];
   let courseItems = [];
   let lessonById = new Map();
@@ -742,7 +775,7 @@
   // ---------- Google account (Firebase) ----------
   let firebase = null, cloudUser = "", googleBusy = false, googleWaiter = null, accountEpoch = 0;
   // Old app versions get new pages through WebUpdater but have no googleSignIn: no sign-in for them.
-  const googleAvailable = () => Boolean(FIREBASE.apiKey) && !viaClaude()
+  const googleAvailable = () => Boolean(FIREBASE.apiKey) && !viaClaude() && !window.GaloIOS // no sign-in in the iPhone app yet
     && (!APP || (typeof APP.googleSignIn === "function" && Boolean(GOOGLE_WEB_CLIENT)));
   function googleRemembered() {
     try { return googleAvailable() && localStorage.getItem(GOOGLE_KEY) === "1"; } catch { return false; }
@@ -970,14 +1003,17 @@
   }
 
   function isUnlocked(lesson) {
-    if (lesson.index === 0 || lessonProgress(lesson)?.done) return true;
+    // Each section is its own path: its first lesson is always open, so a learner can start any section.
+    const path = lesson.section.lessons;
+    const at = path.indexOf(lesson);
+    if (at === 0 || lessonProgress(lesson)?.done) return true;
     // Everything up to the furthest finished lesson stays open, so lessons added or moved in front of a
     // learner (course rebalanced) are gaps to fill, never walls in front of lessons that were open before.
-    if (lessons.some(l => l.index > lesson.index && get(state.lessons, l.id)?.done)) return true;
+    if (path.some((l, i) => i > at && get(state.lessons, l.id)?.done)) return true;
     // Reviews are optional: they never block the next lesson, so look back to the nearest normal lesson.
-    let i = lesson.index - 1;
-    while (i > 0 && lessons[i].review) i -= 1;
-    return Boolean(lessonProgress(lessons[i])?.done);
+    let i = at - 1;
+    while (i > 0 && path[i].review) i -= 1;
+    return Boolean(lessonProgress(path[i])?.done);
   }
 
   function learnedItems() {
@@ -1013,6 +1049,18 @@
     return sorted[(hash >>> 0) % sorted.length];
   }
 
+  // Units without a section (the class units, "aN") belong to the first one.
+  function groupSections(list, courseUnits) {
+    const groups = (list?.length ? list : [{ id: "s1", title: "Your lessons" }]).map(section => ({ ...section, units: [], lessons: [] }));
+    for (const unit of courseUnits) {
+      const section = groups.find(group => group.id === unit.section) || groups[0];
+      section.units.push(unit);
+      section.lessons.push(...unit.lessons);
+      for (const lesson of unit.lessons) lesson.section = section;
+    }
+    return groups.filter(section => section.units.length);
+  }
+
   async function loadCourse() {
     go("loading", false);
     try {
@@ -1023,7 +1071,7 @@
       if (!Array.isArray(course?.units)) throw new Error("Course units missing");
       let index = 0;
       const courseUnits = course.units.map(unit => ({
-        id: unit.id, title: unit.title, subtitle: unit.subtitle,
+        id: unit.id, section: unit.section, title: unit.title, subtitle: unit.subtitle,
         lessons: unit.lessons.filter(lesson => lesson.items.length > 0 || lesson.review).map(lesson => ({
           ...lesson, review: lesson.review === true, unitTitle: unit.title, index: index++,
           items: lesson.items.map(item => ({ ...item, unitId: unit.id, lessonId: lesson.id }))
@@ -1035,6 +1083,7 @@
         const own = unit.lessons.filter(lesson => !lesson.review).flatMap(lesson => lesson.items);
         for (const lesson of unit.lessons) if (lesson.review) lesson.items = own.filter(item => item.kind !== "task");
       }
+      sections = groupSections(course.sections, courseUnits);
       units = courseUnits;
       lessons = units.flatMap(unit => unit.lessons);
       lessonById = new Map(lessons.map(lesson => [lesson.id, lesson]));
@@ -1323,9 +1372,27 @@
     return courseItems.filter(item => isUnlocked(lessonById.get(item.lessonId)) && (get(state.items, item.id)?.seen || 0) > 0);
   }
 
-  function currentLesson() {
-    // "Continue" points at the next normal lesson; reviews are there whenever you want them.
-    return lessons.find(lesson => !lesson.review && isUnlocked(lesson) && !lessonProgress(lesson)?.done) || null;
+  function currentLesson(section) {
+    // The START flag points at the section's next normal lesson; reviews are there whenever you want them.
+    return section.lessons.find(lesson => !lesson.review && isUnlocked(lesson) && !lessonProgress(lesson)?.done) || null;
+  }
+
+  function savedSection() {
+    try { return localStorage.getItem(SECTION_KEY); } catch { return null; }
+  }
+
+  // The section shown open: where the last lesson was finished (lessons mix in words of other sections, so the
+  // newest word is only a fallback, e.g. on another device), or the first one for a new player.
+  function lastSection(id = savedSection()) {
+    const saved = sections.find(section => section.id === id);
+    if (saved && Object.keys(state.lessons).length) return saved; // not after a reset or sign-out
+    let last = null;
+    let time = 0;
+    for (const item of courseItems) {
+      const at = get(state.items, item.id)?.last || 0;
+      if (at > time) { time = at; last = item; }
+    }
+    return last ? lessonById.get(last.lessonId).section : sections[0];
   }
 
   // ---------- navigation ----------
@@ -1410,11 +1477,11 @@
 
   const OFFSETS = [0, 52, 78, 52, 0, -52, -78, -52];
 
-  function lessonNode(lesson) {
+  function lessonNode(lesson, next) {
     const progress = lessonProgress(lesson);
     const unlocked = isUnlocked(lesson);
     const done = Boolean(progress?.done);
-    const current = currentLesson() === lesson;
+    const current = lesson === next;
     const offset = OFFSETS[lesson.index % OFFSETS.length];
     const nextOffset = OFFSETS[(lesson.index + 1) % OFFSETS.length];
     const label = `${lesson.title}${done ? `, completed, ${progress.stars} stars` : unlocked ? "" : ", locked"}`;
@@ -1427,11 +1494,32 @@
       </button></li>`;
   }
 
-  function unitPath(unit) {
-    return `<section aria-labelledby="unit-${escapeHtml(unit.id)}">
-      <div class="unit-heading"><svg class="tile" aria-hidden="true"><use href="#i-tile"/></svg><div>
-        <h3 id="unit-${escapeHtml(unit.id)}" lang="pt-PT">${escapeHtml(unit.title)}</h3><p>${escapeHtml(unit.subtitle || "")}</p></div></div>
-      <ol class="unit-path">${unit.lessons.map(lessonNode).join("")}</ol></section>`;
+  function doneCount(list) {
+    const normal = list.filter(lesson => !lesson.review);
+    const done = normal.filter(lesson => lessonProgress(lesson)?.done).length;
+    return { done, total: normal.length, label: `${done} of ${normal.length} lessons done` };
+  }
+
+  function unitPath(unit, next) {
+    const id = escapeHtml(unit.id);
+    const { done, total, label } = doneCount(unit.lessons);
+    const open = opened.get(unit.id) ?? unit.lessons.includes(next);
+    return `<details class="unit" data-fold="${id}"${open ? " open" : ""}>
+      <summary class="unit-heading" id="unit-${id}"><svg class="tile" aria-hidden="true"><use href="#i-tile"/></svg><div>
+        <h4 lang="pt-PT">${escapeHtml(unit.title)}</h4><p>${escapeHtml(unit.subtitle || "")}</p></div>
+        <span class="chip fold-count"><span aria-hidden="true">${done === total ? "✓" : `${done}/${total}`}</span><span class="sr-only">${label}</span></span></summary>
+      <ol class="unit-path">${unit.lessons.map(lesson => lessonNode(lesson, next)).join("")}</ol></details>`;
+  }
+
+  function sectionPath(section, number, last) {
+    const id = escapeHtml(section.id);
+    const { done, total, label } = doneCount(section.lessons);
+    const next = currentLesson(section);
+    return `<details class="section" data-fold="${id}"${opened.get(section.id) ?? section === last ? " open" : ""}>
+      <summary class="section-card" id="section-${id}"><span class="overline">Section ${number}</span>
+        <h3 lang="pt-PT">${escapeHtml(section.title)}</h3><p>${escapeHtml(section.subtitle || "")}</p>
+        <span class="section-progress"><progress max="${total}" value="${done}" aria-label="${label}"></progress><small aria-hidden="true">${done}/${total}</small></span></summary>
+      ${section.units.map(unit => unitPath(unit, next)).join("")}</details>`;
   }
 
   function renderHome() {
@@ -1442,7 +1530,8 @@
     const goal = state.settings.goal;
     const xp = todayXp();
     const word = learned.length ? wordOfDay(learned) : null;
-    const current = currentLesson();
+    const last = lastSection();
+    const current = currentLesson(last);
     const title = pool.length ? (due ? `${due} word${due === 1 ? "" : "s"} to review` : "Keep your words fresh") : "Start your first lesson";
     const text = pool.length
       ? `10 quick exercises from what you've learned. ${xp >= goal ? "Today's goal is done. Extra practice still counts." : `${goal - xp} XP to today's goal.`}`
@@ -1465,7 +1554,7 @@
       </section>
       ${weekStrip()}
       <div class="path-title"><h2>Your lessons</h2></div>
-      ${units.map(unitPath).join("")}`;
+      ${sections.map((section, i) => sectionPath(section, i + 1, last)).join("")}`;
   }
 
   function renderIntro() {
@@ -1652,6 +1741,7 @@
           <div class="settings-row"><label for="speed-select">Voice speed</label><select id="speed-select">${SPEEDS.map(v => `<option value="${v}"${v === s.speed ? " selected" : ""}>${v === 1 ? "Normal" : `${v}×`}</option>`).join("")}</select></div>
           <p class="muted" id="voice-note"${voice || clips.size ? " hidden" : ""}>No Portuguese voice on this device, so listening exercises are hidden. Chrome or Safari usually have one, or add "Portuguese (Portugal)" in your system's speech settings.</p>
           <button class="button danger wide" type="button" data-action="reset">Reset progress</button>
+          <p class="muted center"><a href="https://amdf98.github.io/portugues-com-galo/privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://amdf98.github.io/portugues-com-galo/support.html" target="_blank" rel="noopener">Help</a></p>
         </section></div>`;
   }
 
@@ -2489,6 +2579,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     if (s.mode === "lesson") {
       const old = get(state.lessons, s.lesson.id) || { best: 0, stars: 0, done: false };
       state.lessons[s.lesson.id] = { best: Math.max(old.best, acc), stars: Math.max(old.stars, stars), done: true };
+      try { localStorage.setItem(SECTION_KEY, s.lesson.section.id); } catch { /* private mode */ }
     } else {
       regenerate(now);
       if (state.hearts < 5) {
@@ -2557,6 +2648,9 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
   // ---------- events ----------
   document.addEventListener("click", (event) => {
     unlockAudio();
+    // Remember what the player folds, so a background re-render doesn't undo it (the browser toggles after this click).
+    const fold = event.target.closest("summary")?.parentElement;
+    if (fold?.dataset.fold) { opened.set(fold.dataset.fold, !fold.open); return; }
     const button = event.target.closest("button");
     if (!button || button.disabled) return;
     const d = button.dataset;
