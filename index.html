@@ -2069,10 +2069,10 @@
       : "";
     const label = `<label class="field-label" for="answer-input">${lang === "pt" ? "Your answer in Portuguese" : "Your answer in English"}</label>`;
     if (long) {
-      return `${label}<textarea class="text-field" id="answer-input" rows="4" lang="pt-PT" autocomplete="off" spellcheck="false"${locked}>${escapeHtml(session.typed)}</textarea>${keys}`;
+      return `${label}<textarea class="text-field" id="answer-input" rows="4" lang="pt-PT" autocomplete="off" autocorrect="off" spellcheck="false"${locked}>${escapeHtml(session.typed)}</textarea>${keys}`;
     }
     return `${label}
-      <input class="text-field" id="answer-input" type="text" lang="${lang === "pt" ? "pt-PT" : "en"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(session.typed)}"${locked}>${keys}`;
+      <input class="text-field" id="answer-input" type="text" lang="${lang === "pt" ? "pt-PT" : "en"}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" value="${escapeHtml(session.typed)}"${locked}>${keys}`;
   }
 
   function choiceButton(label, index, emoji = "", pt = false) {
