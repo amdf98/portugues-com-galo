@@ -371,6 +371,8 @@
   const HEART_DELAY = 30 * 60_000;
   // Android app only (android/GaloApp.java): ads, the Premium purchase and limited hearts. Web versions stay free.
   const APP = typeof window.GaloApp?.showInterstitial === "function" ? window.GaloApp : null;
+  // In the apps the page is the game: no pinch or double-tap zoom. On the web it stays, for people who need larger text.
+  if (APP || window.GaloIOS) document.documentElement.style.touchAction = "pan-x pan-y";
   const LANGS = { en: "English" }; // native language for meanings; more come with translations
   // "Sign in with Google" (public site + Android app): Firebase Auth and one Firestore doc per player, users/{uid}.
   // These ids are public by design; the Firestore rules let each player read and write only their own doc.
