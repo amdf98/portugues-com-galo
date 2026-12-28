@@ -1,9 +1,9 @@
 {
- "built": 1798478681552,
+ "built": 1798478792712,
  "files": {
   "index.html": {
-   "sha256": "333dcaddc756cb2ba2e9798f46cadb29a5c95d20c048d1fcea88e6e7073871c6",
-   "size": 158623
+   "sha256": "ce4bbde794d93a8c41717a859fff44b0caa063191a3f7146c5b643bd4217a6da",
+   "size": 158633
   },
   "course.json": {
    "sha256": "909b4650bf67ae010cbacaadbe250da65c7e8fb357b5b3ec26e4d928e3564a06",
