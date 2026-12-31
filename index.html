@@ -727,6 +727,12 @@
     assert(both.game.earned === 90 && both.game.spent === 50 && both.game.bought === 1 && both.game.quests.lessons === 2 &&
       both.game.quests.opened.xp && both.game.quests.opened.combo && both.lessons.l.legend, "Game state merges");
     assert(new Set(questsOf("2026-12-31")).size === 3, "Three different quests");
+    const savedSession = session;
+    try {
+      session = { queue: [] };
+      for (let i = 0; i < 2; i += 1) askAgain({ id: "r", kind: "read", choices: ["a", "b"] });
+      assert(session.queue.length === 1 && !session.queue[0].first, "A mistake comes back once, unscored");
+    } finally { session = savedSession; }
     const before = state;
     try {
       const ago = (n) => dateKey(moveDate(new Date(), -n));
@@ -2381,6 +2387,14 @@
     return queue;
   }
 
+  // A mistake comes back at the end of the session until it is answered right; the session can't finish before that.
+  function askAgain(item) {
+    if (session.queue.some(q => !q.first && q.item?.id === item.id)) return;
+    let question = makeQuestion(item);
+    while (question.type === "speak") question = makeQuestion(item); // speaking can be skipped, so it proves nothing
+    session.queue.push({ ...question, first: false });
+  }
+
   function lessonQueue(lesson) {
     const seen = (item) => Boolean(get(state.items, item.id)?.seen);
     const weakest = (list) => shuffle(list).sort((a, b) => strength(a) - strength(b));
@@ -2737,9 +2751,9 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       s.combo = 0;
       effect("bad");
       if (s.mode === "legend") s.lives -= 1;
-      // A mistake brings the question back at the end; in the free Android app it also costs a heart.
+      // In the free Android app a mistake costs a heart.
       if (s.mode === "lesson" && limited() && state.hearts > 0) { state.hearts -= 1; regenerate(); saveLocal(); }
-      s.queue.push({ ...makeQuestion(q.item), first: false });
+      askAgain(q.item);
     }
     s.feedback = feedbackFor(q, correct, accent);
     if (q.type !== "read" && q.type !== "task") speak(ptOf(q.item));
@@ -2859,11 +2873,12 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       for (const it of q.items) {
         state.items[it.id] = updateSrs(itemState(get(state.items, it.id)), !q.flashed.has(it.id), !s.graded.has(it.id), now);
         s.graded.add(it.id);
+        if (q.flashed.has(it.id)) askAgain(it);
       }
       const clean = q.flashed.size === 0;
       s.answeredFirst += 1;
       if (clean) { s.correctFirst += 1; s.combo += 1; s.bestCombo = Math.max(s.bestCombo, s.combo); } else s.combo = 0;
-      s.feedback = { correct: true, match: true, main: "", sub: clean ? "No mistakes!" : "Mixed-up words will come back in your practice.", line: "Boa!" };
+      s.feedback = { correct: true, match: true, main: "", sub: clean ? "No mistakes!" : "Mixed-up words come back before the end.", line: "Boa!" };
       announce("All pairs matched");
       renderExercise(true, "#continue-btn");
       return;
@@ -2909,13 +2924,14 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       const it = q.rounds[i].item;
       state.items[it.id] = updateSrs(itemState(get(state.items, it.id)), right, !s.graded.has(it.id), now);
       s.graded.add(it.id);
+      if (!right) askAgain(it);
     });
     const right = q.results.filter(Boolean).length;
     const clean = right === q.rounds.length;
     s.answeredFirst += 1;
     if (clean) { s.correctFirst += 1; s.combo += 1; s.bestCombo = Math.max(s.bestCombo, s.combo); } else s.combo = 0;
     s.feedback = { correct: true, title: clean ? "All in time!" : `${right} of ${q.rounds.length} right`, main: "",
-      sub: clean ? "Fast and correct." : "Missed words come back in your practice.", line: clean ? "Fixe!" : "Boa!" };
+      sub: clean ? "Fast and correct." : q.results.includes(false) ? "Missed words come back before the end." : "Time ran out.", line: clean ? "Fixe!" : "Boa!" };
     effect(clean ? "combo" : "good");
     announce(s.feedback.title);
     renderExercise(true, "#continue-btn");
