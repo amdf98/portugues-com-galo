@@ -216,17 +216,14 @@
   .choice-grid, .match-grid { display: grid; gap: 11px; }
   .choice, .match-tile, .word-tile { display: flex; min-height: 62px; align-items: center; gap: 8px; padding: 10px 14px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 800; overflow-wrap: anywhere; }
   .choice { width: 100%; }
-  .choice-bullet { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--tile); }
   .choice[aria-pressed="true"], .match-tile[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
-  .choice[aria-pressed="true"] .choice-bullet { background: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 3px var(--blue-soft); }
   .choice-emoji { flex-shrink: 0; font-size: 1.18rem; }
   .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .match-column { display: grid; gap: 10px; }
   .match-column .overline { margin-bottom: 0; }
   .match-tile { width: 100%; min-height: 64px; font-size: .93rem; }
   .match-tile.paired { color: var(--good); background: var(--good-bg); border-color: var(--good); }
-  .match-tile.flash { color: var(--bad); background: var(--bad-bg); border-color: var(--bad); animation: bump .24s ease-out; }
-  @keyframes bump { 30% { transform: translateX(-3px); } 65% { transform: translateX(3px); } }
+  .match-tile.flash { color: var(--bad); background: var(--bad-bg); border-color: var(--bad); }
   .listen-controls, .tile-bank { display: flex; flex-wrap: wrap; gap: 10px; }
   .tile-bank { align-items: flex-start; }
   .sentence-slots { min-height: 78px; padding: 8px; background: var(--blue-soft); border: 1px dashed var(--tile); border-radius: 12px; margin-bottom: 11px; }
@@ -235,13 +232,10 @@
   .text-field, select { min-width: 0; min-height: 58px; width: 100%; padding: 8px 11px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 11px; }
   .field-label { display: block; margin-bottom: 4px; font-weight: 900; }
   .sticky-actions { position: fixed; z-index: 5; inset: auto 0 0; max-width: 620px; margin-inline: auto; background: var(--surface); border-top: 1px solid var(--line); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -3px 15px var(--shadow); }
-  .feedback { display: grid; grid-template-columns: minmax(0, 1fr) 74px; align-items: center; gap: 4px 8px; border-radius: 18px 18px 0 0; }
-  .feedback .button { grid-column: 1 / -1; }
+  .feedback { border-radius: 18px 18px 0 0; }
   .feedback p { overflow-wrap: anywhere; }
   .feedback.good { color: var(--good); background: var(--good-bg); }
   .feedback.bad { color: var(--bad); background: var(--bad-bg); }
-  .feedback .galo { width: 65px; }
-  .feedback .speech { font-size: .66rem; padding: 3px 5px; background: var(--surface); }
   dialog { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 620px; max-height: 94%; border: 1px solid var(--line); border-radius: 22px 22px 0 0; background: var(--surface); color: var(--ink); padding-top: 18px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   dialog::backdrop { background: var(--shade); }
   .dialog-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
@@ -327,12 +321,98 @@
   .hub-card:disabled { background: var(--locked); color: var(--locked-ink); }
   .big-flame { font-size: 5rem; line-height: 1.1; }
   .lesson-node.legend .lesson-orb { background: var(--reward); border-color: var(--reward-edge); box-shadow: 0 3px 0 var(--reward-edge); }
+  /* Exercise screens: chunky keys that press down, square answer cards that fill the space above Check. */
+  :root { --go: #46c277; --go-edge: #2a8a50; --go-ink: #06210f; --no: #ff8199; --no-edge: #b8455c; --no-ink: #33050f; --edge: #2c3d5b; }
+  .choice, .match-tile, .word-tile, .hub-card, .sticky-actions .button, .exercise-game .button, .intro-actions .button, .result-hero .button {
+    border-width: 2px; border-radius: 18px; box-shadow: 0 4px 0 var(--press, var(--edge)); transition: transform .07s, box-shadow .07s; }
+  .choice, .match-tile, .word-tile, .hub-card { border-color: var(--line); }
+  :is(.sticky-actions, .exercise-game, .intro-actions, .result-hero) .button:hover:not(:disabled) { box-shadow: 0 4px 0 var(--press, var(--edge)); }
+  :is(.choice, .match-tile, .word-tile, .hub-card, .sticky-actions .button, .exercise-game .button, .intro-actions .button, .result-hero .button):active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--press, var(--edge)); }
+  .button.reward { --press: var(--reward-edge); }
+  .sticky-actions .button, .intro-actions .button, .result-hero .button { min-height: 64px; font-size: 1.1rem; }
+  .sticky-actions .button.primary, .intro-actions .button.primary, .result-hero .button.primary { background: var(--go); border-color: var(--go); --press: var(--go-edge); color: var(--go-ink); }
+  .sticky-actions .button.danger { background: var(--no); border-color: var(--no); --press: var(--no-edge); color: var(--no-ink); }
+  .sticky-actions .button:disabled { background: var(--locked); border-color: var(--locked); --press: var(--edge); color: var(--locked-ink); }
+  .exercise-game { display: flex; flex-direction: column; min-height: calc(100vh - 44px - env(safe-area-inset-top, 0px) - 2 * env(safe-area-inset-bottom, 0px)); min-height: calc(100dvh - 44px - env(safe-area-inset-top, 0px) - 2 * env(safe-area-inset-bottom, 0px)); padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .exercise-game.has-feedback { padding-bottom: calc(230px + env(safe-area-inset-bottom, 0px)); }
+  .exercise-game.has-feedback:has(textarea) { padding-bottom: calc(320px + env(safe-area-inset-bottom, 0px)); } /* the example answer makes the bar tall */
+  .exercise-game > * { flex-shrink: 0; }
+  .session-head .icon-btn { border: 0; background: none; color: var(--muted); }
+  .session-head .icon { width: 32px; height: 32px; }
+  .session-track progress { height: 18px; }
+  .session-track progress::-webkit-progress-value { transition: inline-size .45s ease-out; background: linear-gradient(#fff6, #fff6) 8px 4px / calc(100% - 16px) 4px no-repeat, var(--go); }
+  .session-track progress::-moz-progress-bar { background: var(--go); }
+  .hot progress::-webkit-progress-value { background-color: var(--reward); }
+  .hot progress::-moz-progress-bar { background: var(--reward); }
+  .exercise-heading { margin: 14px 0 12px; }
+  .exercise-heading h1 { font-size: clamp(1.25rem, 5.6vw, 1.6rem); }
+  .combo { font-size: .85rem; padding: 5px 10px; }
+  .enter .combo { animation: pop .4s ease-out; }
+  .ask { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .ask > .galo { flex: 0 0 clamp(62px, 20vw, 96px); width: clamp(62px, 20vw, 96px); }
+  .ask > .prompt-card { position: relative; flex: 1; min-width: 0; margin: 0; padding: 14px; border: 2px solid var(--line); background: var(--surface); }
+  .ask > .prompt-card::before { content: ""; position: absolute; left: -9px; top: calc(50% - 8px); width: 14px; height: 14px; transform: rotate(45deg); background: inherit; border: solid var(--line); border-width: 0 0 2px 2px; }
+  .ask .prompt-card > div { min-width: 0; }
+  .ask .listen-controls .button { flex: 1 1 auto; }
+  .choice-grid { gap: 12px; margin-top: auto; }
+  .choice { min-height: 68px; justify-content: center; text-align: center; font-size: 1.08rem; padding: 10px 14px; }
+  .choice-grid.cards { flex: 1 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(124px, 1fr); max-height: 460px; margin-block: auto 0; }
+  .choice-grid.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: 170px; }
+  .choice-grid.cards.two { max-height: 230px; }
+  .cards .choice { flex-direction: column; gap: 6px; line-height: 1.2; padding: 10px 8px; }
+  .cards .choice-emoji { font-size: clamp(2.6rem, 14vw, 4.2rem); line-height: 1.1; }
+  .cards.three .choice { padding-inline: 4px; }
+  .choice[aria-pressed="true"], .match-tile[aria-pressed="true"] { --press: var(--blue); }
+  .choice[aria-pressed="true"] { animation: pop .22s ease-out; }
+  .choice.right { --press: var(--good); border-color: var(--good); background: var(--good-bg); color: var(--good); animation: pop .4s ease-out; }
+  .choice.wrong { --press: var(--bad); border-color: var(--bad); background: var(--bad-bg); color: var(--bad); animation: shake .35s ease-out; }
+  .choice .mark { font-weight: 900; }
+  .match-grid { flex: 1; gap: 12px; align-items: stretch; margin-bottom: 8px; }
+  .exercise-game:has(.match-grid):not(.has-feedback) { padding-bottom: 0; }
+  .match-column { gap: 12px; grid-template-rows: auto; grid-auto-rows: minmax(68px, 1fr); max-height: 580px; }
+  .match-tile { min-height: 68px; justify-content: center; text-align: center; font-size: .96rem; line-height: 1.2; padding: 8px 6px; hyphens: auto; }
+  .match-tile[aria-pressed="true"], .match-tile.just { animation: pop .25s ease-out; }
+  .match-tile.paired { opacity: .6; }
+  .match-tile.flash { animation: shake .35s ease-out; }
+  .word-tile { min-height: 58px; font-size: 1.08rem; padding: 8px 16px; border-radius: 16px; }
+  .sentence-slots.tile-bank { min-height: 146px; align-content: flex-start; padding: 8px 4px; margin-bottom: 18px; background: repeating-linear-gradient(transparent 0 66px, var(--line) 66px 68px); border: 0; border-radius: 0; }
+  .sentence-slots .word-tile.just { animation: pop .2s ease-out; }
+  .sentence-slots.letters { min-height: 78px; }
+  .sentence-slots + .tile-bank { justify-content: center; margin-block: auto; }
+  .word-tile.ghost { visibility: visible; background: var(--locked); border-color: var(--locked); color: transparent; user-select: none; }
+  .text-field { border-width: 2px; border-radius: 16px; }
+  .exercise-game .text-field { min-height: 66px; font-size: 1.1rem; }
+  .accent-keys .key { min-height: 52px; padding: 4px 8px; }
+  .enter :is(.ask, .reading, .choice, .match-tile, .word-tile:not(.key)) { animation: rise .32s ease-out backwards; }
+  .enter :is(.choice, .match-tile, .word-tile):nth-child(2) { animation-delay: .05s; }
+  .enter :is(.choice, .match-tile, .word-tile):nth-child(3) { animation-delay: .1s; }
+  .enter :is(.choice, .match-tile, .word-tile):nth-child(n+4) { animation-delay: .15s; }
+  .feedback { border-top: 0; padding-top: 16px; animation: slide .25s ease-out; }
+  .feedback h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 1.45rem; }
+  .feedback .tick { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: currentColor; animation: pop .45s ease-out; }
+  .feedback .tick span { color: var(--page); font: 900 1.25rem/1 Nunito, system-ui, sans-serif; }
+  .feedback .praise { margin-inline-start: auto; font-size: 1rem; font-weight: 700; }
+  .feedback p { margin-top: 4px; }
+  .feedback .button { margin-top: 12px; }
+  .lesson-orb { width: 84px; border-width: 3px; box-shadow: 0 7px 0 var(--track); margin-bottom: 9px; font-size: 2rem; transition: transform .07s, box-shadow .07s; }
+  .lesson-node.current .lesson-orb { box-shadow: 0 7px 0 var(--tile); }
+  .lesson-node:is(.complete, .legend) .lesson-orb { box-shadow: 0 7px 0 var(--reward-edge); }
+  .lesson-node:active:not(:disabled) .lesson-orb { transform: translateY(6px); box-shadow: 0 1px 0 var(--track); }
+  .path-row, .path-row .path-connector { height: 156px; }
+  .path-row:last-child { min-height: 146px; }
+  .start-flag { top: 27px; left: calc(50% + 50px); }
+  @keyframes pop { 0% { transform: scale(.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes slide { from { transform: translateY(60%); } }
+  @media (max-width: 350px) { .ask > .galo { display: none; } .ask > .prompt-card::before { display: none; } }
   @media (min-width: 475px) {
     .inset { padding-left: max(23px, env(safe-area-inset-left, 0px)); padding-right: max(23px, env(safe-area-inset-right, 0px)); }
     .hero { padding: 19px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+    .session-track progress::-webkit-progress-value { transition: none; }
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   }
 </style>
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1554,9 +1634,10 @@
   }
 
   function effect(name) {
+    if (state.settings.sound) navigator.vibrate?.(name === "bad" ? [40, 40, 40] : name === "tap" ? 8 : 18); // phones only
     if (!audio || !state.settings.sound || audio.state === "closed") return;
     const notes = {
-      good: [523.25, 698.46], bad: [178, 130], combo: [698.46, 880, 1046.5],
+      tap: [420], good: [523.25, 698.46], bad: [178, 130], combo: [698.46, 880, 1046.5],
       complete: [392, 523.25, 659.25, 784, 1046.5]
     }[name];
     try {
@@ -2302,7 +2383,7 @@
       if (canBuild && s >= 1) types.push("build", "build");
     }
     const type = pick(types);
-    const question = { item, type, first: true };
+    const question = { item, type, first: true, pictures: s === 0 };
     if (type === "pickEn") question.options = shuffle([item, ...distractors(item, "en")]);
     if (type === "pickPt" || type === "listen") question.options = shuffle([item, ...distractors(item, "pt")]);
     if (type === "chooseFill") question.options = shuffle(item.choices);
@@ -2448,7 +2529,9 @@
     truefalse: "True or false?", unscramble: "Unscramble the word", speed: "Speed round ⚡"
   };
 
-  const promptCard = (inner, extra = "") => `<div class="panel prompt-card"><div>${inner}</div>${extra}</div>`;
+  // The rooster asks; after the answer it shows how it went.
+  const promptCard = (inner, extra = "") => `<div class="ask"><svg class="galo${session.feedback ? (session.feedback.correct ? " happy" : " sad") : ""}" viewBox="0 0 142 123" aria-hidden="true"><g class="galo-figure"><use href="#galo-art"/></g></svg>` +
+    `<div class="panel prompt-card"><div>${inner}</div>${extra}</div></div>`;
   const fillPrompt = (item) => `<p lang="pt-PT">${item.prompt.split("___").map(escapeHtml).join('<span class="blank">___</span>')}</p><small class="muted">${escapeHtml(item.en)}</small>`;
 
   function answerField(lang, long = false) {
@@ -2464,11 +2547,29 @@
       <input class="text-field" id="answer-input" type="text" lang="${lang === "pt" ? "pt-PT" : "en"}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" value="${escapeHtml(session.typed)}"${locked}>${keys}`;
   }
 
-  function choiceButton(label, index, emoji = "", pt = false) {
-    const locked = session.feedback ? " disabled" : "";
-    return `<button class="choice" type="button" data-choice="${index}" aria-pressed="${session.answer === index}"${locked}><span class="choice-bullet" aria-hidden="true"></span>` +
-      `${emoji ? `<span class="choice-emoji" aria-hidden="true">${escapeHtml(emoji)}</span>` : ""}<span${pt ? ' lang="pt-PT"' : ""}>${escapeHtml(label)}</span></button>`;
+  // Which option is right, to colour it after the answer (-1: not a choice question).
+  function rightIndex(q) {
+    if (q.type === "truefalse") return q.shown.id === q.item.id ? 0 : 1;
+    return (q.options || []).findIndex(o => typeof o === "string" ? o === q.item.answer : o.id === q.item.id);
   }
+
+  function choiceButton(label, index, emoji = "", pt = false) {
+    const f = session.feedback;
+    const right = f && index === rightIndex(session.question);
+    const wrong = f && !right && index === session.answer;
+    return `<button class="choice${right ? " right" : wrong ? " wrong" : ""}" type="button" data-choice="${index}" aria-pressed="${session.answer === index}"${f ? " disabled" : ""}>` +
+      `${emoji ? `<span class="choice-emoji" aria-hidden="true">${escapeHtml(emoji)}</span>` : ""}<span${pt ? ' lang="pt-PT"' : ""}>${escapeHtml(label)}</span>` +
+      `${right || wrong ? `<span class="mark" role="img" aria-label="${right ? "Right answer" : "Your answer"}">${right ? "✓" : "✗"}</span>` : ""}</button>`;
+  }
+
+  // Short answers are square cards, two in a row (three when all are tiny); long ones are full-width rows.
+  function choiceGrid(labels, buttons) {
+    const longest = Math.max(...labels.flatMap(label => label.split(/\s+/)).map(word => word.length));
+    const short = longest <= 12 && labels.every(label => label.length <= 26);
+    const shape = !short ? "" : labels.length === 2 ? " cards two" : labels.length === 4 ? " cards" : labels.length === 3 && longest <= 7 && labels.every(label => label.length <= 14) ? " cards three" : "";
+    return `<div class="choice-grid${shape}">${buttons.join("")}</div>`;
+  }
+  const textChoices = (options) => choiceGrid(options, options.map((o, i) => choiceButton(o, i, "", true)));
 
   function exerciseBody(q) {
     const item = q.item;
@@ -2476,48 +2577,55 @@
     switch (q.type) {
       case "pickEn":
         return promptCard(`<p lang="pt-PT">${escapeHtml(item.pt)}</p>`, speakButton(item.pt)) +
-          `<div class="choice-grid">${q.options.map((o, i) => choiceButton(cleanEn(o.en), i, o.emoji)).join("")}</div>`;
-      case "pickPt":
-        return promptCard(`<p>${emojiOf(item)}${escapeHtml(item.en)}</p>`) +
-          `<div class="choice-grid">${q.options.map((o, i) => choiceButton(o.pt, i, "", true)).join("")}</div>`;
+          choiceGrid(q.options.map(o => cleanEn(o.en)), q.options.map((o, i) => choiceButton(cleanEn(o.en), i, o.emoji)));
+      case "pickPt": {
+        // A word met for the first time comes with pictures on the cards; later the Portuguese has to be known.
+        const pictures = q.pictures && q.options.every(o => o.emoji);
+        return promptCard(`<p>${pictures ? "" : emojiOf(item)}${escapeHtml(item.en)}</p>`) +
+          choiceGrid(q.options.map(o => o.pt), q.options.map((o, i) => choiceButton(o.pt, i, pictures ? o.emoji : "", true)));
+      }
       case "listen":
         return promptCard(`<div class="listen-controls"><button class="button primary" type="button" data-speak="${escapeHtml(item.pt)}">${icon("sound")} Play</button>` +
           `<button class="button" type="button" data-speak="${escapeHtml(item.pt)}" data-slow="1">🐢 Slower</button></div>`) +
-          `<div class="choice-grid">${q.options.map((o, i) => choiceButton(o.pt, i, "", true)).join("")}</div>`;
+          textChoices(q.options.map(o => o.pt));
       case "typePt":
         return promptCard(`<p>${emojiOf(item)}${escapeHtml(item.en)}</p>`) + answerField("pt");
       case "typeEn":
         return promptCard(`<p lang="pt-PT">${escapeHtml(item.pt)}</p>`, speakButton(item.pt)) + answerField("en");
       case "build": case "unscramble": {
         const chosen = session.answer || [];
+        const added = chosen.length > (q.drawn || 0); // only a tile just placed pops
+        q.drawn = chosen.length;
         const letters = q.type === "unscramble";
         const article = letters ? item.pt.slice(0, item.pt.length - q.word.length).trim() : "";
         return promptCard(letters ? `<p>${emojiOf(item)}${escapeHtml(cleanEn(item.en))}</p>${article ? `<small class="muted">Starts with <b lang="pt-PT">${escapeHtml(article)}</b> …</small>` : ""}` : `<p>${escapeHtml(item.en)}</p>`) +
           `<div class="sentence-slots tile-bank${letters ? " letters" : ""}" aria-label="${letters ? "Your word" : "Your sentence"}">${chosen.length
-            ? chosen.map(i => `<button class="word-tile" type="button" data-placed="${i}" lang="pt-PT"${locked}>${escapeHtml(q.tiles[i])}</button>`).join("")
+            ? chosen.map((i, n) => `<button class="word-tile${added && n === chosen.length - 1 ? " just" : ""}" type="button" data-placed="${i}" lang="pt-PT"${locked}>${escapeHtml(q.tiles[i])}</button>`).join("")
             : `<span class="muted">Tap the ${letters ? "letters" : "words"} below</span>`}</div>` +
-          `<div class="tile-bank${letters ? " letters" : ""}" aria-label="${letters ? "Letters" : "Words"}">${q.tiles.map((w, i) => chosen.includes(i) ? "" : `<button class="word-tile" type="button" data-tile="${i}" lang="pt-PT"${locked}>${escapeHtml(w)}</button>`).join("")}</div>`;
+          `<div class="tile-bank${letters ? " letters" : ""}" aria-label="${letters ? "Letters" : "Words"}">${q.tiles.map((w, i) => chosen.includes(i) ? `<span class="word-tile ghost" aria-hidden="true">${escapeHtml(w)}</span>` : `<button class="word-tile" type="button" data-tile="${i}" lang="pt-PT"${locked}>${escapeHtml(w)}</button>`).join("")}</div>`;
       }
       case "truefalse":
         return promptCard(`<p lang="pt-PT">${escapeHtml(item.pt)}</p><small class="muted">means</small><p>${emojiOf(q.shown)}${escapeHtml(cleanEn(q.shown.en))}</p>`, speakButton(item.pt)) +
-          `<div class="choice-grid">${choiceButton("✓ True", 0)}${choiceButton("✗ False", 1)}</div>`;
+          choiceGrid(["True", "False"], [choiceButton("True", 0, "👍"), choiceButton("False", 1, "👎")]);
       case "speed": {
         const round = q.rounds[q.results.length];
         if (!round) return `<p class="lead">${q.results.filter(Boolean).length} of ${q.rounds.length} right.</p>`;
         return `<div class="speed-bar"><span>${q.results.length + 1} / ${q.rounds.length}</span><b id="speed-left" aria-live="off">${speedLeft(q)} s</b></div>` +
           promptCard(`<p lang="pt-PT">${escapeHtml(round.item.pt)}</p>`) +
-          `<div class="choice-grid">${round.options.map((o, i) => `<button class="choice" type="button" data-speed="${i}"${session.feedback ? " disabled" : ""}><span class="choice-bullet" aria-hidden="true"></span>${emojiOf(o)}<span>${escapeHtml(cleanEn(o.en))}</span></button>`).join("")}</div>`;
+          choiceGrid(round.options.map(o => cleanEn(o.en)), round.options.map((o, i) => `<button class="choice" type="button" data-speed="${i}"${session.feedback ? " disabled" : ""}>${emojiOf(o)}<span>${escapeHtml(cleanEn(o.en))}</span></button>`));
       }
       case "chooseFill":
-        return promptCard(fillPrompt(item)) + `<div class="choice-grid">${q.options.map((o, i) => choiceButton(o, i, "", true)).join("")}</div>`;
+        return promptCard(fillPrompt(item)) + textChoices(q.options);
       case "typeFill":
         return promptCard(fillPrompt(item)) + answerField("pt");
       case "match": {
+        const just = q.paired.size > (q.drawn || 0) ? [...q.paired].pop() : null; // only a new pair pops
+        q.drawn = q.paired.size;
         const tile = (side, it) => {
           const paired = q.paired.has(it.id);
           const selected = q.selected?.side === side && q.selected.id === it.id;
           const flash = q.flash?.[side] === it.id;
-          return `<button class="match-tile${paired ? " paired" : ""}${flash ? " flash" : ""}" type="button" data-match="${side}:${escapeHtml(it.id)}" aria-pressed="${selected}"${paired || session.feedback ? " disabled" : ""}${side === "L" ? ' lang="pt-PT"' : ""}>` +
+          return `<button class="match-tile${paired ? " paired" : ""}${it.id === just ? " just" : ""}${flash ? " flash" : ""}" type="button" data-match="${side}:${escapeHtml(it.id)}" aria-pressed="${selected}"${paired || session.feedback ? " disabled" : ""}${side === "L" ? ' lang="pt-PT"' : ""}>` +
             `${side === "R" && it.emoji ? `<span class="choice-emoji" aria-hidden="true">${escapeHtml(it.emoji)}</span>` : ""}${escapeHtml(side === "L" ? it.pt : cleanEn(it.en))}</button>`;
         };
         return `<div class="match-grid"><div class="match-column"><span class="overline" lang="pt-PT">Português</span>${q.left.map(it => tile("L", it)).join("")}</div>` +
@@ -2527,7 +2635,7 @@
         return `<div class="panel reading"><div class="reading-head"><span class="overline">Leitura</span>${speakButton(item.passage, "Listen to the text")}</div>` +
           `<p lang="pt-PT">${item.passage.split("\n").map(escapeHtml).join("<br>")}</p></div>` +
           promptCard(`<p>${escapeHtml(item.question)}</p>`) +
-          `<div class="choice-grid">${q.options.map((o, i) => choiceButton(o, i, "", true)).join("")}</div>`;
+          textChoices(q.options);
       case "dictation":
         return promptCard(`<div class="listen-controls"><button class="button primary" type="button" data-speak="${escapeHtml(item.pt)}">${icon("sound")} Play</button>` +
           `<button class="button" type="button" data-speak="${escapeHtml(item.pt)}" data-slow="1">🐢 Slower</button></div>`) + answerField("pt");
@@ -2678,13 +2786,18 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     const q = s.question;
     if (q.type === "speed") startSpeed(q);
     const total = s.done + s.queue.length + 1;
-    screen.innerHTML = `<section class="exercise-game${s.feedback ? " has-feedback" : ""}">
+    const fresh = s.shown !== q; // only a new question slides in, not every tap
+    const from = fresh ? s.filled || 0 : s.done;
+    s.shown = q;
+    s.filled = s.done;
+    screen.innerHTML = `<section class="exercise-game${s.feedback ? " has-feedback" : ""}${fresh ? " enter" : ""}${s.combo >= 3 ? " hot" : ""}">
       <div class="session-head"><button class="icon-btn" type="button" data-action="quit" aria-label="Quit">${icon("close")}</button>
         <div class="session-track"><small>${s.mode === "daily" ? s.title : `<span lang="pt-PT">${escapeHtml(s.lesson.title)}</span>`}</small>
-          <progress max="${total}" value="${s.done}" aria-label="Exercise ${s.done + 1} of ${total}"></progress></div>
+          <progress max="${total}" value="${from}" aria-label="Exercise ${s.done + 1} of ${total}"></progress></div>
         ${s.mode === "lesson" ? `<span class="session-heart" aria-label="${limited() ? `${state.hearts} hearts` : "Unlimited hearts"}"><span class="heart-glyph" aria-hidden="true">❤</span> ${heartsLabel()}</span>` : s.mode === "legend" ? `<span class="session-heart" aria-label="${s.lives} tries left">👑 ${s.lives}</span>` : ""}</div>
       <div class="exercise-heading"><h1>${TITLES[q.type]}</h1>${s.combo >= 3 ? `<span class="combo">🔥 ${s.combo} in a row</span>` : ""}</div>
       ${exerciseBody(q)}</section>`;
+    if (fresh) { const bar = screen.querySelector("progress"); bar.getBoundingClientRect(); bar.value = s.done; } // read first, so the change animates
     renderActions();
     if (focusSelector) document.querySelector(focusSelector)?.focus();
     else if (!keepFocus && !s.feedback) document.getElementById("answer-input")?.focus();
@@ -2702,8 +2815,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       const extra = (f.heard ? `<p><small>We heard: “<span lang="pt-PT">${escapeHtml(f.heard)}</span>”</small></p>` : "") +
         (f.tips?.length ? `<ul class="tips">${f.tips.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>` : "");
       actions.innerHTML = `<div class="sticky-actions inset feedback ${f.correct ? "good" : "bad"}">
-        <div><h2>${escapeHtml(f.title || (f.correct ? (f.match ? "All matched!" : "Correct!") : "Not quite"))}</h2>${f.title ? (main ? `<p>${main}</p>` : "") : line}${f.sub ? `<p><small>${escapeHtml(f.sub)}</small></p>` : ""}${extra}</div>
-        ${galo(f.correct ? "happy" : "sad", f.line)}
+        <div><h2><span class="tick" aria-hidden="true"><span>${f.correct ? "✓" : "✗"}</span></span>${escapeHtml(f.title || (f.correct ? (f.match ? "All matched!" : "Correct!") : "Not quite"))}${f.line ? `<span class="praise" lang="pt-PT">${escapeHtml(f.line)}</span>` : ""}</h2>${f.title ? (main ? `<p>${main}</p>` : "") : line}${f.sub ? `<p><small>${escapeHtml(f.sub)}</small></p>` : ""}${extra}</div>
         <button class="button ${f.correct ? "primary" : "danger"} wide" type="button" data-action="continue" id="continue-btn">Continue</button></div>`;
     } else if (s.question.type !== "match" && s.question.type !== "speed") {
       actions.innerHTML = `<div class="sticky-actions inset"><button class="button primary wide" type="button" data-action="check" id="check-btn"${hasAnswer() && !s.checking ? "" : " disabled"}>${s.checking ? (s.question.type === "task" ? "Claude is checking…" : "Checking…") : "Check"}</button></div>`;
@@ -3084,9 +3196,9 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     if (d.practice) { startSession("daily", null, d.practice); return; }
     if (d.speak) { speak(d.speak, d.slow === "1"); return; }
     if (session && view === "exercise") {
-      if (d.choice !== undefined) { session.answer = Number(d.choice); renderExercise(true, `[data-choice="${d.choice}"]`); return; }
-      if (d.tile !== undefined) { session.answer = [...(session.answer || []), Number(d.tile)]; renderExercise(true, "[data-tile], #check-btn"); return; }
-      if (d.placed !== undefined) { session.answer = session.answer.filter(i => i !== Number(d.placed)); renderExercise(true, "[data-placed], [data-tile]"); return; }
+      if (d.choice !== undefined) { session.answer = Number(d.choice); effect("tap"); renderExercise(true, `[data-choice="${d.choice}"]`); return; }
+      if (d.tile !== undefined) { session.answer = [...(session.answer || []), Number(d.tile)]; effect("tap"); renderExercise(true, "[data-tile], #check-btn"); return; }
+      if (d.placed !== undefined) { session.answer = session.answer.filter(i => i !== Number(d.placed)); effect("tap"); renderExercise(true, "[data-placed], [data-tile]"); return; }
       if (d.speed !== undefined) { speedTap(Number(d.speed)); return; }
       if (d.match) { const [side, ...rest] = d.match.split(":"); matchTap(side, rest.join(":")); return; }
       if (d.key) {
