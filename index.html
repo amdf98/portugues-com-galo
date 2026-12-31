@@ -13,6 +13,7 @@
 <style>
   :root {
     color-scheme: dark;
+    font-size: 118.75%; /* 19px base: every rem size follows it */
     --bg: #10182a;
     --page: #162139;
     --surface: #1c2a45;
@@ -45,17 +46,18 @@
     --shadow: #060c1f65;
     --shade: #060c1fbb;
     --focus: #ffd986;
-    --nav-height: 70px;
+    --nav-height: 86px;
   }
   * { box-sizing: border-box; }
   html, body { min-height: 100%; }
+  html { scroll-padding-top: 100px; } /* the sticky unit heading must not cover a focused lesson */
   body { margin: 0; background: var(--bg); color: var(--ink); font: 600 1rem/1.5 Nunito, system-ui, sans-serif; }
   h1, h2, h3, h4, p { margin: 0; }
   h1, h2, h3, h4, .display { font-family: Outfit, system-ui, sans-serif; font-weight: 700; line-height: 1.08; }
   h1 { font-size: clamp(2.3rem, 8vw, 3rem); letter-spacing: -.045em; }
   h2 { font-size: 1.52rem; letter-spacing: -.025em; }
   h3 { font-size: 1.17rem; }
-  h4 { font-size: 1.05rem; }
+  .unit-heading h3 { font-size: 1.05rem; }
   small { font-size: .83rem; }
   button, input, select, textarea { font: inherit; }
   button, select { cursor: pointer; }
@@ -66,23 +68,23 @@
   [tabindex="-1"]:focus { outline: none; }
   [hidden], .svg-library { display: none !important; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .shell { max-width: 520px; margin-inline: auto; min-height: 100vh; min-height: 100dvh; background: var(--page); box-shadow: 0 0 50px var(--shadow); }
+  .shell { max-width: 620px; margin-inline: auto; min-height: 100vh; min-height: 100dvh; background: var(--page); box-shadow: 0 0 50px var(--shadow); }
   .inset {
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   .brand-bar { padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
   .brand { display: flex; gap: 11px; align-items: center; }
-  .brand-mark { flex: 0 0 40px; width: 40px; height: 40px; color: var(--on-blue); background: var(--blue-deep); border-radius: 11px; padding: 5px; }
+  .brand-mark { flex: 0 0 48px; width: 48px; height: 48px; color: var(--on-blue); background: var(--blue-deep); border-radius: 11px; padding: 5px; }
   .brand-name { font-size: 1.06rem; letter-spacing: -.015em; }
   .brand-locale { display: block; color: var(--muted); font-size: .78rem; line-height: 1.4; }
-  .locale { margin-inline-start: auto; padding: 4px 9px; color: var(--blue); border: 1px solid var(--line); border-radius: 6px; font-size: .75rem; font-weight: 900; letter-spacing: .06em; }
+  .locale { white-space: nowrap; margin-inline-start: auto; padding: 4px 9px; color: var(--blue); border: 1px solid var(--line); border-radius: 6px; font-size: .75rem; font-weight: 900; letter-spacing: .06em; }
   main { padding-top: 20px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   .has-nav main { padding-bottom: calc(var(--nav-height) + 22px + env(safe-area-inset-bottom, 0px)); }
   .page-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
   .date-chip, .chip { color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; background: var(--surface); font-size: .8rem; font-weight: 800; }
   .stat-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 15px; background: var(--surface); margin-bottom: 14px; }
-  .stat { min-height: 57px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 2px; }
+  .stat { min-height: 68px; min-width: 0; display: flex; flex-direction: column; text-align: center; align-items: center; justify-content: center; gap: 5px; padding: 7px 2px; }
   .stat + .stat { border-inline-start: 1px solid var(--line); }
   .stat b { display: block; line-height: 1.13; font-size: .96rem; overflow-wrap: anywhere; }
   .stat small { display: block; color: var(--muted); line-height: 1.15; font-size: .73rem; }
@@ -96,7 +98,7 @@
   .hero-primary { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 33%); align-items: end; gap: 3px; }
   .hero h2 { font-size: clamp(1.72rem, 6vw, 2.17rem); }
   .hero p { margin-top: 5px; color: var(--blue-copy); font-size: .89rem; }
-  .hero .button { margin-top: 12px; }
+  .hero .button { margin-top: 14px; }
   .hero .galo-wrap { align-self: center; margin: -2px -5px 0 -3px; }
   .hero .speech { background: var(--on-blue); color: var(--reward-ink); }
   .overline { display: block; color: var(--blue); font-size: .75rem; font-weight: 900; letter-spacing: .115em; text-transform: uppercase; margin-bottom: 5px; }
@@ -112,7 +114,7 @@
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
   @keyframes jump { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-12px) rotate(-8deg); } 72% { transform: translateY(1px) rotate(4deg); } }
   @keyframes droop { from { transform: rotate(0); } to { transform: translateY(3px) rotate(10deg); } }
-  .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px; max-width: 100%; padding: 8px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font-weight: 900; text-align: center; }
+  .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 58px; max-width: 100%; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font-weight: 900; text-align: center; }
   .button:hover:not(:disabled), .icon-btn:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
   .button:active:not(:disabled) { transform: translateY(1px); }
   .button.primary { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--on-blue); }
@@ -121,60 +123,67 @@
   .button.danger { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
   .button:disabled { background: var(--locked); color: var(--locked-ink); border-color: var(--line); box-shadow: none; }
   .wide { width: 100%; }
-  .icon { display: inline-block; flex: 0 0 auto; width: 21px; height: 21px; vertical-align: middle; }
-  .icon-btn { display: inline-grid; flex: 0 0 44px; place-items: center; padding: 0; width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--blue); }
+  .icon { display: inline-block; flex: 0 0 auto; width: 26px; height: 26px; vertical-align: middle; }
+  .icon-btn { display: inline-grid; flex: 0 0 56px; place-items: center; padding: 0; width: 56px; min-height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--blue); }
   .no-voice [data-speech-control] { display: none !important; }
-  .today-word { display: flex; align-items: center; gap: 10px; margin-top: 11px; padding: 9px 10px; min-height: 67px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; }
-  .word-mark { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 11px; color: var(--blue); background: var(--blue-soft); }
+  .today-word { display: flex; align-items: center; gap: 10px; margin-top: 11px; padding: 9px 10px; min-height: 80px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; }
+  .word-mark { display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 11px; color: var(--blue); background: var(--blue-soft); }
   .today-word .word-text { min-width: 0; flex: 1; line-height: 1.24; overflow-wrap: anywhere; }
   .today-word .overline { margin-bottom: 3px; font-size: .69rem; }
   .today-word .translation { font-size: .82rem; }
   .muted, .translation { color: var(--muted); }
   .week { margin-top: 14px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
   .week-day { display: grid; justify-items: center; gap: 3px; color: var(--muted); font-size: .73rem; font-weight: 800; }
-  .week-dot { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--locked); color: var(--locked-ink); border: 1px solid var(--line); line-height: 1; }
+  .week-dot { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--locked); color: var(--locked-ink); border: 1px solid var(--line); line-height: 1; }
   .week-dot.some { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
   .week-dot.met { background: var(--reward); color: var(--reward-ink); border-color: var(--reward-edge); }
   .week-day.today .week-dot { outline: 1px solid var(--blue); outline-offset: 2px; }
   .path-title { display: flex; align-items: center; gap: 10px; margin: 24px 0 12px; }
   .path-title::after { content: ""; height: 1px; background: var(--line); flex: 1; }
   .unit-heading { display: flex; align-items: center; gap: 10px; padding: 10px 11px; background: var(--blue-soft); border: 1px solid var(--line); border-radius: 13px; }
-  .unit-heading .tile { width: 34px; height: 34px; flex: 0 0 34px; color: var(--blue); }
+  .unit-heading .tile { width: 42px; height: 42px; flex: 0 0 42px; color: var(--blue); }
   .unit-heading p { color: var(--muted); font-size: .79rem; margin-top: 2px; }
-  .section { margin-bottom: 12px; }
-  .section summary { list-style: none; cursor: pointer; }
-  .section summary::-webkit-details-marker { display: none; }
-  .section-card { padding: 14px 15px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
-  .section[open] > .section-card { background: var(--blue-deep); border-color: var(--tile); color: var(--on-blue); margin-bottom: 12px; }
-  .section-card p { color: var(--muted); font-size: .85rem; margin-top: 2px; }
-  .section[open] > .section-card :is(p, .overline) { color: var(--blue-copy); }
+  .section-card { display: block; width: 100%; text-align: start; padding: 14px 15px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+  .section-card b { display: block; font: 700 1.17rem/1.08 Outfit, system-ui, sans-serif; }
+  .section-card .section-text { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; }
+  .section-card.now .overline { display: flex; justify-content: space-between; gap: 6px; }
+  .section-card.now { background: var(--blue-deep); border-color: var(--tile); color: var(--on-blue); }
+  .section-card.now :is(.section-text, .overline) { color: var(--blue-copy); }
+  .section-card.next { border-style: dashed; }
+  .section-card.next :is(b, .overline) { color: var(--muted); }
+  .section-card.next .overline { display: flex; align-items: center; gap: 6px; }
+  .section-card.next .icon { width: 15px; height: 15px; }
   .section-progress { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
   .section-progress progress { flex: 1; min-width: 0; }
   .unit { margin-bottom: 9px; }
+  .unit summary { list-style: none; cursor: pointer; }
+  .unit summary::-webkit-details-marker { display: none; }
+  .unit[open] > .unit-heading { position: sticky; z-index: 2; top: env(safe-area-inset-top, 0px); }
+  .past > .unit { margin: 9px 0 0 12px; }
   .unit-heading > div { flex: 1; min-width: 0; }
   .unit-path { position: relative; isolation: isolate; padding: 19px 0 16px; list-style: none; margin: 0; }
-  .path-row { height: 100px; display: grid; justify-items: center; align-content: start; position: relative; }
-  .path-row:last-child { height: auto; min-height: 88px; }
-  .path-row .path-connector { position: absolute; z-index: -1; left: calc(50% - 104px); top: 31px; width: 208px; height: 100px; overflow: visible; color: var(--tile); }
+  .path-row { height: 136px; display: grid; justify-items: center; align-content: start; position: relative; }
+  .path-row:last-child { height: auto; min-height: 120px; }
+  .path-row .path-connector { position: absolute; z-index: -1; left: calc(50% - 104px); top: 40px; width: 208px; height: 136px; overflow: visible; color: var(--tile); }
   .path-row:last-child .path-connector { display: none; }
-  .lesson-node { position: relative; margin-inline: auto; transform: translateX(var(--offset)); display: grid; justify-items: center; justify-content: center; gap: 0; width: min(170px, 49%); min-height: 74px; padding: 0; background: none; border: 0; text-align: center; }
-  .lesson-orb { position: relative; display: grid; place-items: center; width: 56px; aspect-ratio: 1; margin-bottom: 3px; border: 2px solid var(--tile); border-radius: 50%; background: var(--surface); box-shadow: 0 3px 0 var(--track); color: var(--blue); font-size: 1.51rem; }
+  .lesson-node { position: relative; margin-inline: auto; transform: translateX(var(--offset)); display: grid; justify-items: center; justify-content: center; gap: 0; width: min(200px, 54%); min-height: 100px; padding: 0; background: none; border: 0; text-align: center; }
+  .lesson-orb { position: relative; display: grid; place-items: center; width: 76px; aspect-ratio: 1; margin-bottom: 3px; border: 2px solid var(--tile); border-radius: 50%; background: var(--surface); box-shadow: 0 3px 0 var(--track); color: var(--blue); font-size: 1.75rem; }
   .lesson-node.current .lesson-orb { background: var(--blue-deep); color: var(--on-blue); border-color: var(--tile); box-shadow: 0 3px 0 var(--tile); animation: pulse 2.8s ease-in-out infinite; }
   .lesson-node.complete .lesson-orb { background: var(--reward-soft); border-color: var(--reward-edge); box-shadow: 0 3px 0 var(--reward-edge); }
   .lesson-node:disabled { color: var(--locked-ink); }
   .lesson-node:disabled .lesson-orb { background: var(--locked); border-color: var(--line); }
   .lesson-node:disabled .lesson-orb > span:first-child { opacity: .55; filter: saturate(.25); }
-  .lesson-lock { position: absolute; display: grid; place-items: center; bottom: -1px; right: -4px; border: 1px solid var(--line); background: var(--surface); border-radius: 50%; width: 21px; height: 21px; }
-  .lesson-lock .icon { width: 12px; height: 12px; }
+  .lesson-lock { position: absolute; display: grid; place-items: center; bottom: -1px; right: -4px; border: 1px solid var(--line); background: var(--surface); border-radius: 50%; width: 26px; height: 26px; }
+  .lesson-lock .icon { width: 15px; height: 15px; }
   .lesson-label { position: relative; border-radius: 5px; padding: 0 3px; background: var(--page); line-height: 1.22; font-weight: 900; font-size: .82rem; overflow-wrap: anywhere; }
-  .start-flag { position: absolute; z-index: 1; top: 14px; left: calc(50% + 34px); padding: 4px 7px; background: var(--reward); color: var(--reward-ink); border-radius: 6px; font-size: .66rem; letter-spacing: .05em; font-weight: 900; }
+  .start-flag { position: absolute; z-index: 1; top: 22px; left: calc(50% + 44px); padding: 4px 7px; background: var(--reward); color: var(--reward-ink); border-radius: 6px; font-size: .66rem; letter-spacing: .05em; font-weight: 900; }
   .start-flag::before { content: ""; position: absolute; top: 8px; left: -3px; width: 7px; height: 7px; transform: rotate(45deg); background: inherit; }
   @keyframes pulse { 0%, 100% { outline: 0 solid var(--tile); outline-offset: 2px; } 55% { outline: 2px solid var(--tile); outline-offset: 4px; } }
   .stars { color: var(--gold); letter-spacing: .095em; white-space: nowrap; }
   .star-off { color: var(--locked-ink); }
   .lesson-node .stars { font-size: .75rem; line-height: 1.13; }
-  .bottom-nav { position: fixed; z-index: 4; inset: auto 0 0; max-width: 520px; margin-inline: auto; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; min-height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px)); padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
-  .nav-btn { display: grid; justify-items: center; gap: 1px; min-height: 49px; padding: 5px; margin: 0 3px; color: var(--muted); border: 1px solid transparent; border-radius: 12px; background: none; font-size: .78rem; font-weight: 900; }
+  .bottom-nav { position: fixed; z-index: 4; inset: auto 0 0; max-width: 620px; margin-inline: auto; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; min-height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px)); padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
+  .nav-btn { display: grid; justify-items: center; gap: 1px; min-height: 66px; padding: 5px; margin: 0 3px; color: var(--muted); border: 1px solid transparent; border-radius: 12px; background: none; font-size: .78rem; font-weight: 900; }
   .nav-btn[aria-current="page"] { color: var(--blue); background: var(--blue-soft); border-color: var(--line); }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 15px; }
   .stack { display: grid; gap: 13px; }
@@ -189,14 +198,14 @@
   .intro-actions { margin-top: 15px; }
   .session-head { display: flex; align-items: center; gap: 10px; }
   .session-head .session-heart { white-space: nowrap; font-weight: 900; }
-  progress { display: block; width: 100%; height: 10px; border: 0; border-radius: 20px; overflow: hidden; color: var(--blue); background: var(--track); appearance: none; }
+  progress { display: block; width: 100%; height: 14px; border: 0; border-radius: 20px; overflow: hidden; color: var(--blue); background: var(--track); appearance: none; }
   progress::-webkit-progress-bar { background: var(--track); }
   progress::-webkit-progress-value { background: var(--blue); border-radius: 20px; }
   progress::-moz-progress-bar { background: var(--blue); border-radius: 20px; }
   .session-track { flex: 1; min-width: 0; }
   .session-track small { display: block; color: var(--muted); margin-bottom: 3px; }
-  .exercise-game { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
-  .exercise-game.has-feedback { padding-bottom: calc(205px + env(safe-area-inset-bottom, 0px)); }
+  .exercise-game { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  .exercise-game.has-feedback { padding-bottom: calc(320px + env(safe-area-inset-bottom, 0px)); }
   .exercise-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin: 22px 0 13px; }
   .exercise-heading h1 { font-size: clamp(1.62rem, 6.3vw, 2.13rem); letter-spacing: -.035em; }
   .combo { align-self: center; flex-shrink: 0; padding: 3px 7px; color: var(--gold); background: var(--reward-soft); border-radius: 8px; font-size: .76rem; font-weight: 900; }
@@ -204,28 +213,28 @@
   .prompt-card p { font-size: clamp(1.13rem, 4.9vw, 1.45rem); font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; }
   .prompt-card small { display: block; margin-top: 5px; }
   .blank { display: inline-block; color: var(--blue); min-width: 2.2em; letter-spacing: .08em; text-align: center; }
-  .choice-grid, .match-grid { display: grid; gap: 8px; }
-  .choice, .match-tile, .word-tile { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 8px 10px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 800; overflow-wrap: anywhere; }
+  .choice-grid, .match-grid { display: grid; gap: 11px; }
+  .choice, .match-tile, .word-tile { display: flex; min-height: 62px; align-items: center; gap: 8px; padding: 10px 14px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 800; overflow-wrap: anywhere; }
   .choice { width: 100%; }
-  .choice-bullet { flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--tile); }
+  .choice-bullet { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--tile); }
   .choice[aria-pressed="true"], .match-tile[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
   .choice[aria-pressed="true"] .choice-bullet { background: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 3px var(--blue-soft); }
   .choice-emoji { flex-shrink: 0; font-size: 1.18rem; }
   .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .match-column { display: grid; gap: 7px; }
+  .match-column { display: grid; gap: 10px; }
   .match-column .overline { margin-bottom: 0; }
-  .match-tile { width: 100%; min-height: 51px; font-size: .93rem; }
+  .match-tile { width: 100%; min-height: 64px; font-size: .93rem; }
   .match-tile.paired { color: var(--good); background: var(--good-bg); border-color: var(--good); }
   .match-tile.flash { color: var(--bad); background: var(--bad-bg); border-color: var(--bad); animation: bump .24s ease-out; }
   @keyframes bump { 30% { transform: translateX(-3px); } 65% { transform: translateX(3px); } }
-  .listen-controls, .tile-bank { display: flex; flex-wrap: wrap; gap: 7px; }
+  .listen-controls, .tile-bank { display: flex; flex-wrap: wrap; gap: 10px; }
   .tile-bank { align-items: flex-start; }
-  .sentence-slots { min-height: 67px; padding: 8px; background: var(--blue-soft); border: 1px dashed var(--tile); border-radius: 12px; margin-bottom: 11px; }
+  .sentence-slots { min-height: 78px; padding: 8px; background: var(--blue-soft); border: 1px dashed var(--tile); border-radius: 12px; margin-bottom: 11px; }
   .sentence-slots .muted { align-self: center; padding: 4px; font-size: .88rem; }
-  .word-tile { min-height: 44px; }
-  .text-field, select { min-width: 0; min-height: 46px; width: 100%; padding: 8px 11px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 11px; }
+  .word-tile { min-height: 56px; }
+  .text-field, select { min-width: 0; min-height: 58px; width: 100%; padding: 8px 11px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 11px; }
   .field-label { display: block; margin-bottom: 4px; font-weight: 900; }
-  .sticky-actions { position: fixed; z-index: 5; inset: auto 0 0; max-width: 520px; margin-inline: auto; background: var(--surface); border-top: 1px solid var(--line); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -3px 15px var(--shadow); }
+  .sticky-actions { position: fixed; z-index: 5; inset: auto 0 0; max-width: 620px; margin-inline: auto; background: var(--surface); border-top: 1px solid var(--line); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -3px 15px var(--shadow); }
   .feedback { display: grid; grid-template-columns: minmax(0, 1fr) 74px; align-items: center; gap: 4px 8px; border-radius: 18px 18px 0 0; }
   .feedback .button { grid-column: 1 / -1; }
   .feedback p { overflow-wrap: anywhere; }
@@ -233,7 +242,7 @@
   .feedback.bad { color: var(--bad); background: var(--bad-bg); }
   .feedback .galo { width: 65px; }
   .feedback .speech { font-size: .66rem; padding: 3px 5px; background: var(--surface); }
-  dialog { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 520px; max-height: 94%; border: 1px solid var(--line); border-radius: 22px 22px 0 0; background: var(--surface); color: var(--ink); padding-top: 18px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  dialog { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 620px; max-height: 94%; border: 1px solid var(--line); border-radius: 22px 22px 0 0; background: var(--surface); color: var(--ink); padding-top: 18px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   dialog::backdrop { background: var(--shade); }
   .dialog-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
   .result-hero .galo { width: 121px; }
@@ -248,8 +257,9 @@
   .goal-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .goal-line b { white-space: nowrap; font-size: .85rem; }
   .confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
-  .word-filter { display: flex; gap: 8px; align-items: stretch; margin-bottom: 13px; }
-  .word-filter .button { flex-shrink: 0; }
+  .word-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 13px; }
+  .word-filter .text-field { flex: 1 1 210px; }
+  .word-filter .button { flex: 1 0 auto; }
   .word-filter .button[aria-pressed="true"] { color: var(--blue); border-color: var(--blue); background: var(--blue-soft); }
   .word-group h2 { margin: 14px 0 7px; }
   .word-row { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-bottom: 1px solid var(--line); }
@@ -287,10 +297,10 @@
   textarea.text-field { resize: vertical; line-height: 1.5; }
   .feedback { max-height: 75%; overflow-y: auto; }
   .tips { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
-  .accent-keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .accent-keys .key { min-width: 44px; justify-content: center; font-size: 1.05rem; }
+  .accent-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .accent-keys .key { min-width: 52px; justify-content: center; font-size: 1.05rem; }
   .board { list-style: none; margin: 0; padding: 4px 12px; }
-  .board-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 48px; border-bottom: 1px solid var(--line); }
+  .board-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 60px; border-bottom: 1px solid var(--line); }
   .board-row:last-child { border: 0; }
   .board-row.me { margin: 0 -8px; padding: 0 8px; border-radius: 10px; background: var(--reward-soft); color: var(--gold); }
   .board-rank { text-align: center; font-weight: 900; color: var(--muted); }
@@ -298,7 +308,7 @@
   .board-xp { font-weight: 900; white-space: nowrap; }
   .speed-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--muted); font-weight: 900; }
   .speed-bar b { color: var(--gold); font-size: 1.2rem; }
-  .tile-bank.letters .word-tile { min-width: 44px; justify-content: center; font-size: 1.15rem; text-transform: lowercase; }
+  .tile-bank.letters .word-tile { min-width: 56px; justify-content: center; font-size: 1.15rem; text-transform: lowercase; }
   .exercise-game .panel + .choice-grid, .exercise-game .panel + .tile-bank { margin-top: 2px; }
   @media (min-width: 475px) {
     .inset { padding-left: max(23px, env(safe-area-inset-left, 0px)); padding-right: max(23px, env(safe-area-inset-right, 0px)); }
@@ -633,10 +643,17 @@
       return groups.flatMap(group => group.lessons).filter(isUnlocked).map(lesson => lesson.id).join();
     };
     try {
-      assert(open() === "x1,y1", "Every section starts open at its first lesson");
-      assert(open("x1") === "x1,x2,x3,y1", "A review never blocks, and one section doesn't open another");
-      assert(open("y2") === "x1,y1,y2", "Finishing ahead opens only that section's earlier lessons");
+      assert(open() === "x1", "Only the first section starts open");
+      assert(open("x1") === "x1,x2,x3", "A review never blocks, and a started section doesn't open the next");
+      assert(open("x1", "x3") === "x1,x2,x3,y1", "A finished section opens the next one, without its review");
+      assert(open("y2") === "x1,y1,y2", "A section started before stays open");
       sections = groups;
+      assert(homeSection("t2") === groups[1] && homeSection("t1") === groups[0], "An open section can be picked");
+      open("x1", "x3");
+      assert(homeSection("") === groups[1], "A finished section moves on to the next");
+      open();
+      assert(homeSection("t2") === groups[0], "A locked section is never shown");
+      open("y2");
       assert(lastSection("t2") === groups[1], "The section of the last finished lesson is shown open");
       state = freshState();
       assert(lastSection("t2") === groups[0], "A reset starts at the first section again");
@@ -648,7 +665,8 @@
   let state = loadLocal();
   let units = [];
   let sections = []; // chapters of the home path: { id, title, subtitle, units, lessons }
-  const opened = new Map(); // section/unit id → open or closed by the player (until the page reloads)
+  let pickedSection = ""; // section chosen in the section list, until the next finished lesson
+  const opened = new Map(); // unit id → open or closed by the player (until the page reloads)
   let lessons = [];
   let courseItems = [];
   let lessonById = new Map();
@@ -752,6 +770,7 @@
     updateBestStreak(state);
     saveLocal();
     if (view === "home" || (view === "welcome" && state.settings.name)) { if (view === "welcome") view = "home"; refreshView(); }
+    if (view === "sections") refreshView();
     if (view === "words") renderWordList();
     if (view === "profile" && !dialog.open) refreshView();
     if ((view === "intro" || view === "hearts") && !dialog.open) refreshView();
@@ -1004,11 +1023,18 @@
     return lesson.items.every(item => get(state.items, item.id)?.seen) ? { done: true, stars: 0 } : saved;
   }
 
+  // A section opens when the one before it is finished. One already started stays open, also when a new class is
+  // added to an earlier section.
+  function sectionOpen({ previous, lessons: own }) {
+    return !previous || own.some(lesson => lessonProgress(lesson)?.done) ||
+      previous.lessons.every(lesson => lesson.review || lessonProgress(lesson)?.done);
+  }
+
   function isUnlocked(lesson) {
-    // Each section is its own path: its first lesson is always open, so a learner can start any section.
     const path = lesson.section.lessons;
     const at = path.indexOf(lesson);
-    if (at === 0 || lessonProgress(lesson)?.done) return true;
+    if (lessonProgress(lesson)?.done) return true;
+    if (at === 0) return sectionOpen(lesson.section);
     // Everything up to the furthest finished lesson stays open, so lessons added or moved in front of a
     // learner (course rebalanced) are gaps to fill, never walls in front of lessons that were open before.
     if (path.some((l, i) => i > at && get(state.lessons, l.id)?.done)) return true;
@@ -1060,7 +1086,9 @@
       section.lessons.push(...unit.lessons);
       for (const lesson of unit.lessons) lesson.section = section;
     }
-    return groups.filter(section => section.units.length);
+    const used = groups.filter(section => section.units.length);
+    used.forEach((section, i) => { section.previous = used[i - 1]; });
+    return used;
   }
 
   async function loadCourse() {
@@ -1383,7 +1411,7 @@
     try { return localStorage.getItem(SECTION_KEY); } catch { return null; }
   }
 
-  // The section shown open: where the last lesson was finished (lessons mix in words of other sections, so the
+  // Where the player is: where the last lesson was finished (lessons mix in words of other sections, so the
   // newest word is only a fallback, e.g. on another device), or the first one for a new player.
   function lastSection(id = savedSection()) {
     const saved = sections.find(section => section.id === id);
@@ -1395,6 +1423,14 @@
       if (at > time) { time = at; last = item; }
     }
     return last ? lessonById.get(last.lessonId).section : sections[0];
+  }
+
+  // The one section the home path shows: the picked one, else where the player is, or the next unfinished one after it.
+  function homeSection(picked = pickedSection) {
+    const chosen = sections.find(section => section.id === picked && sectionOpen(section));
+    if (chosen) return chosen;
+    const at = lastSection();
+    return [...sections.slice(sections.indexOf(at)), ...sections].find(section => sectionOpen(section) && currentLesson(section)) || at;
   }
 
   // ---------- navigation ----------
@@ -1417,11 +1453,11 @@
     const active = document.activeElement;
     let keep = "";
     if (!focus && active && active !== document.body && app.contains(active)) {
-      const k = ["action", "nav", "lesson", "speak"].find(name => active.dataset?.[name] !== undefined);
+      const k = ["action", "nav", "section", "lesson", "speak"].find(name => active.dataset?.[name] !== undefined);
       keep = k ? `[data-${k}="${CSS.escape(active.dataset[k])}"]` : active.id ? `#${CSS.escape(active.id)}` : "";
     }
     const render = {
-      loading: renderLoading, error: renderError, home: renderHome, words: renderWords, profile: renderProfile,
+      loading: renderLoading, error: renderError, home: renderHome, sections: renderSections, words: renderWords, profile: renderProfile,
       intro: renderIntro, exercise: () => renderExercise(true), result: renderResult, hearts: renderHearts, welcome: renderWelcome, board: renderBoard
     }[view];
     render();
@@ -1488,7 +1524,7 @@
     const nextOffset = OFFSETS[(lesson.index + 1) % OFFSETS.length];
     const label = `${lesson.title}${done ? `, completed, ${progress.stars} stars` : unlocked ? "" : ", locked"}`;
     return `<li class="path-row">
-      <svg class="path-connector" viewBox="0 0 208 100" aria-hidden="true"><path d="M${104 + offset} 0 C ${104 + offset} 50, ${104 + nextOffset} 50, ${104 + nextOffset} 100" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+      <svg class="path-connector" viewBox="0 0 208 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${104 + offset} 0 C ${104 + offset} 50, ${104 + nextOffset} 50, ${104 + nextOffset} 100" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
       <button class="lesson-node${done ? " complete" : ""}${current ? " current" : ""}" type="button" data-lesson="${escapeHtml(lesson.id)}" style="--offset:${offset}px" aria-label="${escapeHtml(label)}"${unlocked ? "" : " disabled"}>
         <span class="lesson-orb"><span aria-hidden="true">${escapeHtml(lesson.icon || "📘")}</span>${unlocked ? "" : `<span class="lesson-lock">${icon("lock")}</span>`}</span>
         <span class="lesson-label" lang="pt-PT">${escapeHtml(lesson.title)}</span>${done ? starsHtml(progress.stars) : ""}
@@ -1508,20 +1544,47 @@
     const open = opened.get(unit.id) ?? unit.lessons.includes(next);
     return `<details class="unit" data-fold="${id}"${open ? " open" : ""}>
       <summary class="unit-heading" id="unit-${id}"><svg class="tile" aria-hidden="true"><use href="#i-tile"/></svg><div>
-        <h4 lang="pt-PT">${escapeHtml(unit.title)}</h4><p>${escapeHtml(unit.subtitle || "")}</p></div>
+        <h3 lang="pt-PT">${escapeHtml(unit.title)}</h3><p>${escapeHtml(unit.subtitle || "")}</p></div>
         <span class="chip fold-count"><span aria-hidden="true">${done === total ? "✓" : `${done}/${total}`}</span><span class="sr-only">${label}</span></span></summary>
       <ol class="unit-path">${unit.lessons.map(lesson => lessonNode(lesson, next)).join("")}</ol></details>`;
   }
 
-  function sectionPath(section, number, last) {
-    const id = escapeHtml(section.id);
+  function sectionCard(section, attrs, more = "") {
     const { done, total, label } = doneCount(section.lessons);
+    return `<button type="button" ${attrs}><span class="overline">Section ${sections.indexOf(section) + 1}${more}</span>
+      <b lang="pt-PT">${escapeHtml(section.title)}</b><span class="section-text">${escapeHtml(section.subtitle || "")}</span>
+      <span class="section-progress"><progress max="${total}" value="${done}" aria-hidden="true"></progress><small aria-hidden="true">${done}/${total}</small><span class="sr-only">${label}</span></span></button>`;
+  }
+
+  function lockedCard(kicker, { title, subtitle }, hint) {
+    return `<div class="section-card next"><span class="overline">${icon("lock")} ${kicker}</span><b lang="pt-PT">${escapeHtml(title)}</b>
+      <span class="section-text">${escapeHtml(subtitle || "")}</span><span class="section-text">${hint}</span></div>`;
+  }
+
+  // Finished units are folded away, the current one is open, only the next one is announced; later ones stay hidden.
+  function sectionPath(section) {
     const next = currentLesson(section);
-    return `<details class="section" data-fold="${id}"${opened.get(section.id) ?? section === last ? " open" : ""}>
-      <summary class="section-card" id="section-${id}"><span class="overline">Section ${number}</span>
-        <h3 lang="pt-PT">${escapeHtml(section.title)}</h3><p>${escapeHtml(section.subtitle || "")}</p>
-        <span class="section-progress"><progress max="${total}" value="${done}" aria-label="${label}"></progress><small aria-hidden="true">${done}/${total}</small></span></summary>
-      ${section.units.map(unit => unitPath(unit, next)).join("")}</details>`;
+    const reached = section.units.filter(unit => unit.lessons.some(isUnlocked));
+    const now = next ? reached.findIndex(unit => unit.lessons.includes(next)) : reached.length;
+    const past = reached.slice(0, now);
+    const key = `past-${section.id}`;
+    const hidden = section.units.find(unit => !reached.includes(unit));
+    const after = sections[sections.indexOf(section) + 1];
+    return `${past.length ? `<details class="unit past" data-fold="${escapeHtml(key)}"${opened.get(key) ?? !next ? " open" : ""}>
+        <summary class="section-card"><b>✓ ${past.length} finished unit${past.length === 1 ? "" : "s"}</b><span class="section-text">Open to practise again</span></summary>
+        ${past.map(unit => unitPath(unit, next)).join("")}</details>` : ""}
+      ${reached.slice(now).map(unit => unitPath(unit, next)).join("")}
+      ${hidden ? lockedCard("Up next", hidden, "Finish the lessons above to open it")
+        : !after ? "" : sectionOpen(after) ? sectionCard(after, `class="section-card" data-section="${escapeHtml(after.id)}"`)
+        : lockedCard("Up next", after, "Finish this section to open it")}`;
+  }
+
+  function renderSections() {
+    const shown = homeSection();
+    screen.innerHTML = `<div class="section-top"><button class="icon-btn" type="button" data-nav="home" aria-label="Back to lessons">${icon("close")}</button><h1>Sections</h1></div>
+      ${sections.map((section, i) => sectionOpen(section)
+        ? sectionCard(section, `class="section-card${section === shown ? " now" : ""}" data-section="${escapeHtml(section.id)}"${section === shown ? ' aria-current="true"' : ""}`)
+        : lockedCard(`Section ${i + 1}`, section, `Finish section ${i} to open it`)).join("")}`;
   }
 
   function renderHome() {
@@ -1532,8 +1595,8 @@
     const goal = state.settings.goal;
     const xp = todayXp();
     const word = learned.length ? wordOfDay(learned) : null;
-    const last = lastSection();
-    const current = currentLesson(last);
+    const section = homeSection();
+    const current = currentLesson(section);
     const title = pool.length ? (due ? `${due} word${due === 1 ? "" : "s"} to review` : "Keep your words fresh") : "Start your first lesson";
     const text = pool.length
       ? `10 quick exercises from what you've learned. ${xp >= goal ? "Today's goal is done. Extra practice still counts." : `${goal - xp} XP to today's goal.`}`
@@ -1556,7 +1619,8 @@
       </section>
       ${weekStrip()}
       <div class="path-title"><h2>Your lessons</h2></div>
-      ${sections.map((section, i) => sectionPath(section, i + 1, last)).join("")}`;
+      ${sectionCard(section, 'class="section-card now" data-nav="sections"', "<span>All sections ›</span>")}
+      ${sectionPath(section)}`;
   }
 
   function renderIntro() {
@@ -2581,6 +2645,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     if (s.mode === "lesson") {
       const old = get(state.lessons, s.lesson.id) || { best: 0, stars: 0, done: false };
       state.lessons[s.lesson.id] = { best: Math.max(old.best, acc), stars: Math.max(old.stars, stars), done: true };
+      pickedSection = ""; // the path follows the player again
       try { localStorage.setItem(SECTION_KEY, s.lesson.section.id); } catch { /* private mode */ }
     } else {
       regenerate(now);
@@ -2657,6 +2722,14 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     if (!button || button.disabled) return;
     const d = button.dataset;
     if (d.nav) { session = null; go(d.nav); if (d.nav === "board") loadBoard(); return; }
+    if (d.section) {
+      pickedSection = d.section;
+      go("home");
+      const card = screen.querySelector(".section-card");
+      card.scrollIntoView();
+      card.focus({ preventScroll: true });
+      return;
+    }
     if (d.lesson) { const l = lessonById.get(d.lesson); if (l && isUnlocked(l)) { introLesson = l; go(outOfHearts() ? "hearts" : "intro"); } return; }
     if (d.speak) { speak(d.speak, d.slow === "1"); return; }
     if (session && view === "exercise") {
