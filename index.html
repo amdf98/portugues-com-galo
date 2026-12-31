@@ -182,8 +182,8 @@
   .stars { color: var(--gold); letter-spacing: .095em; white-space: nowrap; }
   .star-off { color: var(--locked-ink); }
   .lesson-node .stars { font-size: .75rem; line-height: 1.13; }
-  .bottom-nav { position: fixed; z-index: 4; inset: auto 0 0; max-width: 620px; margin-inline: auto; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; min-height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px)); padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
-  .nav-btn { display: grid; justify-items: center; gap: 1px; min-height: 66px; padding: 5px; margin: 0 3px; color: var(--muted); border: 1px solid transparent; border-radius: 12px; background: none; font-size: .78rem; font-weight: 900; }
+  .bottom-nav { position: fixed; z-index: 4; inset: auto 0 0; max-width: 620px; margin-inline: auto; display: flex; align-items: center; min-height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px)); padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
+  .nav-btn { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 1px; min-height: 66px; padding: 5px 0; margin: 0 2px; color: var(--muted); border: 1px solid transparent; border-radius: 12px; background: none; font-size: min(.7rem, 3.8vw); font-weight: 900; }
   .nav-btn[aria-current="page"] { color: var(--blue); background: var(--blue-soft); border-color: var(--line); }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 15px; }
   .stack { display: grid; gap: 13px; }
@@ -310,6 +310,23 @@
   .speed-bar b { color: var(--gold); font-size: 1.2rem; }
   .tile-bank.letters .word-tile { min-width: 56px; justify-content: center; font-size: 1.15rem; text-transform: lowercase; }
   .exercise-game .panel + .choice-grid, .exercise-game .panel + .tile-bank { margin-top: 2px; }
+  button.stat { border: 0; background: none; }
+  .boost-chip { width: fit-content; margin: 0 auto 14px; padding: 5px 14px; border-radius: 999px; background: var(--reward); color: var(--reward-ink); font-weight: 900; }
+  .quest { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 76px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .quest:last-child { border: 0; }
+  .quest-icon { font-size: 1.7rem; text-align: center; }
+  .quest b { display: block; line-height: 1.25; margin-bottom: 6px; }
+  .quest small { color: var(--muted); }
+  .chest { min-width: 58px; min-height: 58px; border: 1px solid var(--line); border-radius: 14px; background: var(--locked); font-size: 1.6rem; }
+  .chest:disabled { opacity: .55; }
+  .chest.ready { background: var(--reward); border-color: var(--reward-edge); animation: pulse 1.6s ease-in-out infinite; }
+  .hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 11px; }
+  .hub-card { display: grid; align-content: center; gap: 3px; min-height: 104px; padding: 12px 14px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 17px; }
+  .hub-card span { font-size: 1.6rem; line-height: 1.2; }
+  .hub-card small { color: var(--muted); }
+  .hub-card:disabled { background: var(--locked); color: var(--locked-ink); }
+  .big-flame { font-size: 5rem; line-height: 1.1; }
+  .lesson-node.legend .lesson-orb { background: var(--reward); border-color: var(--reward-edge); box-shadow: 0 3px 0 var(--reward-edge); }
   @media (min-width: 475px) {
     .inset { padding-left: max(23px, env(safe-area-inset-left, 0px)); padding-right: max(23px, env(safe-area-inset-right, 0px)); }
     .hero { padding: 19px; }
@@ -327,6 +344,7 @@
   </symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Zm6 10v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15M5 8h4m-4 4h4m6-4h4m-4 4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.9-5.2 2.9 1-5.9-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0Zm0 2H3v1a4 4 0 0 0 4 4m10-5h4v1a4 4 0 0 1-4 4m-5 3v4m-4 3h8l-1-3H9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -432,11 +450,49 @@
     return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12);
   }
 
+  const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
+  const FREEZE_MAX = 2;
+  const BOOST_MS = 15 * 60_000;
+  const LEGEND_LIVES = 3;
+  const PRICES = { freeze: 50, boost: 30, hearts: 60 };
+  const QUEST_GEMS = 10;
+  const UNIT_GEMS = 20;
+  const COUNTERS = ["lessons", "correct", "combo", "perfect", "practice"]; // what one day's quests count
+  // Gems are kept as earned and spent totals, so merging two devices never brings spent gems back.
+  // Freezes work the same way: bought is a growing total and frozen lists the missed days they covered.
+  // claimed: rewards that are paid once (units).
+  const freshGame = () => ({ earned: 0, spent: 0, bought: 0, boughtDay: "", boostUntil: 0, frozen: {}, claimed: {}, quests: freshQuests("") });
+  const freshQuests = (day) => ({ day, ...Object.fromEntries(COUNTERS.map(name => [name, 0])), opened: {} });
+  const flags = (value) => Object.fromEntries(Object.entries(record(value)).filter(([, on]) => on === true));
+
+  function readGame(value) {
+    const g = record(value);
+    const q = record(g.quests);
+    const day = DAY_KEY.test(q.day) ? q.day : "";
+    const earned = count(g.earned);
+    return { earned, spent: Math.min(count(g.spent), earned), bought: count(g.bought), boughtDay: DAY_KEY.test(g.boughtDay) ? g.boughtDay : "",
+      boostUntil: Math.min(count(g.boostUntil), Date.now() + BOOST_MS), // a wrong clock can't make a boost endless
+      frozen: flags(g.frozen), claimed: flags(g.claimed),
+      quests: { day, ...Object.fromEntries(COUNTERS.map(name => [name, count(q[name])])), opened: flags(q.opened) } };
+  }
+
+  // shortcut: gems earned or spent on two offline devices merge as the larger total, not the sum (like same-day XP).
+  function mergeGame(newer, older) {
+    const [a, b] = [newer.quests, older.quests];
+    const quests = a.day === b.day
+      ? { day: a.day, ...Object.fromEntries(COUNTERS.map(name => [name, Math.max(a[name], b[name])])), opened: { ...b.opened, ...a.opened } }
+      : copy(a.day > b.day ? a : b);
+    return { earned: Math.max(newer.earned, older.earned), spent: Math.max(newer.spent, older.spent),
+      bought: Math.max(newer.bought, older.bought), boughtDay: newer.boughtDay > older.boughtDay ? newer.boughtDay : older.boughtDay,
+      boostUntil: Math.max(newer.boostUntil, older.boostUntil), frozen: { ...older.frozen, ...newer.frozen },
+      claimed: { ...older.claimed, ...newer.claimed }, quests };
+  }
+
   function freshState() {
     return {
       v: 1, items: {}, lessons: {}, xpByDay: {}, hearts: 5, heartsAt: 0,
       settings: { goal: 20, sound: true, speed: 1, lead: 0.7, name: "", lang: "en", board: false }, bestStreak: 0, updatedAt: 0,
-      goalDays: {}, resetAt: 0
+      goalDays: {}, resetAt: 0, game: freshGame()
     };
   }
 
@@ -467,7 +523,8 @@
     clean.items = Object.fromEntries(Object.entries(record(value.items)).map(([id, entry]) => [id, itemState(entry)]));
     clean.lessons = Object.fromEntries(Object.entries(record(value.lessons)).map(([id, entry]) => {
       const lesson = record(entry);
-      return [id, { best: clamp(count(lesson.best), 0, 100), stars: clamp(count(lesson.stars), 0, 3), done: lesson.done === true }];
+      return [id, { best: clamp(count(lesson.best), 0, 100), stars: clamp(count(lesson.stars), 0, 3), done: lesson.done === true,
+        ...(lesson.legend === true ? { legend: true } : {}) }];
     }));
     clean.xpByDay = Object.fromEntries(Object.entries(record(value.xpByDay))
       .filter(([day]) => /^\d{4}-\d{2}-\d{2}$/.test(day)).map(([day, xp]) => [day, count(xp)]));
@@ -488,6 +545,7 @@
     clean.bestStreak = count(value.bestStreak);
     clean.updatedAt = count(value.updatedAt);
     clean.resetAt = count(value.resetAt);
+    clean.game = readGame(value.game);
     return clean;
   }
 
@@ -517,8 +575,10 @@
     merged.lessons = Object.fromEntries([...new Set([...Object.keys(local.lessons), ...Object.keys(remote.lessons)])].map(id => {
       const a = get(local.lessons, id) || {};
       const b = get(remote.lessons, id) || {};
-      return [id, { best: Math.max(a.best || 0, b.best || 0), stars: Math.max(a.stars || 0, b.stars || 0), done: Boolean(a.done || b.done) }];
+      return [id, { best: Math.max(a.best || 0, b.best || 0), stars: Math.max(a.stars || 0, b.stars || 0), done: Boolean(a.done || b.done),
+        ...(a.legend || b.legend ? { legend: true } : {}) }];
     }));
+    merged.game = mergeGame(newer.game, (newer === local ? remote : local).game);
     // shortcut: same-day XP from two devices that were both offline merges as the max, not the sum; store XP per device if that matters.
     merged.xpByDay = Object.fromEntries([...new Set([...Object.keys(local.xpByDay), ...Object.keys(remote.xpByDay)])]
       .map(day => [day, Math.max(local.xpByDay[day] || 0, remote.xpByDay[day] || 0)]));
@@ -658,6 +718,39 @@
       state = freshState();
       assert(lastSection("t2") === groups[0], "A reset starts at the first section again");
     } finally { state = saved; sections = savedSections; }
+    const rich = readState({ v: 1, updatedAt: 2, game: { earned: 90, spent: 50, bought: 1, boostUntil: 9e15, claimed: { u: true, x: 1 },
+      quests: { day: "2026-12-31", lessons: 1, opened: { xp: true } } } });
+    const poor = readState({ v: 1, updatedAt: 1, lessons: { l: { done: true, legend: true } }, game: { earned: 60, spent: 10,
+      quests: { day: "2026-12-31", lessons: 2, opened: { combo: true } } } });
+    const both = mergeState(rich, poor);
+    assert(rich.game.boostUntil <= Date.now() + BOOST_MS && !rich.game.claimed.x, "Game state is cleaned");
+    assert(both.game.earned === 90 && both.game.spent === 50 && both.game.bought === 1 && both.game.quests.lessons === 2 &&
+      both.game.quests.opened.xp && both.game.quests.opened.combo && both.lessons.l.legend, "Game state merges");
+    assert(new Set(questsOf("2026-12-31")).size === 3, "Three different quests");
+    const before = state;
+    try {
+      const ago = (n) => dateKey(moveDate(new Date(), -n));
+      const week = (bought, boughtDay = "") => {
+        state = readState({ v: 1, xpByDay: { [ago(2)]: 20, [ago(3)]: 20 }, goalDays: { [ago(2)]: 20, [ago(3)]: 20 }, game: { bought, boughtDay } });
+        useFreezes();
+        updateBestStreak(state);
+        return currentStreak();
+      };
+      assert(week(0) === 0 && week(1) === 2 && freezesLeft() === 0, "A freeze saves the streak for a missed day");
+      const stale = copy(state); // another device: newer save, freeze not used yet
+      stale.game.frozen = {};
+      stale.updatedAt = state.updatedAt + 1;
+      state = mergeState(state, stale);
+      assert(currentStreak() === 2 && freezesLeft() === 0, "A sync neither loses nor doubles a freeze");
+      state.xpByDay[ago(1)] = 20;
+      state.goalDays[ago(1)] = 20;
+      assert(currentStreak() === 3 && freezesLeft() === 1, "A freeze comes back when that day's XP arrives");
+      assert(week(1, ago(0)) === 0 && freezesLeft() === 1, "A freeze doesn't cover days before it was bought");
+      week(1);
+      state.xpByDay[ago(0)] = 20;
+      updateBestStreak(state);
+      assert(currentStreak() === 3 && state.bestStreak === 3, "The streak goes on after a frozen day");
+    } finally { state = before; }
     assert(readState({ v: 1, settings: { board: "yes" } }).settings.board === false && readState({ v: 1, settings: { board: true } }).settings.board, "Leaderboard is opt-in");
     assert(boardRow({ name: "<b>Ana</b>", xp: 12.7 }).name === "bAna/b" && boardRow({ xp: -3 }).xp === 0, "Leaderboard rows are cleaned");
   }
@@ -702,8 +795,8 @@
     let date = new Date();
     if (!goalMet(dateKey(date))) date = moveDate(date, -1);
     let streak = 0;
-    while (goalMet(dateKey(date))) {
-      streak += 1;
+    while (goalMet(dateKey(date)) || state.game.frozen[dateKey(date)]) { // a frozen day keeps the streak but doesn't add to it
+      if (goalMet(dateKey(date))) streak += 1;
       date = moveDate(date, -1);
     }
     return streak;
@@ -712,14 +805,116 @@
   function updateBestStreak(progress) {
     let previous = -Infinity;
     let run = 0;
-    for (const day of Object.keys(progress.xpByDay).sort()) {
-      if (!goalMet(day, progress)) continue;
+    for (const day of [...new Set([...Object.keys(progress.xpByDay), ...Object.keys(progress.game.frozen)])].sort()) {
       const stamp = Date.parse(`${day}T00:00:00Z`);
+      if (!goalMet(day, progress)) {
+        if (progress.game.frozen[day] && stamp - previous === DAY) previous = stamp;
+        continue;
+      }
       run = stamp - previous === DAY ? run + 1 : 1;
       progress.bestStreak = Math.max(progress.bestStreak, run);
       previous = stamp;
     }
   }
+
+  // A covered day whose XP arrives later from another device gives its freeze back.
+  const freezesLeft = (g = state.game) => clamp(g.bought - Object.keys(g.frozen).filter(day => !goalMet(day)).length, 0, FREEZE_MAX);
+
+  // Missed days before today use up streak freezes, only when there are enough to save the whole streak.
+  // A freeze never covers a day before it was bought.
+  function useFreezes() {
+    const missed = [];
+    const left = freezesLeft();
+    let date = moveDate(new Date(), -1);
+    while (!goalMet(dateKey(date)) && !state.game.frozen[dateKey(date)]) {
+      missed.push(dateKey(date));
+      if (missed.length > left || dateKey(date) < state.game.boughtDay) return false;
+      date = moveDate(date, -1);
+    }
+    if (!missed.length) return false;
+    for (const day of missed) state.game.frozen[day] = true;
+    stamp();
+    return true;
+  }
+
+  // ---------- gems, quests, achievements ----------
+  const gems = () => state.game.earned - state.game.spent;
+  const boosted = (now = Date.now()) => state.game.boostUntil > now;
+  const QUESTS = {
+    xp: { icon: "⚡", goal: 40, text: "Earn 40 XP" },
+    lessons: { icon: "📘", goal: 2, text: "Finish 2 lessons" },
+    combo: { icon: "🔥", goal: 8, text: "Get 8 right in a row" },
+    practice: { icon: "🏋️", goal: 1, text: "Finish a practice" },
+    correct: { icon: "✅", goal: 25, text: "Get 25 answers right" },
+    perfect: { icon: "🎯", goal: 1, text: "Finish with no mistakes" }
+  };
+
+  // The XP quest every day, plus two others that change with the date.
+  function questsOf(day) {
+    const n = Math.floor(Date.parse(`${day}T00:00:00Z`) / DAY);
+    return ["xp", COUNTERS[n % 5], COUNTERS[(n + 2) % 5]];
+  }
+
+  function questDay() {
+    if (state.game.quests.day !== dateKey()) state.game.quests = freshQuests(dateKey());
+    return state.game.quests;
+  }
+
+  const questCount = (id) => Math.min(QUESTS[id].goal, id === "xp" ? todayXp() : questDay()[id]);
+
+  function save() {
+    stamp();
+    saveLocal();
+    scheduleCloud();
+  }
+
+  // The pressed button is now disabled: move focus to the next one that works, else the page title.
+  function redrawAfter(selector) {
+    refreshView();
+    const next = screen.querySelector(selector) || screen.querySelector("h1");
+    if (next?.tagName === "H1") next.setAttribute("tabindex", "-1");
+    next?.focus({ preventScroll: true });
+  }
+
+  function openChest(id) {
+    const day = questDay();
+    const ids = questsOf(day.day);
+    if (!ids.includes(id) || day.opened[id] || questCount(id) < QUESTS[id].goal) return;
+    day.opened[id] = true;
+    state.game.earned += QUEST_GEMS;
+    const all = ids.every(other => day.opened[other]);
+    if (all) state.game.boostUntil = Date.now() + BOOST_MS;
+    save();
+    effect("combo");
+    announce(`Chest opened: ${QUEST_GEMS} gems${all ? " and double XP for 15 minutes" : ""}`);
+    redrawAfter(".chest.ready");
+  }
+
+  function buy(what) {
+    // Use the freezes already owned first: the new one never covers earlier days (sync may have held them back).
+    if (what === "freeze") useFreezes();
+    const g = state.game;
+    const blocked = { freeze: freezesLeft() >= FREEZE_MAX, boost: boosted(), hearts: !limited() || state.hearts >= 5 }[what];
+    if (blocked !== false || gems() < PRICES[what]) return;
+    g.spent += PRICES[what];
+    if (what === "freeze") { g.bought += 1; g.boughtDay = dateKey(); }
+    if (what === "boost") g.boostUntil = Date.now() + BOOST_MS;
+    if (what === "hearts") { state.hearts = 5; state.heartsAt = 0; }
+    save();
+    effect("combo");
+    announce({ freeze: "Streak freeze bought", boost: "Double XP is on for 15 minutes", hearts: "Hearts refilled" }[what]);
+    redrawAfter("[data-buy]:not(:disabled)");
+  }
+
+  const ACHIEVEMENTS = [
+    { icon: "🔥", name: "On fire", unit: "day streak", steps: [3, 7, 14, 30, 100, 365], value: () => Math.max(state.bestStreak, currentStreak()) },
+    { icon: "⭐", name: "XP hunter", unit: "XP", steps: [100, 500, 1000, 5000, 10000, 25000], value: () => totalXp() },
+    { icon: "💬", name: "Word collector", unit: "words", steps: [25, 100, 250, 500, 1000, 2000], value: () => learnedItems().length },
+    { icon: "📘", name: "Student", unit: "lessons", steps: [1, 10, 30, 75, 150, 300], value: () => Object.values(state.lessons).filter(l => l.done).length },
+    { icon: "🎯", name: "Sharp", unit: "perfect lessons", steps: [1, 5, 20, 50, 100, 200], value: () => Object.values(state.lessons).filter(l => l.stars === 3).length },
+    { icon: "👑", name: "Legend", unit: "legendary lessons", steps: [1, 5, 15, 40, 100, 200], value: () => Object.values(state.lessons).filter(l => l.legend).length }
+  ];
+  const achieved = () => ACHIEVEMENTS.map(a => { const value = a.value(); return a.steps.filter(step => value >= step).length; });
 
   function noteGoal(day) {
     if (state.goalDays[day] || (state.xpByDay[day] || 0) < state.settings.goal) return false;
@@ -767,11 +962,13 @@
   function mergeIntoLocal(progress) {
     state = mergeState(state, progress);
     regenerate();
+    useFreezes();
     updateBestStreak(state);
     saveLocal();
+    if (["quests", "shop"].includes(view)) refreshView();
+    if (view === "words") redraw();
     if (view === "home" || (view === "welcome" && state.settings.name)) { if (view === "welcome") view = "home"; refreshView(); }
     if (view === "sections") refreshView();
-    if (view === "words") renderWordList();
     if (view === "profile" && !dialog.open) refreshView();
     if ((view === "intro" || view === "hearts") && !dialog.open) refreshView();
   }
@@ -1443,8 +1640,9 @@
 
   function refreshView(focus = false) {
     displayedDay = dateKey();
-    if (regenerate()) saveLocal();
-    const tabbed = ["home", "words", "board", "profile"].includes(view);
+    const thawed = cloudStatus !== "connecting" && useFreezes(); // while syncing, another device may still bring that day's XP
+    if (regenerate() || thawed) saveLocal();
+    const tabbed = ["home", "words", "quests", "shop", "board", "profile"].includes(view);
     nav.hidden = !tabbed;
     app.classList.toggle("has-nav", tabbed);
     brand.hidden = view === "exercise";
@@ -1453,11 +1651,11 @@
     const active = document.activeElement;
     let keep = "";
     if (!focus && active && active !== document.body && app.contains(active)) {
-      const k = ["action", "nav", "section", "lesson", "speak"].find(name => active.dataset?.[name] !== undefined);
-      keep = k ? `[data-${k}="${CSS.escape(active.dataset[k])}"]` : active.id ? `#${CSS.escape(active.id)}` : "";
+      const k = ["quest", "buy", "practice", "action", "nav", "section", "lesson", "speak"].find(name => active.dataset?.[name] !== undefined);
+      keep = active.id ? `#${CSS.escape(active.id)}` : k ? `[data-${k}="${CSS.escape(active.dataset[k])}"]` : "";
     }
     const render = {
-      loading: renderLoading, error: renderError, home: renderHome, sections: renderSections, words: renderWords, profile: renderProfile,
+      loading: renderLoading, error: renderError, home: renderHome, sections: renderSections, words: renderWords, quests: renderQuests, shop: renderShop, profile: renderProfile,
       intro: renderIntro, exercise: () => renderExercise(true), result: renderResult, hearts: renderHearts, welcome: renderWelcome, board: renderBoard
     }[view];
     render();
@@ -1470,8 +1668,14 @@
     }
   }
 
+  // A background redraw that keeps what is being typed in the word search.
+  function redraw() {
+    if (view === "words" && document.activeElement?.id === "word-search") renderWordList();
+    else refreshView();
+  }
+
   function renderNav() {
-    const tabs = [["home", "home", "Hoje"], ["words", "book", "Palavras"], ["board", "trophy", "Ranking"], ["profile", "user", "Perfil"]];
+    const tabs = [["home", "home", "Hoje"], ["words", "book", "Praticar"], ["quests", "star", "Missões"], ["board", "trophy", "Ranking"], ["profile", "user", "Perfil"]];
     nav.innerHTML = tabs.map(([id, glyph, label]) =>
       `<button class="nav-btn" type="button" data-nav="${id}"${view === id ? ' aria-current="page"' : ""}>${icon(glyph)}<span lang="pt-PT">${label}</span></button>`
     ).join("");
@@ -1492,12 +1696,17 @@
     const goal = state.settings.goal;
     const xp = todayXp();
     const pct = Math.min(100, Math.round(xp / goal * 100));
+    const boost = boostChip();
     return `<div class="stat-bar" role="group" aria-label="Your progress">
-      <div class="stat"><span class="stat-glyph" aria-hidden="true">🔥</span><div><b>${currentStreak()}</b><small>day streak</small></div></div>
-      <div class="stat"><span class="stat-glyph" aria-hidden="true">⭐</span><div><b>${format(totalXp())}</b><small>total XP</small></div></div>
-      <div class="stat"><span class="stat-glyph heart-glyph" aria-hidden="true">❤</span><div><b>${heartsLabel()}</b><small>hearts</small></div></div>
-      <div class="stat"><span class="ring" style="--ring:${pct}%" aria-hidden="true"></span><div><b>${xp}/${goal}</b><small>XP today</small></div></div>
-    </div>`;
+      <button class="stat" type="button" id="stat-streak" data-nav="quests"><span class="stat-glyph" aria-hidden="true">🔥</span><span><b>${currentStreak()}</b><small>day streak</small></span></button>
+      <button class="stat" type="button" id="stat-gems" data-nav="shop"><span class="stat-glyph" aria-hidden="true">💎</span><span><b>${format(gems())}</b><small>gems</small></span></button>
+      <button class="stat" type="button" id="stat-hearts" data-nav="shop"><span class="stat-glyph heart-glyph" aria-hidden="true">❤</span><span><b>${heartsLabel()}</b><small>hearts</small></span></button>
+      <button class="stat" type="button" id="stat-xp" data-nav="quests"><span class="ring" style="--ring:${pct}%" aria-hidden="true"></span><span><b>${xp}/${goal}</b><small>XP today</small></span></button>
+    </div>${boost}`;
+  }
+
+  function boostChip() {
+    return boosted() ? `<p class="boost-chip">⚡ Double XP · ${Math.ceil((state.game.boostUntil - Date.now()) / 60_000)} min left</p>` : "";
   }
 
   function weekStrip() {
@@ -1507,9 +1716,10 @@
       const key = dateKey(moveDate(monday, i));
       const xp = state.xpByDay[key] || 0;
       const met = xp > 0 && goalMet(key);
-      const status = met ? "goal met" : xp ? `${xp} XP` : "no practice";
+      const frozen = !met && state.game.frozen[key];
+      const status = met ? "goal met" : frozen ? "streak freeze used" : xp ? `${xp} XP` : "no practice";
       return `<div class="week-day${key === dateKey(today) ? " today" : ""}" role="listitem" aria-label="${label}: ${status}">
-        <span aria-hidden="true">${label.slice(0, 1)}</span><span class="week-dot ${met ? "met" : xp ? "some" : ""}" aria-hidden="true">${met ? "🔥" : xp ? "•" : ""}</span></div>`;
+        <span aria-hidden="true">${label.slice(0, 1)}</span><span class="week-dot ${met ? "met" : xp ? "some" : ""}" aria-hidden="true">${met ? "🔥" : frozen ? "🧊" : xp ? "•" : ""}</span></div>`;
     }).join("")}</div>`;
   }
 
@@ -1522,10 +1732,10 @@
     const current = lesson === next;
     const offset = OFFSETS[lesson.index % OFFSETS.length];
     const nextOffset = OFFSETS[(lesson.index + 1) % OFFSETS.length];
-    const label = `${lesson.title}${done ? `, completed, ${progress.stars} stars` : unlocked ? "" : ", locked"}`;
+    const label = `${lesson.title}${done ? `, completed, ${progress.stars} stars${progress.legend ? ", legendary" : ""}` : unlocked ? "" : ", locked"}`;
     return `<li class="path-row">
       <svg class="path-connector" viewBox="0 0 208 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${104 + offset} 0 C ${104 + offset} 50, ${104 + nextOffset} 50, ${104 + nextOffset} 100" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
-      <button class="lesson-node${done ? " complete" : ""}${current ? " current" : ""}" type="button" data-lesson="${escapeHtml(lesson.id)}" style="--offset:${offset}px" aria-label="${escapeHtml(label)}"${unlocked ? "" : " disabled"}>
+      <button class="lesson-node${done ? " complete" : ""}${progress?.legend ? " legend" : ""}${current ? " current" : ""}" type="button" data-lesson="${escapeHtml(lesson.id)}" style="--offset:${offset}px" aria-label="${escapeHtml(label)}"${unlocked ? "" : " disabled"}>
         <span class="lesson-orb"><span aria-hidden="true">${escapeHtml(lesson.icon || "📘")}</span>${unlocked ? "" : `<span class="lesson-lock">${icon("lock")}</span>`}</span>
         <span class="lesson-label" lang="pt-PT">${escapeHtml(lesson.title)}</span>${done ? starsHtml(progress.stars) : ""}
         ${current ? '<span class="start-flag" aria-hidden="true">START</span>' : ""}
@@ -1587,7 +1797,7 @@
         : lockedCard(`Section ${i + 1}`, section, `Finish section ${i} to open it`)).join("")}`;
   }
 
-  function renderHome() {
+  function practiceHero() {
     const learned = learnedItems();
     const pool = practicePool();
     const now = Date.now();
@@ -1595,8 +1805,7 @@
     const goal = state.settings.goal;
     const xp = todayXp();
     const word = learned.length ? wordOfDay(learned) : null;
-    const section = homeSection();
-    const current = currentLesson(section);
+    const current = currentLesson(homeSection());
     const title = pool.length ? (due ? `${due} word${due === 1 ? "" : "s"} to review` : "Keep your words fresh") : "Start your first lesson";
     const text = pool.length
       ? `10 quick exercises from what you've learned. ${xp >= goal ? "Today's goal is done. Extra practice still counts." : `${goal - xp} XP to today's goal.`}`
@@ -1604,10 +1813,7 @@
     const button = pool.length
       ? `<button class="button reward" type="button" data-action="daily">${icon("play")} Practise now</button>`
       : current ? `<button class="button reward" type="button" data-lesson="${escapeHtml(current.id)}">${icon("play")} Start: <span lang="pt-PT">${escapeHtml(current.title)}</span></button>` : "";
-    screen.innerHTML = `
-      <div class="page-head"><h1 class="sr-only">Hoje</h1><span class="overline" lang="pt-PT">${state.settings.name ? `Olá, ${escapeHtml(state.settings.name)}!` : "Hoje"}</span><span class="date-chip">${escapeHtml(DAY_LABEL.format(new Date()))}</span></div>
-      ${statBar()}
-      <section class="hero" aria-labelledby="today-title">
+    return `<section class="hero" aria-labelledby="today-title">
         <div class="hero-pattern" aria-hidden="true">${'<svg><use href="#i-tile"/></svg>'.repeat(9)}</div>
         <div class="hero-primary">
           <div><span class="overline">Daily practice</span><h2 id="today-title">${title}</h2><p>${text}</p>${button}</div>
@@ -1616,11 +1822,81 @@
         ${word ? `<div class="today-word"><span class="word-mark" aria-hidden="true">${escapeHtml(word.emoji || "💬")}</span>
           <div class="word-text"><span class="overline">Word of the day</span><b>${ptText(ptOf(word))}</b><div class="translation">${escapeHtml(word.en)}</div></div>
           ${speakButton(ptOf(word), "Listen to the word of the day")}</div>` : ""}
-      </section>
-      ${weekStrip()}
+      </section>`;
+  }
+
+  function renderHome() {
+    const section = homeSection();
+    screen.innerHTML = `
+      <div class="page-head"><h1 class="sr-only">Hoje</h1><span class="overline" lang="pt-PT">${state.settings.name ? `Olá, ${escapeHtml(state.settings.name)}!` : "Hoje"}</span><span class="date-chip">${escapeHtml(DAY_LABEL.format(new Date()))}</span></div>
+      ${statBar()}
+      ${practicePool().length ? "" : practiceHero()}
       <div class="path-title"><h2>Your lessons</h2></div>
       ${sectionCard(section, 'class="section-card now" data-nav="sections"', "<span>All sections ›</span>")}
       ${sectionPath(section)}`;
+  }
+
+  function questList() {
+    const day = questDay();
+    return questsOf(day.day).map(id => {
+      const q = QUESTS[id];
+      const have = questCount(id);
+      const open = day.opened[id];
+      const ready = have >= q.goal && !open;
+      return `<div class="quest"><span class="quest-icon" aria-hidden="true">${q.icon}</span>
+        <div><b>${q.text}</b><progress max="${q.goal}" value="${have}" aria-label="${have} of ${q.goal}"></progress><small aria-hidden="true">${have}/${q.goal}</small></div>
+        <button class="chest${ready ? " ready" : ""}" type="button" data-quest="${id}" aria-label="${q.text}: ${open ? "chest opened" : ready ? "open the chest" : "chest locked"}"${ready ? "" : " disabled"}>${open ? "✓" : "🎁"}</button></div>`;
+    }).join("");
+  }
+
+  function renderQuests() {
+    screen.innerHTML = `<div class="page-head"><h1 lang="pt-PT">Missões</h1><span class="chip">💎 ${format(gems())}</span></div>
+      <div class="stack"><section class="panel"><h2>Daily quests</h2><p class="muted">Each chest has ${QUEST_GEMS} gems. Open all three for 15 minutes of double XP.</p>${questList()}</section>
+        <section class="panel"><h2>🔥 ${currentStreak()}-day streak</h2><p class="muted">Reach your daily goal of ${state.settings.goal} XP to keep it. 🧊 Streak freezes: ${freezesLeft()}/${FREEZE_MAX}</p>${weekStrip()}</section>
+        <button class="button wide" type="button" data-nav="shop">💎 Open the shop</button></div>`;
+  }
+
+  function renderShop() {
+    const row = (what, emoji, name, text, full) => `<div class="quest"><span class="quest-icon" aria-hidden="true">${emoji}</span><div><b>${name}</b><small>${text}</small></div>
+      <button class="button reward" type="button" data-buy="${what}" aria-label="${full ? `${name}: ${full.toLowerCase()}` : `Buy ${name} for ${PRICES[what]} gems`}"${full || gems() < PRICES[what] ? " disabled" : ""}>${full || `💎 ${PRICES[what]}`}</button></div>`;
+    screen.innerHTML = `<div class="page-head"><h1>Shop</h1><span class="chip">💎 ${format(gems())}</span></div>
+      ${boostChip()}<div class="stack"><section class="panel">
+        ${row("freeze", "🧊", "Streak freeze", `Saves your streak if you miss a day. You have ${freezesLeft()} of ${FREEZE_MAX}.`, freezesLeft() >= FREEZE_MAX ? "Full" : "")}
+        ${row("boost", "⚡", "Double XP", "Twice the XP for 15 minutes.", boosted() ? "On" : "")}
+        ${limited() ? row("hearts", "❤️", "Heart refill", "Back to 5 hearts.", state.hearts >= 5 ? "Full" : "") : ""}</section>
+        <p class="muted center">Gems come from quest chests and from finishing a unit. They can't be bought with money.</p>
+        <button class="button wide" type="button" data-nav="quests">See today's quests</button></div>`;
+  }
+
+  // Practice sets: which learned items they use and, for some, which exercise types.
+  const PRACTICE = {
+    mistakes: { icon: "🩹", name: "Mistakes", fits: (item, p) => p.wrong > 0 && p.s < 3 },
+    listening: { icon: "🎧", name: "Listening", types: ["listen", "dictation", "hear"], fits: (item, p) => item.kind === "hear" || (["vocab", "phrase"].includes(item.kind) && p.s >= 1 && canSpeak(item.pt)) },
+    speaking: { icon: "🎤", name: "Speaking", types: ["speak"], fits: (item, p) => ["vocab", "phrase", "fill"].includes(item.kind) && p.s >= 2 },
+    weak: { icon: "💪", name: "Weak words", fits: (item, p) => p.s < 3 }
+  };
+  const practiceItems = (id) => learnedItems().filter(item => PRACTICE[id].fits(item, itemState(get(state.items, item.id))));
+
+  function practiceQueue(id) {
+    const { types } = PRACTICE[id];
+    const own = shuffle(practiceItems(id)).slice(0, 10);
+    if (!own.length) return [];
+    // Always a full set (a one-word set would be easy hearts and XP): other due words fill it up, or the same ones repeat.
+    const all = types ? own : [...own, ...new Set(pickDaily(practicePool()).filter(item => !own.includes(item)))];
+    const items = Array.from({ length: 10 }, (_, i) => all[i % all.length]);
+    if (!types) return withGames(items);
+    // makeQuestion picks its type at random, so ask again until it is one of this set's.
+    return items.map(item => {
+      for (let i = 0; i < 100; i += 1) { const q = makeQuestion(item); if (types.includes(q.type)) return q; }
+      return null;
+    }).filter(Boolean);
+  }
+
+  function practiceHub() {
+    return `<div class="hub">${Object.entries(PRACTICE).map(([id, p]) => {
+      const n = practiceItems(id).length;
+      return `<button class="hub-card" type="button" data-practice="${id}"${n ? "" : " disabled"}><span aria-hidden="true">${p.icon}</span><b>${p.name}</b><small>${n ? `${n} to practise` : "Nothing yet"}</small></button>`;
+    }).join("")}</div>`;
   }
 
   function renderIntro() {
@@ -1633,7 +1909,8 @@
       <section class="panel intro-tip"><div><span class="overline">Tip from Galo</span><p>${escapeHtml(lesson.tip || "Let's practise!")}</p></div>${galo("", "Vamos lá!")}</section>
       <div class="intro-actions stack">
         <button class="button primary wide" type="button" data-action="start">${icon("play")} ${progress?.done ? "Practise again" : "Start lesson"}</button>
-        <p class="muted center">${limited() ? `❤ ${state.hearts} heart${state.hearts === 1 ? "" : "s"} · each mistake costs one and comes back at the end` : "❤ Unlimited hearts · mistakes come back at the end to try again"}</p></div>`;
+        <p class="muted center">${limited() ? `❤ ${state.hearts} heart${state.hearts === 1 ? "" : "s"} · each mistake costs one and comes back at the end` : "❤ Unlimited hearts · mistakes come back at the end to try again"}</p>
+        ${progress?.done && !lesson.test ? `<button class="button reward wide" type="button" data-action="legend">👑 ${progress.legend ? "Legendary again" : "Go for Legendary"}: ${LEGEND_LIVES - 1} mistakes allowed</button>` : ""}</div>`;
   }
 
   function renderWelcome() {
@@ -1709,10 +1986,31 @@
 
   function renderResult() {
     const r = result;
+    if (r.failed) {
+      screen.innerHTML = `<section class="stack center result-hero">${galo("sad", "Quase!")}<h1>So close!</h1>
+        <p class="lead">Legendary allows ${LEGEND_LIVES - 1} mistakes. Your lesson progress is safe, so try again when you like.</p>
+        <button class="button reward wide" type="button" data-action="legend">Try again</button>
+        <button class="button primary wide" type="button" data-nav="home">Continue</button></section>`;
+      return;
+    }
+    const more = r.pages.length > 1;
+    const onward = `<button class="button primary wide" type="button" ${more ? 'data-action="result-next"' : 'data-nav="home"'}>Continue</button>`;
+    if (r.pages[0] === "streak") {
+      const streak = currentStreak();
+      screen.innerHTML = `<section class="stack center result-hero"><div class="big-flame" aria-hidden="true">🔥</div><h1>${streak}-day streak!</h1>
+        <p class="lead">Daily goal reached. Come back tomorrow to make it ${streak + 1}.</p>${weekStrip()}${onward}</section>`;
+      return;
+    }
+    if (r.pages[0] === "quests") {
+      screen.innerHTML = `<section class="stack result-hero"><h1 class="center">Daily quests</h1><div class="panel">${questList()}</div>${onward}</section>`;
+      return;
+    }
     screen.innerHTML = `<section class="stack center result-hero">${galo("cheer", r.acc === 100 ? "Perfeito!" : "Muito bem!")}
-      <h1>${r.mode === "daily" ? "Practice done!" : "Lesson complete!"}</h1>
+      <h1>${r.mode === "daily" ? "Practice done!" : r.mode === "legend" ? "👑 Legendary!" : "Lesson complete!"}</h1>
       ${r.mode === "lesson" ? `<div>${starsHtml(r.stars)}</div>` : ""}
-      ${r.goalNow ? `<div class="reward-callout">Daily goal reached! 🔥 ${currentStreak()}-day streak</div>` : ""}
+      ${r.unitDone ? `<div class="reward-callout">Unit finished! +${UNIT_GEMS} 💎</div>` : ""}
+      ${r.boost ? '<div class="reward-callout">⚡ Double XP</div>' : ""}
+      ${r.badges.map(b => `<div class="reward-callout">New achievement: ${b}</div>`).join("")}
       ${r.heartEarned ? '<div class="reward-callout">+1 heart ❤</div>' : ""}
       <div class="metric-grid three">
         <div class="metric"><b>+${r.xp}</b><small>XP</small></div>
@@ -1720,12 +2018,14 @@
         <div class="metric"><b>${r.time}</b><small>time</small></div></div>
       <section class="panel"><div class="goal-line"><span>Daily goal</span><b>${todayXp()}/${state.settings.goal} XP</b></div>
         <progress max="${state.settings.goal}" value="${Math.min(todayXp(), state.settings.goal)}" aria-label="Daily goal progress"></progress></section>
-      <button class="button primary wide" type="button" data-nav="home">Continue</button></section>`;
+      ${onward}</section>`;
   }
 
   // ---------- words & profile ----------
   function renderWords() {
-    screen.innerHTML = `<div class="page-head"><h1 lang="pt-PT">Palavras</h1><span class="chip">${learnedItems().length} learned</span></div>
+    screen.innerHTML = `<div class="page-head"><h1 lang="pt-PT">Praticar</h1><span class="chip">${learnedItems().length} learned</span></div>
+      ${practicePool().length ? `${practiceHero()}<div class="path-title"><h2>Practise</h2></div>${practiceHub()}` : ""}
+      <div class="path-title"><h2 lang="pt-PT">Palavras</h2></div>
       <div class="word-filter"><label class="sr-only" for="word-search">Search words</label>
         <input class="text-field" id="word-search" type="search" placeholder="Search Portuguese or English" autocomplete="off" value="${escapeHtml(wordQuery)}">
         <button class="button" type="button" data-action="weak" aria-pressed="${weakOnly}">Weak words</button></div>
@@ -1798,6 +2098,12 @@
           <div class="metric"><b>${heartsLabel()} ❤</b><small>hearts</small></div></div>
         ${accountPanel()}
         ${APP ? `<section class="panel stack"><h2>Premium</h2>${premium ? '<p>✓ No ads and unlimited hearts. Obrigado!</p>' : `<p class="muted">Remove all ads and never run out of hearts. One payment, yours forever.</p>${premiumButton()}`}</section>` : ""}
+        <section class="panel"><h2>Achievements</h2>${ACHIEVEMENTS.map(a => {
+          const have = a.value();
+          const level = a.steps.filter(step => have >= step).length;
+          const goal = a.steps[level] ?? a.steps.at(-1);
+          return `<div class="quest"><span class="quest-icon" aria-hidden="true">${a.icon}</span><div><b>${a.name}</b><progress max="${goal}" value="${Math.min(have, goal)}" aria-label="${a.name}"></progress><small>${format(have)}/${format(goal)} ${a.unit}</small></div><span class="chip">Level ${level}</span></div>`;
+        }).join("")}</section>
         <section class="panel"><h2>Last 12 weeks</h2>${heatmap()}</section>
         <section class="panel"><h2>Settings</h2>
           <div class="settings-row"><label for="name-input">Your name</label><input class="text-field" id="name-input" type="text" maxlength="24" value="${escapeHtml(s.name)}"></div>
@@ -2094,18 +2400,21 @@
     return withGames([...mixed, ...extra]);
   }
 
-  function startSession(mode, lesson = null) {
+  function startSession(mode, lesson = null, practice = "") {
     unlockAudio();
     let queue;
-    if (mode === "daily") {
+    if (practice) {
+      queue = practiceQueue(practice);
+      if (!queue.length) return;
+    } else if (mode === "daily") {
       const pool = practicePool();
       if (!pool.length) { go("home"); return; }
       queue = withGames(pickDaily(pool));
     } else {
-      if (outOfHearts()) { go("hearts"); return; }
+      if (mode === "lesson" && outOfHearts()) { go("hearts"); return; }
       queue = lessonQueue(lesson);
     }
-    session = { mode, lesson, queue, graded: new Set(), done: 0, answeredFirst: 0, correctFirst: 0, combo: 0, bestCombo: 0,
+    session = { mode, lesson, title: practice ? PRACTICE[practice].name : "Daily practice", lives: LEGEND_LIVES, queue, graded: new Set(), done: 0, answeredFirst: 0, correctFirst: 0, combo: 0, bestCombo: 0,
       start: Date.now(), question: queue.shift(), feedback: null, answer: null, typed: "" };
     go("exercise");
     autoSpeak(session.question);
@@ -2357,9 +2666,9 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     const total = s.done + s.queue.length + 1;
     screen.innerHTML = `<section class="exercise-game${s.feedback ? " has-feedback" : ""}">
       <div class="session-head"><button class="icon-btn" type="button" data-action="quit" aria-label="Quit">${icon("close")}</button>
-        <div class="session-track"><small>${s.mode === "daily" ? "Daily practice" : `<span lang="pt-PT">${escapeHtml(s.lesson.title)}</span>`}</small>
+        <div class="session-track"><small>${s.mode === "daily" ? s.title : `<span lang="pt-PT">${escapeHtml(s.lesson.title)}</span>`}</small>
           <progress max="${total}" value="${s.done}" aria-label="Exercise ${s.done + 1} of ${total}"></progress></div>
-        ${s.mode === "lesson" ? `<span class="session-heart" aria-label="${limited() ? `${state.hearts} hearts` : "Unlimited hearts"}"><span class="heart-glyph" aria-hidden="true">❤</span> ${heartsLabel()}</span>` : ""}</div>
+        ${s.mode === "lesson" ? `<span class="session-heart" aria-label="${limited() ? `${state.hearts} hearts` : "Unlimited hearts"}"><span class="heart-glyph" aria-hidden="true">❤</span> ${heartsLabel()}</span>` : s.mode === "legend" ? `<span class="session-heart" aria-label="${s.lives} tries left">👑 ${s.lives}</span>` : ""}</div>
       <div class="exercise-heading"><h1>${TITLES[q.type]}</h1>${s.combo >= 3 ? `<span class="combo">🔥 ${s.combo} in a row</span>` : ""}</div>
       ${exerciseBody(q)}</section>`;
     renderActions();
@@ -2427,6 +2736,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     } else {
       s.combo = 0;
       effect("bad");
+      if (s.mode === "legend") s.lives -= 1;
       // A mistake brings the question back at the end; in the free Android app it also costs a heart.
       if (s.mode === "lesson" && limited() && state.hearts > 0) { state.hearts -= 1; regenerate(); saveLocal(); }
       s.queue.push({ ...makeQuestion(q.item), first: false });
@@ -2621,6 +2931,13 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       go("hearts");
       return;
     }
+    if (s.mode === "legend" && s.lives <= 0) {
+      session = null;
+      save(); // the answers still count for spaced repetition
+      result = { failed: true };
+      go("result");
+      return;
+    }
     stopMic();
     s.done += 1;
     s.feedback = null;
@@ -2640,11 +2957,18 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     const day = dateKey();
     const acc = s.answeredFirst ? Math.round(s.correctFirst / s.answeredFirst * 100) : 100;
     const stars = acc === 100 ? 3 : acc >= 80 ? 2 : 1;
-    const xp = (s.mode === "lesson" ? 10 : 5) + s.correctFirst + (acc === 100 ? 5 : 0);
+    const levels = achieved();
+    const boost = boosted(now);
+    const xp = ((s.mode === "legend" ? 20 : s.mode === "lesson" ? 10 : 5) + s.correctFirst + (acc === 100 ? 5 : 0)) * (boost ? 2 : 1);
+    let unitDone = false;
     let heartEarned = false;
-    if (s.mode === "lesson") {
+    if (s.mode !== "daily") {
       const old = get(state.lessons, s.lesson.id) || { best: 0, stars: 0, done: false };
-      state.lessons[s.lesson.id] = { best: Math.max(old.best, acc), stars: Math.max(old.stars, stars), done: true };
+      state.lessons[s.lesson.id] = { ...old, best: Math.max(old.best, acc), stars: Math.max(old.stars, stars), done: true, ...(s.mode === "legend" ? { legend: true } : {}) };
+      const unit = units.find(u => u.lessons.includes(s.lesson));
+      const key = `unit-${unit.id}`;
+      unitDone = !state.game.claimed[key] && unit.lessons.every(l => l.review || lessonProgress(l)?.done);
+      if (unitDone) { state.game.claimed[key] = true; state.game.earned += UNIT_GEMS; }
       pickedSection = ""; // the path follows the player again
       try { localStorage.setItem(SECTION_KEY, s.lesson.section.id); } catch { /* private mode */ }
     } else {
@@ -2656,6 +2980,11 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       }
     }
     state.xpByDay[day] = (state.xpByDay[day] || 0) + xp;
+    const today = questDay();
+    today[s.mode === "daily" ? "practice" : "lessons"] += 1;
+    today.correct += s.correctFirst;
+    today.combo = Math.max(today.combo, s.bestCombo);
+    if (acc === 100) today.perfect += 1;
     const goalNow = noteGoal(day);
     updateBestStreak(state);
     stamp(now);
@@ -2663,7 +2992,10 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     scheduleCloud();
     postScore();
     const secs = Math.round((now - s.start) / 1000);
-    result = { mode: s.mode, acc, stars, xp, goalNow, heartEarned, time: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` };
+    const badges = achieved().flatMap((level, i) => level > levels[i] ? [`${ACHIEVEMENTS[i].icon} ${ACHIEVEMENTS[i].name}: level ${level}`] : []);
+    // Screens after a lesson: the score, the streak (when today's goal was just reached), then the quests.
+    const pages = ["score", ...(goalNow ? ["streak"] : []), ...(questsOf(day).every(id => today.opened[id]) ? [] : ["quests"])];
+    result = { pages, boost, unitDone, badges, mode: s.mode, acc, stars, xp, goalNow, heartEarned, time: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` };
     session = null;
     go("result");
     if (s.mode === "lesson" && limited()) APP.showInterstitial();
@@ -2730,7 +3062,10 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       card.focus({ preventScroll: true });
       return;
     }
-    if (d.lesson) { const l = lessonById.get(d.lesson); if (l && isUnlocked(l)) { introLesson = l; go(outOfHearts() ? "hearts" : "intro"); } return; }
+    if (d.lesson) { const l = lessonById.get(d.lesson); if (l && isUnlocked(l)) { introLesson = l; go(outOfHearts() && !lessonProgress(l)?.done ? "hearts" : "intro"); } return; }
+    if (d.quest) { openChest(d.quest); return; }
+    if (d.buy) { buy(d.buy); return; }
+    if (d.practice) { startSession("daily", null, d.practice); return; }
     if (d.speak) { speak(d.speak, d.slow === "1"); return; }
     if (session && view === "exercise") {
       if (d.choice !== undefined) { session.answer = Number(d.choice); renderExercise(true, `[data-choice="${d.choice}"]`); return; }
@@ -2753,6 +3088,8 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
       case "retry": loadCourse(); break;
       case "daily": startSession("daily"); break;
       case "start": startSession("lesson", introLesson); break;
+      case "legend": startSession("legend", introLesson); break;
+      case "result-next": result.pages.shift(); go("result"); break;
       case "intro": go("intro"); break;
       case "welcome": saveWelcome(); break;
       case "premium": APP?.buyPremium(); break;
@@ -2785,7 +3122,7 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
         confirmSheet("Quit?", "Your progress in this lesson will be lost.", "Quit", () => { session = null; saveLocal(); scheduleCloud(); go("home"); });
         break;
       case "reset":
-        confirmSheet("Reset all progress?", "This deletes your XP, streak, hearts and lesson progress on all your devices. It can't be undone.", "Reset everything", async () => {
+        confirmSheet("Reset all progress?", "This deletes your XP, streak, gems, hearts and lesson progress on all your devices. It can't be undone.", "Reset everything", async () => {
           // The leaderboard entry goes first: if it can't be deleted now, nothing is reset (it would stay up with no one to remove it).
           if (state.settings.board && !await leaveBoardEntry()) {
             announce("Couldn't remove you from the leaderboard, so nothing was reset. Check your connection and try again.");
@@ -2853,19 +3190,19 @@ Reply with JSON only: {"score": 0-3 (0 = not Portuguese or off-task, 3 = no mist
     if (d.type === "premium") { premium = d.owned === true; if (premium && state.hearts < 5) refillHearts(); }
     else if (d.type === "rewarded") { if (d.ok === true) { refillHearts(); announce("Hearts refilled"); } }
     else if (d.type !== "price") return;
-    if (["home", "profile", "hearts", "intro"].includes(view) && !dialog.open) refreshView();
+    if (["home", "shop", "profile", "hearts", "intro"].includes(view) && !dialog.open) refreshView();
   });
 
   setInterval(() => {
     if (view === "hearts") refreshView();
-    else if (displayedDay !== dateKey() && ["home", "profile"].includes(view)) refreshView();
+    else if ((displayedDay !== dateKey() || document.querySelector(".boost-chip")) && ["home", "words", "quests", "shop", "profile"].includes(view) && !dialog.open) redraw(); // new day, or the boost counts down
   }, 30_000);
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { try { keepAlive?.pause(); } catch { /* fine */ } return; }
     if (!cloudDoc) connectCloud();
     else if (queuedCloud && !cloudBusy) { cloudRetries = 0; scheduleCloud(queuedCloud); }
-    if (["home", "profile", "hearts"].includes(view) && !dialog.open) refreshView();
+    if (["home", "words", "quests", "shop", "profile", "hearts"].includes(view) && !dialog.open) redraw();
   });
 
   // ---------- start ----------
