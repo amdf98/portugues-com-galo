@@ -115,8 +115,7 @@
               "en": "near",
               "alt_en": [
                 "close"
-              ],
-              "emoji": "📍"
+              ]
             },
             {
               "id": "c1v10",
@@ -140,7 +139,7 @@
                 "the weather",
                 "weather"
               ],
-              "emoji": "⏰"
+              "emoji": "⏳"
             },
             {
               "id": "c1v4",
@@ -278,8 +277,7 @@
                 "belly button",
                 "navel",
                 "the navel"
-              ],
-              "emoji": "🔘"
+              ]
             },
             {
               "id": "c1w2",
@@ -370,7 +368,7 @@
                 "ask for",
                 "to request"
               ],
-              "emoji": "🙋"
+              "emoji": "🙏"
             },
             {
               "id": "c1w9",
@@ -400,8 +398,7 @@
               "en": "the stomach",
               "alt_en": [
                 "stomach"
-              ],
-              "emoji": "🫃"
+              ]
             }
           ]
         },
@@ -420,8 +417,7 @@
                 "board",
                 "a blackboard",
                 "a whiteboard"
-              ],
-              "emoji": "🧑‍🏫"
+              ]
             },
             {
               "id": "c1s2",
@@ -441,8 +437,7 @@
               "alt_en": [
                 "table",
                 "a desk"
-              ],
-              "emoji": "🪑"
+              ]
             },
             {
               "id": "c1s4",
@@ -571,8 +566,7 @@
                 "floor",
                 "the ground",
                 "ground"
-              ],
-              "emoji": "🟫"
+              ]
             }
           ]
         },
@@ -601,8 +595,7 @@
                 "remote control",
                 "the remote",
                 "remote"
-              ],
-              "emoji": "📺"
+              ]
             },
             {
               "id": "c1e8",
@@ -1059,8 +1052,7 @@
               "en": "there to be",
               "alt_en": [
                 "to exist"
-              ],
-              "emoji": "🔇"
+              ]
             }
           ]
         },
@@ -1141,8 +1133,7 @@
               "en": "the table",
               "alt_en": [
                 "table"
-              ],
-              "emoji": "🪑"
+              ]
             },
             {
               "id": "c2c14",
@@ -1170,7 +1161,7 @@
               "alt_en": [
                 "head"
               ],
-              "emoji": "🙆"
+              "emoji": "👤"
             },
             {
               "id": "c2c2",
@@ -1189,8 +1180,7 @@
               "en": "the sugar",
               "alt_en": [
                 "sugar"
-              ],
-              "emoji": "🍬"
+              ]
             },
             {
               "id": "c2c4",
@@ -1219,8 +1209,7 @@
               "en": "the giant",
               "alt_en": [
                 "giant"
-              ],
-              "emoji": "🗿"
+              ]
             },
             {
               "id": "c2c7",
@@ -2595,7 +2584,7 @@
               "alt_en": [
                 "50"
               ],
-              "emoji": "5️⃣"
+              "emoji": "🔢"
             },
             {
               "id": "c4n12",
@@ -2605,7 +2594,7 @@
               "alt_en": [
                 "80"
               ],
-              "emoji": "8️⃣"
+              "emoji": "🔢"
             },
             {
               "id": "c4n13",
@@ -3069,8 +3058,7 @@
               "id": "c4w7",
               "kind": "vocab",
               "pt": "porque",
-              "en": "because",
-              "emoji": "💡"
+              "en": "because"
             },
             {
               "id": "c4w8",
@@ -3402,7 +3390,7 @@
                 "floor",
                 "the storey"
               ],
-              "emoji": "🛗"
+              "emoji": "🏢"
             },
             {
               "id": "c5w6",
@@ -4058,7 +4046,7 @@
               "alt_en": [
                 "monday"
               ],
-              "emoji": "1️⃣"
+              "emoji": "📅"
             },
             {
               "id": "a7d2",
@@ -4068,7 +4056,7 @@
               "alt_en": [
                 "tuesday"
               ],
-              "emoji": "2️⃣"
+              "emoji": "📅"
             },
             {
               "id": "a7d3",
@@ -4078,7 +4066,7 @@
               "alt_en": [
                 "wednesday"
               ],
-              "emoji": "3️⃣"
+              "emoji": "📅"
             },
             {
               "id": "a7d4",
@@ -4088,7 +4076,7 @@
               "alt_en": [
                 "thursday"
               ],
-              "emoji": "4️⃣"
+              "emoji": "📅"
             },
             {
               "id": "a7d5",
@@ -4098,7 +4086,7 @@
               "alt_en": [
                 "friday"
               ],
-              "emoji": "5️⃣"
+              "emoji": "📅"
             },
             {
               "id": "a7d6",
@@ -4108,7 +4096,7 @@
               "alt_en": [
                 "saturday"
               ],
-              "emoji": "6️⃣"
+              "emoji": "📅"
             },
             {
               "id": "a7d7",
@@ -4118,7 +4106,7 @@
               "alt_en": [
                 "sunday"
               ],
-              "emoji": "7️⃣"
+              "emoji": "📅"
             },
             {
               "id": "a7d8",
@@ -4135,7 +4123,7 @@
               "kind": "vocab",
               "pt": "hoje",
               "en": "today",
-              "emoji": "📍"
+              "emoji": "📆"
             }
           ]
         },
@@ -5101,7 +5089,7 @@
                 "afterwards",
                 "later"
               ],
-              "emoji": "➡️"
+              "emoji": "⏭️"
             },
             {
               "id": "a9t11",
@@ -5121,7 +5109,7 @@
               "alt_en": [
                 "get up"
               ],
-              "emoji": "🛏️"
+              "emoji": "🧍"
             },
             {
               "id": "a9r8",
@@ -5132,7 +5120,7 @@
                 "go to bed",
                 "to lie down"
               ],
-              "emoji": "😴"
+              "emoji": "🛌"
             }
           ]
         },
@@ -5171,8 +5159,7 @@
               "en": "a quarter",
               "alt_en": [
                 "quarter"
-              ],
-              "emoji": "🕒"
+              ]
             },
             {
               "id": "a9h13",
@@ -5541,8 +5528,7 @@
               "en": "the magazine",
               "alt_en": [
                 "magazine"
-              ],
-              "emoji": "📔"
+              ]
             },
             {
               "id": "a9i14",
@@ -7030,7 +7016,7 @@
               "alt_en": [
                 "mechanic"
               ],
-              "emoji": "🔧"
+              "emoji": "🧑‍🔧"
             },
             {
               "id": "a10e11",
@@ -7629,8 +7615,7 @@
               "en": "the croquette",
               "alt_en": [
                 "croquette"
-              ],
-              "emoji": "🥖"
+              ]
             },
             {
               "id": "a10c5",
@@ -7946,7 +7931,7 @@
                 "a bottle of fresh water",
                 "a bottle of cool water"
               ],
-              "emoji": "🍶"
+              "emoji": "💧"
             },
             {
               "id": "a10q3",
@@ -8171,7 +8156,7 @@
                 "snack",
                 "the snack"
               ],
-              "emoji": "🥛"
+              "emoji": "🥪"
             },
             {
               "id": "a10r5",
@@ -8232,8 +8217,7 @@
               "alt_en": [
                 "the ham",
                 "cooked ham"
-              ],
-              "emoji": "🥓"
+              ]
             },
             {
               "id": "a10r11",
@@ -8267,7 +8251,7 @@
               "alt_pt": [
                 "a compota"
               ],
-              "emoji": "🍓"
+              "emoji": "🫙"
             },
             {
               "id": "a10r14",
@@ -8287,8 +8271,7 @@
               "alt_en": [
                 "yogurt",
                 "the yoghurt"
-              ],
-              "emoji": "🥄"
+              ]
             },
             {
               "id": "a10r16",
@@ -8298,8 +8281,7 @@
               "alt_en": [
                 "toasts",
                 "the toast"
-              ],
-              "emoji": "🍞"
+              ]
             },
             {
               "id": "a10r17",
@@ -8310,7 +8292,7 @@
                 "natural orange juice",
                 "orange juice"
               ],
-              "emoji": "🍊"
+              "emoji": "🧃"
             },
             {
               "id": "a10r18",
@@ -8379,7 +8361,7 @@
                 "galão",
                 "latte"
               ],
-              "emoji": "🥛"
+              "emoji": "☕"
             },
             {
               "id": "a10p3",
@@ -8401,7 +8383,7 @@
                 "glass",
                 "cup"
               ],
-              "emoji": "🥛"
+              "emoji": "🥃"
             },
             {
               "id": "a10p5",
@@ -8443,8 +8425,7 @@
               "en": "chocolate milk",
               "alt_en": [
                 "milk with chocolate"
-              ],
-              "emoji": "🍫"
+              ]
             },
             {
               "id": "a10p9",
@@ -8477,8 +8458,7 @@
               "alt_en": [
                 "toast",
                 "the toast"
-              ],
-              "emoji": "🍞"
+              ]
             },
             {
               "id": "a10p12",
@@ -8541,7 +8521,7 @@
               "alt_en": [
                 "the chocolate cake"
               ],
-              "emoji": "🍫"
+              "emoji": "🎂"
             },
             {
               "id": "a10p18",
@@ -8571,8 +8551,7 @@
               "en": "plain",
               "alt_en": [
                 "simple"
-              ],
-              "emoji": "🥐"
+              ]
             },
             {
               "id": "a10p21",
@@ -8993,7 +8972,7 @@
                 "there",
                 "over there"
               ],
-              "emoji": "🏔️"
+              "emoji": "🔭"
             },
             {
               "id": "a11d7",
@@ -9004,8 +8983,7 @@
                 "close",
                 "near",
                 "nearby"
-              ],
-              "emoji": "📏"
+              ]
             },
             {
               "id": "a11d8",
@@ -11907,8 +11885,7 @@
               "en": "the washing machine",
               "alt_en": [
                 "washing machine"
-              ],
-              "emoji": "🧺"
+              ]
             },
             {
               "id": "a13h7",
@@ -11918,8 +11895,7 @@
               "alt_en": [
                 "iron",
                 "clothes iron"
-              ],
-              "emoji": "👔"
+              ]
             },
             {
               "id": "a13h8",
@@ -11987,7 +11963,7 @@
               "alt_pt": [
                 "tranquila"
               ],
-              "emoji": "🌿"
+              "emoji": "😌"
             },
             {
               "id": "a13h14",
@@ -12236,8 +12212,7 @@
               ],
               "alt_pt": [
                 "moderna"
-              ],
-              "emoji": "🏢"
+              ]
             },
             {
               "id": "a13s3",
@@ -12259,7 +12234,7 @@
               "alt_en": [
                 "plastic"
               ],
-              "emoji": "🥤"
+              "emoji": "♻️"
             },
             {
               "id": "a13s5",
@@ -12910,7 +12885,7 @@
               "alt_en": [
                 "grandparents"
               ],
-              "emoji": "🧓"
+              "emoji": "👵👴"
             },
             {
               "id": "b1-irmaos-6",
@@ -13208,8 +13183,7 @@
               ],
               "alt_pt": [
                 "solteira"
-              ],
-              "emoji": "🙂"
+              ]
             },
             {
               "id": "b1-estado-3",
@@ -13437,8 +13411,7 @@
               "en": "the balcony",
               "alt_en": [
                 "balcony"
-              ],
-              "emoji": "🌇"
+              ]
             },
             {
               "id": "b2-divisoes-6",
@@ -13520,8 +13493,7 @@
                 "the cupboard",
                 "cupboard",
                 "closet"
-              ],
-              "emoji": "🗄️"
+              ]
             },
             {
               "id": "b2-moveis-4",
@@ -13532,8 +13504,7 @@
                 "fridge",
                 "refrigerator",
                 "the refrigerator"
-              ],
-              "emoji": "🧊"
+              ]
             },
             {
               "id": "b2-moveis-5",
@@ -13544,8 +13515,7 @@
                 "cooker",
                 "stove",
                 "the stove"
-              ],
-              "emoji": "🔥"
+              ]
             },
             {
               "id": "b2-moveis-6",
@@ -13747,8 +13717,7 @@
               "id": "b2-onde-6",
               "kind": "vocab",
               "pt": "entre",
-              "en": "between",
-              "emoji": "⏸️"
+              "en": "between"
             },
             {
               "id": "b2-onde-7",
@@ -13799,7 +13768,7 @@
               "alt_en": [
                 "cook"
               ],
-              "emoji": "🍲"
+              "emoji": "🍳"
             },
             {
               "id": "b2-tarefas-2",
@@ -13847,8 +13816,7 @@
                 "vacuum",
                 "to hoover",
                 "hoover"
-              ],
-              "emoji": "🧹"
+              ]
             },
             {
               "id": "b2-tarefas-6",
@@ -14058,8 +14026,7 @@
               "en": "the napkin",
               "alt_en": [
                 "napkin"
-              ],
-              "emoji": "🧻"
+              ]
             },
             {
               "id": "b3-mesa-7",
@@ -15241,8 +15208,7 @@
                 "sweater",
                 "the sweater",
                 "pullover"
-              ],
-              "emoji": "🧶"
+              ]
             },
             {
               "id": "b5-roupa-3",
@@ -15542,7 +15508,7 @@
                 "to use",
                 "use"
               ],
-              "emoji": "🧢"
+              "emoji": "👕"
             },
             {
               "id": "b5-usar-2",
@@ -15674,8 +15640,7 @@
               ],
               "alt_pt": [
                 "curta"
-              ],
-              "emoji": "📏"
+              ]
             },
             {
               "id": "b5-adj-4",
@@ -15684,8 +15649,7 @@
               "en": "long",
               "alt_pt": [
                 "comprida"
-              ],
-              "emoji": "📏"
+              ]
             },
             {
               "id": "b5-adj-5",
@@ -16080,8 +16044,7 @@
               "alt_en": [
                 "corner",
                 "the corner"
-              ],
-              "emoji": "🏢"
+              ]
             },
             {
               "id": "b6-virar-5",
@@ -16157,8 +16120,7 @@
               "en": "near",
               "alt_en": [
                 "close to"
-              ],
-              "emoji": "📍"
+              ]
             },
             {
               "id": "b6-posicao-2",
@@ -20491,8 +20453,7 @@
               "en": "the towel",
               "alt_en": [
                 "towel"
-              ],
-              "emoji": "🧖"
+              ]
             },
             {
               "id": "b13-problemas-2",
@@ -21198,7 +21159,7 @@
                 "tourist",
                 "the tourist"
               ],
-              "emoji": "🧳"
+              "emoji": "📸"
             },
             {
               "id": "b14-turista-2",
@@ -21655,8 +21616,7 @@
                 "lose",
                 "to miss",
                 "miss"
-              ],
-              "emoji": "🔍"
+              ]
             },
             {
               "id": "b15-er-7",
