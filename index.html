@@ -735,7 +735,12 @@ button:not(:disabled):active{translate:0 3px;box-shadow:none}
   // Android app only (android/GaloApp.java): ads, the Premium purchase and limited hearts. Web versions stay free.
   const APP = typeof window.GaloApp?.showInterstitial === "function" ? window.GaloApp : null;
   // In the apps the page is the game: no pinch or double-tap zoom. On the web it stays, for people who need larger text.
-  if (APP || window.GaloIOS) document.documentElement.style.touchAction = "pan-x pan-y";
+  if (APP || window.GaloIOS) {
+    document.documentElement.style.touchAction = "pan-x pan-y";
+    // iOS still zoomed on a double tap with touch-action alone.
+    const viewport = document.querySelector("meta[name=viewport]");
+    if (viewport) viewport.content += ", maximum-scale=1, user-scalable=no";
+  }
   // The player's own language, for meanings and menus. Texts: game/audio/lang-<code>.json, checked by tools/check-lang.js.
   const LANGS = { en: "English", zh: "中文（简体）", hi: "हिन्दी", es: "Español", ar: "العربية", fr: "Français", bn: "বাংলা", ru: "Русский",
     ur: "اردو", id: "Bahasa Indonesia", de: "Deutsch", ja: "日本語", fa: "فارسی", mr: "मराठी", vi: "Tiếng Việt", tr: "Türkçe" };
