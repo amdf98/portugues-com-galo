@@ -1,13 +1,13 @@
 {
- "built": 1798735265639,
+ "built": 1798735451819,
  "files": {
   "index.html": {
-   "sha256": "c9fcce529250b9b0e02348db9e263a2f3d3c851f31f4f723fac52f3a7f5131df",
-   "size": 10198515
+   "sha256": "7352164ecd83f61dd8baccba1d18d4e222da0b7d4bb972b64b2f0f955ac349c8",
+   "size": 10194194
   },
   "course.json": {
-   "sha256": "1ab8cac480e33e21c4c9a245d19ccdabf4daf66c1022a74274eaafe660b24880",
-   "size": 529055
+   "sha256": "84efff6765a96abf532ba884ad8301057b715a0e0ca4775488dc0f1cd0476c24",
+   "size": 508011
   },
   "audio/b1-estado.slow.wav": {
    "sha256": "4a58cf11389705118027ebc26fb9cf81715b564c0c6fd332fa6c767691656ece",
@@ -1202,68 +1202,68 @@
    "size": 698994
   },
   "audio/course-br.json": {
-   "sha256": "90a29cb8aea1c65a1854e15d06dd0c24ae52fd75a99d6b21df5c5ea50a6ce8f3",
-   "size": 135306
+   "sha256": "44a7cc4fdbb015339a1e1ce41437e26fc1c2caec22a44452b2135e9d5689dbc8",
+   "size": 134339
   },
   "audio/lang-ar.json": {
-   "sha256": "aa65dcb14d713c3373e3f916f721d1f7e185fb72cd679c7a3b37bbcb7bcb6170",
-   "size": 193292
+   "sha256": "771bcfb75f563c9763751ecd7f70d994fd93757824a9e0197be9732d2ae355ab",
+   "size": 190786
   },
   "audio/lang-bn.json": {
-   "sha256": "4b257560d84baca05a2dbbeb0fa3d0ba93202e2888001b8dcb5bf677d3cebc23",
-   "size": 256909
+   "sha256": "819d4d1e73401b8492573d9c67c67cc77220134d63b0285ff3410442e290a5f9",
+   "size": 254403
   },
   "audio/lang-de.json": {
-   "sha256": "bae51ca5825cf79974bcdc6a72f5e736e81526f6249afc325b4427a9d0566a09",
-   "size": 173871
+   "sha256": "30c7b00c2e2f84007d61856c3469f5acd0c3426c726a76da77fe096d45ce22aa",
+   "size": 171365
   },
   "audio/lang-es.json": {
-   "sha256": "d9c065d0a4ee262e6532c8f32de7eac49288da9e55af9ef7fe94b7d2cf99c2d1",
-   "size": 169416
+   "sha256": "81df28f65f0bc5ec8f07ddebde7888edae199ca1e8c4725d9a538ded5a49953e",
+   "size": 166910
   },
   "audio/lang-fa.json": {
-   "sha256": "ca14b83438fd48ab0e5831b97a12678dc167b3b71efc029870312f34f6e0de55",
-   "size": 207153
+   "sha256": "e734b012401ff1ef583f5af5d5f05fc095fb79e1b47974b5fb3174569dddc6d1",
+   "size": 204647
   },
   "audio/lang-fr.json": {
-   "sha256": "e33bc9cd9af2fd1c8d62ff5b8afd5405fc21427eb28fe54cacc1f995ed2b96af",
-   "size": 174637
+   "sha256": "f234414a23d77061e737d8523b413c46041deda045adbe7ba57186b86e397b67",
+   "size": 172131
   },
   "audio/lang-hi.json": {
-   "sha256": "2423c5e821ebd43f231eded7348397bbd2588e27590e397ac17a9a635c45d65c",
-   "size": 263172
+   "sha256": "031a14be675960dc018fb4e4571284cab81f1ce567c2a88dd6b6f229f9e7d551",
+   "size": 260666
   },
   "audio/lang-id.json": {
-   "sha256": "fb541d6183b725c404418fd70e65c08b4b678b7a0877629b6480b9fe46b1905a",
-   "size": 170072
+   "sha256": "c4de14bcc4e95fa4110d3abd7b45765ecc8ea39e7263438f03a0698e7f08950f",
+   "size": 167566
   },
   "audio/lang-ja.json": {
-   "sha256": "e36501ec4c54ba11fd75f8c9366b7a42ba98887001958efaba86f4153171a5f9",
-   "size": 196334
+   "sha256": "6acbefde76c74d94a671295939c8952f3f80aa3fd14d4449acbc89dab96cc6fa",
+   "size": 193828
   },
   "audio/lang-mr.json": {
-   "sha256": "4afb656b2600d6d746f082ebbbd433746456654952744acf2cc17478ed2772f0",
-   "size": 259330
+   "sha256": "a897f9c2658d1c1e1b37ba01f632395c2b1d2cb51de187a0f6c34079df222aa5",
+   "size": 256824
   },
   "audio/lang-ru.json": {
-   "sha256": "c2ef07226d6c808f9be53ffb22db15980091ff2187857021b8dc4c08f0ae79ab",
-   "size": 216266
+   "sha256": "b2123aee33c4f7ba4bfc09d8c6322f2bf0757ce575debbfbfce2a104c3f146a0",
+   "size": 213760
   },
   "audio/lang-tr.json": {
-   "sha256": "e805b2d86e9f0a408fcd821e7c332904afcb7e62a142ca5c7955b3887d256c3a",
-   "size": 165130
+   "sha256": "ed4931df60c7bc6ccc9be8829088c3bc83ccac08b53a0115992de7659ded5519",
+   "size": 162624
   },
   "audio/lang-ur.json": {
-   "sha256": "c7e0bec448e9f48c4fbdbc23b18f5c0f9efe0e80d74687c43062656bb2b4439d",
-   "size": 210349
+   "sha256": "8deb207f7ab3380c4c789f0223cf44c74ec2f5f4195864330586c2431da14c00",
+   "size": 207843
   },
   "audio/lang-vi.json": {
-   "sha256": "f2dc795a501dbd0561ec1150a80da439e9a17f4e6a5bf938560bb96a714175c5",
-   "size": 184816
+   "sha256": "6ec1d3fcfe577f8ff2b6fcaf13af3ddf3b0a0d324837259b55fe72bcc0809449",
+   "size": 182310
   },
   "audio/lang-zh.json": {
-   "sha256": "20280ed4a901e737276261d3b7e107eae387fadfdb0dac255a8b0b2e7835cb23",
-   "size": 162724
+   "sha256": "78d570283d867134151817333eca458676a0ffb851719a52fbdcb06bcdf10497",
+   "size": 160218
   },
   "audio/manifest-br.json": {
    "sha256": "11fe765a2241299d25c1c644cbf7c34ab0dd23fdb73c54aecbb378dbae1c91fe",
